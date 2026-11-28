@@ -51,6 +51,3 @@ Thumbs.db
 *.swp
 *.swo
 
-# Excluded frontend files
-adapter.html
-adapter.py

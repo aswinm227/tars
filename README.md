@@ -59,7 +59,19 @@ chmod +x run.sh
 ```
 
 This creates a virtualenv, installs all dependencies, and compiles the C binary.
-
+###Login Password setup
+Run once to set your login password:
+```python
+python3 -c "
+import json, hashlib
+pw = input('Set TARS password: ')
+h  = hashlib.sha256(pw.encode()).hexdigest()
+cfg = json.load(open('config.json'))
+cfg['password_hash'] = h
+json.dump(cfg, open('config.json','w'), indent=2)
+print('Password set.')
+"
+```
 ### 2. Configure credentials
 
 Create `credentials.py` — set your AngelOne details:
