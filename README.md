@@ -1,6 +1,5 @@
 # TARS
-### Trading Autonomous Response System
-
+### Trading Architecture & Risk Simulator
 <p>
   A real-time options paper trading terminal engineered around execution, risk control, and operational discipline.
 </p>
