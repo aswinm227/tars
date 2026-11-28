@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>TARS &#8212; Trade Visualizer</title>
+  <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:       #090b0f;
+      --surf:     #0e1117;
+      --surf2:    #121820;
+      --border:   #1c2230;
+      --accent:   #00e5ff;
+      --text:     #c9d1d9;
+      --dim:      #6b7280;
+      --green:    #00c896;
+      --red:      #f04f6b;
+      --yellow:   #f5c842;
+      --bull:     #26a69a;
+      --bear:     #ef5350;
+      --mono:     'Share Tech Mono', monospace;
+      --sans:     'Inter', system-ui, sans-serif;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bot: env(safe-area-inset-bottom, 0px);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { height: 100%; -webkit-text-size-adjust: 100%; }
+    body { height: 100%; min-height: 100dvh; background: var(--bg); color: var(--text); font-family: var(--sans); overflow: hidden; }
+    body::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9000;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,229,255,0.009) 2px, rgba(0,229,255,0.009) 4px);
+    }
+
+    .shell { display: flex; flex-direction: column; height: 100dvh; width: 100vw; padding-top: var(--safe-top); }
+
+    /* TOPBAR */
+    .topbar {
+      display: flex; align-items: center; gap: 8px;
+      padding: 0 12px; height: 52px; flex-shrink: 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(9,11,15,0.98); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      position: relative; z-index: 100;
+    }
+    .back-btn {
+      display: flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 6px;
+      background: none; border: 1px solid var(--border);
+      color: var(--dim); text-decoration: none; font-size: 1.1rem;
+      transition: all .15s; flex-shrink: 0;
+    }
+    .back-btn:active { background: rgba(0,229,255,.08); border-color: var(--accent); color: var(--accent); }
+    .page-title { font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; color: var(--accent); flex: 1; white-space: nowrap; overflow: hidden; }
+    .date-sel {
+      font-family: var(--mono); font-size: .65rem;
+      background: var(--surf2); border: 1px solid var(--border);
+      color: var(--text); padding: 6px 8px; border-radius: 6px;
+      flex-shrink: 0; max-width: 132px; -webkit-appearance: none; appearance: none;
+    }
+    .date-sel:focus { outline: none; border-color: var(--accent); }
+    .export-btns { display: flex; gap: 5px; flex-shrink: 0; }
+    .dl-btn {
+      font-family: var(--mono); font-size: .55rem; letter-spacing: .08em;
+      padding: 7px 10px; border-radius: 6px; cursor: pointer;
+      border: 1px solid; white-space: nowrap; transition: all .15s;
+      min-height: 36px; display: flex; align-items: center;
+    }
+    .dl-btn:active { opacity: .7; }
+    .dl-btn:disabled { opacity: .35; cursor: not-allowed; }
+    .dl-btn.pdf { border-color: rgba(240,79,107,.5); color: var(--red); background: rgba(240,79,107,.06); }
+    .dl-btn.jpg { border-color: rgba(245,200,66,.5); color: var(--yellow); background: rgba(245,200,66,.06); }
+
+    /* SUMMARY STRIP */
+    .summary-scroll {
+      display: flex; overflow-x: auto; flex-shrink: 0;
+      border-bottom: 1px solid var(--border); scrollbar-width: none;
+    }
+    .summary-scroll::-webkit-scrollbar { display: none; }
+    .sum-cell {
+      flex: 0 0 auto; padding: 8px 14px;
+      border-right: 1px solid var(--border);
+      background: var(--surf2); text-align: center; min-width: 80px;
+    }
+    .sum-cell:last-child { border-right: none; }
+    .sum-val { font-family: var(--mono); font-size: .82rem; color: #fff; display: block; white-space: nowrap; }
+    .sum-val.pos { color: var(--green); }
+    .sum-val.neg { color: var(--red); }
+    .sum-lbl { font-size: .48rem; color: var(--dim); letter-spacing: .1em; margin-top: 2px; display: block; text-transform: uppercase; white-space: nowrap; }
+
+    /* TF ROW */
+    .tf-row {
+      display: flex; align-items: center; gap: 4px; flex-shrink: 0;
+      padding: 6px 12px; background: var(--surf); border-bottom: 1px solid var(--border);
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .tf-row::-webkit-scrollbar { display: none; }
+    .tf-lbl { font-family: var(--mono); font-size: .5rem; color: var(--dim); letter-spacing: .12em; flex-shrink: 0; margin-right: 2px; }
+    .tf-btn {
+      font-family: var(--mono); font-size: .6rem; letter-spacing: .04em;
+      padding: 5px 10px; border: 1px solid var(--border); border-radius: 4px;
+      background: none; color: var(--dim); cursor: pointer; transition: all .13s; min-height: 30px; flex-shrink: 0;
+    }
+    .tf-btn.on { border-color: var(--accent); color: var(--accent); background: rgba(0,229,255,.08); }
+    .tf-spacer { flex: 1; min-width: 8px; }
+    .nifty-pill {
+      font-family: var(--mono); font-size: .65rem; color: var(--accent);
+      border: 1px solid rgba(0,229,255,.25); padding: 4px 10px; border-radius: 4px;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .trade-list-btn {
+      font-family: var(--mono); font-size: .55rem; letter-spacing: .08em;
+      padding: 5px 10px; border: 1px solid var(--border); border-radius: 4px;
+      background: none; color: var(--dim); cursor: pointer; min-height: 30px; flex-shrink: 0; transition: all .13s;
+    }
+    .trade-list-btn:active { border-color: var(--accent); color: var(--accent); }
+
+    /* CHART */
+    .chart-area { flex: 1; position: relative; min-height: 0; overflow: hidden; }
+    #chartDiv   { width: 100%; height: 100%; }
+    #chartMsg {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: rgba(9,11,15,.92); z-index: 10;
+      gap: 14px; font-family: var(--mono); font-size: .68rem; color: var(--dim); letter-spacing: .12em;
+    }
+    .spin { width: 20px; height: 20px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .6s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* LEGEND */
+    .legend-panel {
+      position: absolute; top: 8px; right: 8px; z-index: 50;
+      background: rgba(9,11,15,.94); border: 1px solid var(--border); border-radius: 8px; width: 200px;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      max-height: calc(100% - 16px); overflow-y: auto;
+      scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+    }
+    @media (max-width: 600px) { .legend-panel { display: none !important; } }
+    .legend-hdr {
+      font-family: var(--mono); font-size: .52rem; letter-spacing: .14em;
+      color: var(--dim); padding: 8px 10px 6px; border-bottom: 1px solid var(--border);
+      background: var(--surf2); border-radius: 8px 8px 0 0; text-transform: uppercase;
+    }
+    .legend-item { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-bottom: 1px solid rgba(28,34,48,.5); cursor: pointer; transition: background .12s; }
+    .legend-item:last-child { border-bottom: none; }
+    .legend-item:active { background: rgba(0,229,255,.05); }
+    .leg-bar  { width: 3px; height: 32px; border-radius: 2px; flex-shrink: 0; }
+    .leg-info { flex: 1; min-width: 0; }
+    .leg-sym  { font-family: var(--mono); font-size: .65rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .leg-meta { font-size: .52rem; color: var(--dim); margin-top: 1px; line-height: 1.5; }
+    .leg-pnl  { font-family: var(--mono); font-size: .68rem; font-weight: 600; white-space: nowrap; text-align: right; }
+
+    /* TRADE DRAWER */
+    .trade-drawer {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 80;
+      background: rgba(9,11,15,.98); border-top: 1px solid var(--border);
+      border-radius: 14px 14px 0 0; max-height: 55%;
+      overflow: hidden; display: flex; flex-direction: column;
+      transform: translateY(100%); transition: transform .3s cubic-bezier(.4,0,.2,1);
+      padding-bottom: var(--safe-bot);
+    }
+    .trade-drawer.open { transform: translateY(0); }
+    .drawer-handle { width: 36px; height: 4px; border-radius: 2px; background: var(--border); margin: 10px auto 0; flex-shrink: 0; }
+    .td-hdr {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 16px; border-bottom: 1px solid var(--border);
+      font-family: var(--mono); font-size: .58rem; color: var(--dim); letter-spacing: .1em; flex-shrink: 0;
+    }
+    .td-close { background: none; border: none; color: var(--dim); cursor: pointer; font-size: 1.1rem; padding: 4px; line-height: 1; }
+    .td-scroll { overflow-y: auto; flex: 1; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+    .td-table { width: 100%; border-collapse: collapse; }
+    .td-table th {
+      background: var(--surf2); padding: 7px 10px; color: var(--dim);
+      font-family: var(--mono); font-size: .48rem; letter-spacing: .08em;
+      text-transform: uppercase; border-bottom: 1px solid var(--border);
+      font-weight: 400; text-align: right; position: sticky; top: 0;
+    }
+    .td-table th:first-child { text-align: left; }
+    .td-table td { padding: 9px 10px; border-bottom: 1px solid rgba(28,34,48,.4); font-family: var(--mono); font-size: .62rem; color: var(--text); text-align: right; }
+    .td-table td:first-child { text-align: left; }
+    .td-table tr { cursor: pointer; }
+    .td-table tbody tr:active td { background: rgba(0,229,255,.04); }
+
+    /* EXPORT OVERLAY */
+    .export-overlay { display: none; position: fixed; inset: 0; z-index: 900; background: rgba(9,11,15,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); align-items: center; justify-content: center; }
+    .export-overlay.show { display: flex; }
+    .export-card { background: var(--surf); border: 1px solid var(--border); border-radius: 12px; padding: 32px 44px; text-align: center; font-family: var(--mono); }
+    .export-title { font-size: .88rem; color: var(--accent); letter-spacing: .14em; margin-bottom: 6px; }
+    .export-sub   { font-size: .6rem; color: var(--dim); letter-spacing: .1em; }
+    .export-spin  { width: 26px; height: 26px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; margin: 18px auto 0; }
+
+    /* TOAST */
+    .toast {
+      position: fixed; bottom: calc(24px + var(--safe-bot)); left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      font-family: var(--mono); font-size: .68rem; letter-spacing: .08em;
+      padding: 10px 22px; border-radius: 8px; z-index: 950;
+      transition: transform .28s ease; white-space: nowrap;
+      background: rgba(0,229,255,.1); border: 1px solid var(--accent); color: var(--accent); pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .loading-bars { display: flex; gap: 4px; }
+    .loading-bar { width: 3px; height: 18px; background: var(--accent); border-radius: 2px; animation: barPulse 1s ease-in-out infinite; }
+    .loading-bar:nth-child(2) { animation-delay: .15s; }
+    .loading-bar:nth-child(3) { animation-delay: .30s; }
+    .loading-bar:nth-child(4) { animation-delay: .45s; }
+    @keyframes barPulse { 0%,100%{transform:scaleY(.4);opacity:.4} 50%{transform:scaleY(1);opacity:1} }
+  
+/* ══════════════════════════════════════
+   RESPONSIVE — tablet & desktop
+══════════════════════════════════════ */
+@media (min-width: 768px) {
+  header, .page-header {
+    max-width: 1100px;
+    margin-left: auto; margin-right: auto;
+    padding-left: 28px; padding-right: 28px;
+  }
+  .container, .content-wrap, .report-wrap,
+  .history-wrap, .main-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+  /* fallback: constrain body padding for pages without wrapper */
+  body > * { box-sizing: border-box; }
+  table { width: 100%; }
+  th, td { padding: 10px 14px; }
+}
+@media (min-width: 1024px) {
+  header, .page-header {
+    max-width: 1100px;
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <a href="/" class="back-btn">&#8592;</a>
+    <div class="page-title">&#9672; TRADE VISUALIZER</div>
+    <input type="date" class="date-sel" id="dateSel"/>
+    <div class="export-btns">
+      <button class="dl-btn pdf" id="btnPDF" onclick="exportPDF()">&#8659; PDF</button>
+      <button class="dl-btn jpg" id="btnJPG" onclick="exportJPG()">&#8659; JPG</button>
+    </div>
+  </div>
+
+  <div class="summary-scroll">
+    <div class="sum-cell"><span class="sum-val" id="sTrades">&#8212;</span><span class="sum-lbl">Trades</span></div>
+    <div class="sum-cell"><span class="sum-val" id="sWL">&#8212;</span><span class="sum-lbl">W / L</span></div>
+    <div class="sum-cell"><span class="sum-val" id="sWR">&#8212;</span><span class="sum-lbl">Win Rate</span></div>
+    <div class="sum-cell"><span class="sum-val" id="sGross">&#8212;</span><span class="sum-lbl">Gross P&amp;L</span></div>
+    <div class="sum-cell"><span class="sum-val" id="sNet">&#8212;</span><span class="sum-lbl">Net P&amp;L</span></div>
+    <div class="sum-cell"><span class="sum-val" id="sPF">&#8212;</span><span class="sum-lbl">Profit Factor</span></div>
+    <div class="sum-cell"><span class="sum-val" id="sCharges">&#8212;</span><span class="sum-lbl">Charges</span></div>
+  </div>
+
+  <div class="tf-row">
+    <span class="tf-lbl">TF</span>
+    <button class="tf-btn" data-tf="1">1m</button>
+    <button class="tf-btn on" data-tf="5">5m</button>
+    <button class="tf-btn" data-tf="15">15m</button>
+    <button class="tf-btn" data-tf="30">30m</button>
+    <button class="tf-btn" data-tf="60">1h</button>
+    <div class="tf-spacer"></div>
+    <div class="nifty-pill" id="niftyPill">NIFTY &#8212;</div>
+    <button class="trade-list-btn" onclick="toggleDrawer()">&#8801; TRADES</button>
+  </div>
+
+  <div class="chart-area">
+    <div id="chartDiv"></div>
+    <div id="chartMsg">
+      <div class="loading-bars">
+        <div class="loading-bar"></div><div class="loading-bar"></div>
+        <div class="loading-bar"></div><div class="loading-bar"></div>
+      </div>
+      <span id="chartMsgTxt">LOADING CHART&#8230;</span>
+    </div>
+    <div class="legend-panel" id="legendPanel" style="display:none">
+      <div class="legend-hdr">TRADE LOG</div>
+      <div id="legendItems"></div>
+    </div>
+    <div class="trade-drawer" id="tradeDrawer">
+      <div class="drawer-handle"></div>
+      <div class="td-hdr">
+        <span>ALL TRADES</span>
+        <button class="td-close" onclick="toggleDrawer()">&#10005;</button>
+      </div>
+      <div class="td-scroll">
+        <table class="td-table">
+          <thead><tr>
+            <th style="text-align:left">Symbol</th>
+            <th>Time In</th><th>Out</th><th>Dur</th>
+            <th>Entry</th><th>Exit</th><th>Spot IN</th><th>Spot OUT</th><th>Qty</th><th>P&amp;L</th>
+          </tr></thead>
+          <tbody id="drawerBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="export-overlay" id="exportOverlay">
+  <div class="export-card">
+    <div class="export-title" id="exportTitle">BUILDING REPORT</div>
+    <div class="export-sub"   id="exportSub">Please wait&#8230;</div>
+    <div class="export-spin"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ════════════════════════════════
+   GLOBALS
+════════════════════════════════ */
+let chart, niftySeries, tf = 5;
+let tradesData = [], summaryData = {};
+let _priceLines = [];
+let _candleData = [];   // cached candle array for Nifty spot lookup
+
+/* Find the Nifty spot price at a given Unix timestamp.
+   Returns the close of the candle whose bucket contains ts.
+   Falls back to nearest candle if exact bucket not found. */
+function niftyAt(ts) {
+  if (!_candleData.length || !ts) return null;
+  // Binary search for the candle whose bucket contains ts
+  let lo = 0, hi = _candleData.length - 1, best = _candleData[0];
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (_candleData[mid].time <= ts) { best = _candleData[mid]; lo = mid + 1; }
+    else hi = mid - 1;
+  }
+  return best ? best.close : null;
+}
+
+function todayIST() {
+  return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'})).toISOString().slice(0,10);
+}
+const dateSel = document.getElementById('dateSel');
+dateSel.value = todayIST(); dateSel.max = todayIST();
+dateSel.addEventListener('change', loadAll);
+
+/* ════════════════════════════════
+   CHART
+════════════════════════════════ */
+function initChart() {
+  const el = document.getElementById('chartDiv');
+  chart = LightweightCharts.createChart(el, {
+    layout:    { background:{color:'#090b0f'}, textColor:'#6b7280', fontFamily:"'Share Tech Mono',monospace", fontSize:11 },
+    grid:      { vertLines:{color:'rgba(28,34,48,0.65)'}, horzLines:{color:'rgba(28,34,48,0.65)'} },
+    crosshair: { mode:LightweightCharts.CrosshairMode.Normal, vertLine:{color:'#00e5ff44',labelBackgroundColor:'#0e1117'}, horzLine:{color:'#00e5ff44',labelBackgroundColor:'#0e1117'} },
+    rightPriceScale:{ borderColor:'#1c2230', scaleMargins:{top:0.08,bottom:0.18} },
+    timeScale:      { borderColor:'#1c2230', timeVisible:true, secondsVisible:false, rightOffset:10 },
+    localization:   { timeFormatter: ts => {
+      // ts is a UTC Unix timestamp from LWC — convert to IST for display
+      const d = new Date((ts + 19800) * 1000);  // +5:30 = +19800s
+      const hh = String(d.getUTCHours()).padStart(2,'0');
+      const mm = String(d.getUTCMinutes()).padStart(2,'0');
+      return hh + ':' + mm;
+    }},
+    handleScroll:{mouseWheel:true,pressedMouseMove:true,pinch:true},
+    handleScale: {mouseWheel:true,pinch:true},
+  });
+  niftySeries = chart.addCandlestickSeries({
+    upColor:'#26a69a', downColor:'#ef5350',
+    borderUpColor:'#26a69a', borderDownColor:'#ef5350',
+    wickUpColor:'#26a69a', wickDownColor:'#ef5350',
+    priceLineVisible:false,
+  });
+  new ResizeObserver(()=>chart.resize(el.clientWidth,el.clientHeight)).observe(el);
+}
+
+/* ════════════════════════════════
+   DATA
+════════════════════════════════ */
+async function loadChartData() {
+  try {
+    const r = await fetch('chart_data?symbol=NIFTY&tf='+tf+'&date='+dateSel.value);
+    if(!r.ok){ console.error('chart_data HTTP',r.status); return false; }
+    const d = await r.json();
+    const raw = d.candles || [];
+    // Handle both {t,o,h,l,c} (in-memory) and {time,open,...} shapes defensively
+    const candles = raw.map(c=>({
+      time:  (c.t || c.time   || 0)|0,
+      open:  +(c.o || c.open  || 0),
+      high:  +(c.h || c.high  || 0),
+      low:   +(c.l || c.low   || 0),
+      close: +(c.c || c.close || 0),
+    })).filter(c=>c.time>0 && c.open>0).sort((a,b)=>a.time-b.time);
+
+    if(d.live){
+      const l=d.live;
+      const lt=(l.t||l.time||0)|0;
+      if(lt>0) candles.push({time:lt,open:+(l.o||l.open),high:+(l.h||l.high),low:+(l.l||l.low),close:+(l.c||l.close)});
+    }
+    if(!candles.length){ console.warn('chart_data: empty candles for',dateSel.value); return false; }
+    niftySeries.setData(candles);
+    _candleData = candles;
+    return true;
+  } catch(e){ console.error('loadChartData error:',e); return false; }
+}
+async function loadTrades() {
+  try {
+    const r=await fetch('/api/reports?date='+dateSel.value);
+    const d=await r.json();
+    tradesData=d.trades||[]; summaryData=d.summary||{}; return true;
+  } catch(e){return false;}
+}
+
+/* ════════════════════════════════
+   HELPERS
+════════════════════════════════ */
+function parseTS(ts) {
+  if(!ts) return null;
+  const d=new Date(ts.replace(' IST','').trim().replace(' ','T')+'+05:30');
+  return isNaN(d)?null:Math.floor(d.getTime()/1000);
+}
+function fmtTime(ts,sec){
+  if(!ts) return '\u2014';
+  const m=ts.replace(' IST','').match(/(\d{2}:\d{2})(:\d{2})?/);
+  return m?(sec?m[0]:m[1]):'\u2014';
+}
+function fmtDur(s){
+  if(s==null) return '\u2014';
+  const m=Math.floor(s/60),r=s%60;
+  return m>0?m+'m '+r+'s':r+'s';
+}
+function pnlStr(pnl,open){
+  if(open) return 'OPEN';
+  return (pnl>=0?'+':'')+'\u20B9'+pnl.toFixed(0);
+}
+
+/* ════════════════════════════════
+   RENDER
+════════════════════════════════ */
+function renderSummary(){
+  const s=summaryData,n=s.total_trades||0;
+  const set=(id,v,cls)=>{const e=document.getElementById(id);e.textContent=v;e.className='sum-val'+(cls?' '+cls:'');};
+  set('sTrades',n||'\u2014');
+  set('sWL',    n?(s.winners||0)+'W / '+(s.losers||0)+'L':'\u2014');
+  set('sWR',    n?(s.win_rate||0)+'%':'\u2014', n?((s.win_rate||0)>=50?'pos':'neg'):'');
+  set('sGross', n?((s.gross_pnl||0)>=0?'+':'')+'\u20B9'+(s.gross_pnl||0).toFixed(0):'\u2014', n?((s.gross_pnl||0)>=0?'pos':'neg'):'');
+  set('sNet',   n?((s.net_pnl||0)>=0?'+':'')+'\u20B9'+(s.net_pnl||0).toFixed(0):'\u2014', n?((s.net_pnl||0)>=0?'pos':'neg'):'');
+  set('sPF',    s.profit_factor?s.profit_factor.toFixed(2):'\u2014', s.profit_factor?((s.profit_factor||0)>=1?'pos':'neg'):'');
+  set('sCharges',n?'\u20B9'+(s.charges||0).toFixed(0):'\u2014');
+}
+function renderMarkers(){
+  if(!tradesData.length||!niftySeries) return;
+  const lots=summaryData.lot_size||1, mkrs=[];
+  tradesData.forEach((t,i)=>{
+    const eTs=parseTS(t.open_time),xTs=parseTS(t.exit_time);
+    const isWin=t.pnl>0,isOpen=!t.exit_time,lotCnt=Math.round(t.qty/lots);
+    const sym=t.symbol.replace('NIFTY','').slice(0,9);
+
+    // Candle-level markers (shape arrows on the candle bar)
+    if(eTs&&eTs>0) mkrs.push({
+      time:eTs,
+      position:t.side==='BUY'?'belowBar':'aboveBar',
+      color:t.side==='BUY'?'#00c896':'#f5c842',
+      shape:t.side==='BUY'?'arrowUp':'arrowDown',
+      text:'#'+(i+1)+' '+sym+' '+lotCnt+'L',
+      size:1.6,
+    });
+    if(xTs&&xTs>0&&!isOpen) mkrs.push({
+      time:xTs,
+      position:t.side==='BUY'?'aboveBar':'belowBar',
+      color:isWin?'#00c896':'#f04f6b',
+      shape:t.side==='BUY'?'arrowDown':'arrowUp',
+      text:pnlStr(t.pnl,false),
+      size:1.3,
+    });
+  });
+  mkrs.sort((a,b)=>a.time-b.time);
+  niftySeries.setMarkers(mkrs);
+}
+function renderLegend(){
+  const panel=document.getElementById('legendPanel'),items=document.getElementById('legendItems'),lots=summaryData.lot_size||1;
+  if(!tradesData.length){panel.style.display='none';return;}
+  panel.style.display='block';
+  items.innerHTML=tradesData.map((t,i)=>{
+    const isWin=t.pnl>0,isOpen=!t.exit_time;
+    const clr=isOpen?'#f5c842':isWin?'#00c896':'#f04f6b';
+    const sym=t.symbol.replace('NIFTY',''),lotCnt=Math.round(t.qty/lots);
+    const tin=fmtTime(t.open_time),tout=t.exit_time?fmtTime(t.exit_time):'OPEN';
+    return '<div class="legend-item" onclick="zoomToTrade('+i+')">'+
+      '<div class="leg-bar" style="background:'+clr+'"></div>'+
+      '<div class="leg-info"><div class="leg-sym">#'+(i+1)+' '+sym+'</div>'+
+      '<div class="leg-meta">'+t.side+' &middot; '+lotCnt+'L<br>'+tin+' &rarr; '+tout+
+      (t.spot_entry!=null?'<br><span style="color:#9CA3AF;font-size:.46rem">SPOT '+t.spot_entry.toFixed(0)+(t.spot_exit!=null?' → '+t.spot_exit.toFixed(0):'')+'</span>':'')+'</div></div>'+
+      '<div class="leg-pnl" style="color:'+clr+'">'+pnlStr(t.pnl,isOpen)+'</div></div>';
+  }).join('');
+}
+function renderDrawer(){
+  const tbody=document.getElementById('drawerBody'),lots=summaryData.lot_size||1;
+  if(!tradesData.length){tbody.innerHTML='<tr><td colspan="8" style="text-align:center;color:var(--dim);padding:20px">NO TRADES</td></tr>';return;}
+  tbody.innerHTML=tradesData.map((t,i)=>{
+    const isWin=t.pnl>0,isOpen=!t.exit_time;
+    const pClr=isOpen?'var(--yellow)':isWin?'var(--green)':'var(--red)';
+    const sClr=t.side==='BUY'?'var(--green)':'var(--yellow)';
+    const lotCnt=Math.round(t.qty/lots),sym=t.symbol.replace('NIFTY','');
+    return '<tr onclick="zoomToTrade('+i+');toggleDrawer()">'+
+      '<td style="text-align:left"><span style="color:#fff">#'+(i+1)+' '+sym+'</span> <span style="font-size:.48rem;color:'+sClr+'">'+t.side+'</span></td>'+
+      '<td>'+fmtTime(t.open_time,true)+'</td>'+
+      '<td>'+(t.exit_time?fmtTime(t.exit_time,true):'\u2014')+'</td>'+
+      '<td>'+fmtDur(t.duration_s)+'</td>'+
+      '<td>&#8377;'+(t.entry||0).toFixed(1)+'</td>'+
+      '<td>&#8377;'+(t.exit||0).toFixed(1)+'</td>'+
+      '<td style="color:var(--dim)">'+(t.spot_entry!=null?t.spot_entry.toFixed(0):'—')+'</td>'+
+      '<td style="color:var(--dim)">'+(t.spot_exit!=null?t.spot_exit.toFixed(0):'—')+'</td>'+
+      '<td>'+lotCnt+'L</td>'+
+      '<td style="color:'+pClr+';font-weight:600">'+pnlStr(t.pnl,isOpen)+'</td></tr>';
+  }).join('');
+}
+/* ════════════════════════════════════════════════════════
+   TRADE OVERLAY
+   Draws entry/exit dots + connector line on a transparent
+   canvas layered over the chart. No price lines — clean.
+   Called after every render and on chart resize/scroll.
+════════════════════════════════════════════════════════ */
+/* ════════════════════════════════════════════════════════
+   TRADE PRICE LINES
+   One entry line + one exit line per trade.
+   - axisLabelVisible: false  → price axis stays clean
+   - Title carries trade number + PNL so label appears on
+     the line itself inside the chart body
+   - Entry solid, exit dashed — visually distinct
+════════════════════════════════════════════════════════ */
+function renderPriceLines(){
+  _priceLines.forEach(l=>{try{niftySeries.removePriceLine(l);}catch(e){}});
+  _priceLines=[];
+  if(!tradesData.length) return;
+
+  tradesData.forEach((t,i)=>{
+    const eTs    = parseTS(t.open_time);
+    const xTs    = parseTS(t.exit_time);
+    const isWin  = t.pnl > 0;
+    const isOpen = !t.exit_time;
+    const entrySpot = (t.spot_entry != null) ? t.spot_entry : niftyAt(eTs);
+    if(!entrySpot) return;
+
+    const entryClr = t.side==='BUY' ? '#00c896' : '#f5c842';
+    const exitClr  = isOpen ? '#f5c842' : isWin ? '#00c896' : '#f04f6b';
+    const n = '#'+(i+1);
+
+    // Entry — solid line, axis label ON (one clean label per trade)
+    _priceLines.push(niftySeries.createPriceLine({
+      price:            entrySpot,
+      color:            entryClr,
+      lineWidth:        1,
+      lineStyle:        0,
+      axisLabelVisible: true,
+      title:            n+' IN',
+    }));
+
+    // Exit — dashed, separate label
+    if(!isOpen && xTs){
+      const exitSpot = (t.spot_exit != null) ? t.spot_exit : niftyAt(xTs);
+      if(exitSpot){
+        // If exit spot identical to entry (same candle close), nudge by 1 point
+        // so both lines are distinguishable
+        const drawAt = (exitSpot === entrySpot) ? exitSpot + 1 : exitSpot;
+        const pnl    = (t.pnl>=0?'+':'')+Math.round(t.pnl);
+        _priceLines.push(niftySeries.createPriceLine({
+          price:            drawAt,
+          color:            exitClr,
+          lineWidth:        1,
+          lineStyle:        2,
+          axisLabelVisible: true,
+          title:            n+' OUT '+pnl,
+        }));
+      }
+    }
+  });
+}
+
+/* ════════════════════════════════
+   INTERACTIONS
+════════════════════════════════ */
+function zoomToTrade(i){
+  const t=tradesData[i];if(!t) return;
+  const e=parseTS(t.open_time),x=parseTS(t.exit_time);if(!e) return;
+  const pad=tf*60*8;
+  chart.timeScale().setVisibleRange({from:e-pad,to:(x||e)+pad});
+}
+function toggleDrawer(){document.getElementById('tradeDrawer').classList.toggle('open');}
+document.querySelectorAll('.tf-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tf-btn').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on'); tf=parseInt(btn.dataset.tf); reloadChart();
+  });
+});
+async function reloadChart(){setMsg('RELOADING\u2026');showMsg();if(await loadChartData()){renderMarkers();renderPriceLines();hideMsg();}}
+function showMsg(){document.getElementById('chartMsg').style.display='flex';}
+function hideMsg(){document.getElementById('chartMsg').style.display='none';}
+function setMsg(t){document.getElementById('chartMsgTxt').textContent=t;}
+
+/* ════════════════════════════════
+   LIVE FEED
+════════════════════════════════ */
+function connectLive(){
+  // Live updates disabled (removed BroadcastChannel + ServiceWorker)
+
+  const up = n => {
+    if(!n) return;
+    document.getElementById('niftyPill')
+      .textContent = 'NIFTY ' + parseFloat(n).toLocaleString('en-IN');
+  };
+
+  // Optional: set a placeholder or keep last known value
+  document.getElementById('niftyPill').textContent = 'NIFTY —';
+}
+
+function loadScript(src){
+  return new Promise((res,rej)=>{
+    if(document.querySelector('script[src="'+src+'"]')){res();return;}
+    const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);
+  });
+}
+function showExport(t,s){document.getElementById('exportTitle').textContent=t;document.getElementById('exportSub').textContent=s;document.getElementById('exportOverlay').classList.add('show');}
+function hideExport(){document.getElementById('exportOverlay').classList.remove('show');}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
+
+/* ════════════════════════════════════════════════════════════
+   REPORT GENERATION
+   ──────────────────────────────────────────────────────────
+   Paper-optimised light theme.
+   Colour palette chosen for black ink printing:
+     Navy  #0F4C81 — headers, accent
+     Ink   #111827 — primary text
+     Green #15803D — win / positive
+     Red   #B91C1C — loss / negative
+     Amber #92400E — open / neutral
+   All backgrounds white or very light gray.
+   Fonts: Helvetica (built-in jsPDF, no embed needed).
+════════════════════════════════════════════════════════════ */
+const C = {
+  white:[255,255,255], offWhite:[249,250,251], lightGray:[243,244,246],
+  midGray:[229,231,235], dimGray:[156,163,175],
+  ink:[17,24,39], inkMid:[55,65,81], inkDim:[107,114,128],
+  navy:[15,76,129], navyLight:[239,246,255],
+  winFg:[21,128,61],  winBg:[240,253,244], winBar:[22,163,74],
+  lossFg:[185,28,28], lossBg:[254,242,242], lossBar:[220,38,38],
+  openFg:[146,64,14], openBg:[255,251,235], openBar:[217,119,6],
+};
+
+/* ════════════════════════════════════════════════════════════════
+   PAGE 1 CANVAS
+   Completely independent of the live UI chart.
+   Steps:
+     1. Fetch raw candle data fresh from /chart_data
+     2. Spin up a hidden off-screen LightweightCharts instance
+        with a pure WHITE theme — white bg, light grid, dark ink
+     3. Feed data + markers, call takeScreenshot()
+     4. Destroy the off-screen chart, remove the hidden div
+     5. Composite the white chart screenshot onto the report canvas
+   Font: Arial throughout — guaranteed no-serif "1" on all platforms.
+════════════════════════════════════════════════════════════════ */
+async function buildPage1Canvas(){
+  const date = dateSel.value;
+
+  /* ── 1. Fetch candle data fresh (independent of UI chart state) ── */
+  let candles = [];
+  try {
+    const r = await fetch('/chart_data?symbol=NIFTY&tf=5&date='+date);
+    const d = await r.json();
+    candles = (d.candles||[]).map(c=>({
+      time:(c.t||c.time||0)|0, open:+(c.o||c.open||0),
+      high:+(c.h||c.high||0), low:+(c.l||c.low||0), close:+(c.c||c.close||0),
+    })).filter(c=>c.time>0&&c.open>0).sort((a,b)=>a.time-b.time);
+    if(d.live){const l=d.live;const lt=(l.t||l.time||0)|0;
+      if(lt>0) candles.push({time:lt,open:+(l.o||l.open),high:+(l.h||l.high),low:+(l.l||l.low),close:+(l.c||l.close)});}
+  } catch(e){}
+
+  /* ── 2. Off-screen chart — white theme, never shown to user ── */
+  const CHART_PX_W = 2200;   // pixels for the chart panel
+  const CHART_PX_H = 1100;
+
+  const offDiv = document.createElement('div');
+  offDiv.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:'+CHART_PX_W+'px;height:'+CHART_PX_H+'px;overflow:hidden;visibility:hidden;';
+  document.body.appendChild(offDiv);
+
+  const offChart = LightweightCharts.createChart(offDiv, {
+    width:  CHART_PX_W,
+    height: CHART_PX_H,
+    layout: {
+      background:  { color: '#FFFFFF' },
+      textColor:   '#374151',
+      fontFamily:  'Arial, Helvetica, sans-serif',
+      fontSize:    13,
+    },
+    grid: {
+      vertLines: { color: '#E5E7EB', style: 1 },
+      horzLines: { color: '#E5E7EB', style: 1 },
+    },
+    crosshair: { mode: 0 },   // hidden for export
+    rightPriceScale: {
+      borderColor: '#D1D5DB',
+      scaleMargins: { top: 0.10, bottom: 0.20 },
+      textColor: '#374151',
+    },
+    timeScale: {
+      borderColor:     '#D1D5DB',
+      timeVisible:     true,
+      secondsVisible:  false,
+      rightOffset:     6,
+      textColor:       '#374151',
+    },
+    localization: { timeFormatter: ts => {
+      const d = new Date((ts + 19800) * 1000);
+      const hh = String(d.getUTCHours()).padStart(2,'0');
+      const mm = String(d.getUTCMinutes()).padStart(2,'0');
+      return hh + ':' + mm;
+    }},
+    handleScroll: false,
+    handleScale:  false,
+  });
+
+  const offSeries = offChart.addCandlestickSeries({
+    upColor:        '#15803D',
+    downColor:      '#B91C1C',
+    borderUpColor:  '#15803D',
+    borderDownColor:'#B91C1C',
+    wickUpColor:    '#15803D',
+    wickDownColor:  '#B91C1C',
+    priceLineVisible: false,
+  });
+
+  /* ── 3. Load candle data only — no markers on off-screen chart ── */
+  if(candles.length) {
+    offSeries.setData(candles);
+    offChart.timeScale().fitContent();
+  }
+
+  // Give the chart one paint cycle to render fully
+  await new Promise(r => setTimeout(r, 150));
+
+  /* ── 4. Capture chart screenshot then destroy ── */
+  const chartCv = offChart.takeScreenshot();  // pure candles, white theme
+  offChart.remove();
+  document.body.removeChild(offDiv);
+
+  /* ── 4b. Build a niftyAt lookup from the fetched candles ── */
+  function _niftyAt(ts) {
+    if(!candles.length || !ts) return null;
+    let lo=0, hi=candles.length-1, best=candles[0];
+    while(lo<=hi){
+      const mid=(lo+hi)>>1;
+      if(candles[mid].time<=ts){best=candles[mid];lo=mid+1;}
+      else hi=mid-1;
+    }
+    return best?best.close:null;
+  }
+
+  /* ── 5. Composite onto report canvas ── */
+  /* Arial used for all text — guaranteed clean straight "1", no serifs */
+  const F = 'Arial, Helvetica, sans-serif';
+
+  const PW=3508,PH=2480,M=90;
+  const HDR_H=155, META_H=96, RULE_H=2, STATS_H=108;
+  const STATS_Y=HDR_H+META_H+RULE_H;
+  const CHART_Y=STATS_Y+STATS_H+22;
+  const LEG_W=470;
+  const CHART_W=PW-M*2-LEG_W-24;
+  const CHART_H=PH-CHART_Y-M-56;
+
+  const cv=document.createElement('canvas'); cv.width=PW; cv.height=PH;
+  const c=cv.getContext('2d');
+
+  /* White background */
+  c.fillStyle='#FFFFFF'; c.fillRect(0,0,PW,PH);
+
+  /* Navy header */
+  c.fillStyle='#0F4C81'; c.fillRect(0,0,PW,HDR_H);
+  c.fillStyle='rgba(255,255,255,0.10)'; c.fillRect(0,0,PW,3);
+
+  /* TARS logotype */
+  c.font='bold 54px '+F; c.fillStyle='#FFFFFF';
+  c.fillText('TARS',M,HDR_H/2+20);
+
+  /* Divider */
+  c.fillStyle='rgba(255,255,255,0.28)'; c.fillRect(M+120,HDR_H/2-28,2,56);
+
+  /* Report label */
+  c.font='bold 28px '+F; c.fillStyle='rgba(255,255,255,0.92)';
+  c.fillText('INTRADAY TRADE REPORT',M+138,HDR_H/2+8);
+  c.font='22px '+F; c.fillStyle='rgba(255,255,255,0.50)';
+  c.fillText('NIFTY 50 DERIVATIVES  ·  NSE',M+138,HDR_H/2+38);
+
+  /* Date right */
+  c.textAlign='right';
+  c.font='bold 42px '+F; c.fillStyle='#FFFFFF';
+  c.fillText(date,PW-M,HDR_H/2+16);
+  c.font='20px '+F; c.fillStyle='rgba(255,255,255,0.50)';
+  const nowStr=new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',hour12:false,day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  c.fillText('Generated '+nowStr+' IST',PW-M,HDR_H/2+44);
+  c.textAlign='left';
+
+  /* Meta band */
+  c.fillStyle='#EFF6FF'; c.fillRect(0,HDR_H,PW,META_H);
+  c.fillStyle='#E5E7EB'; c.fillRect(0,HDR_H+META_H,PW,RULE_H);
+  const s=summaryData;
+  const META=[
+    {lbl:'Session',          val:date},
+    {lbl:'Instrument',       val:'NIFTY 50 Options'},
+    {lbl:'Lot Size',         val:(s.lot_size||1)+' units'},
+    {lbl:'Total Charges',    val:'₹'+(s.charges||0).toFixed(0)},
+  ];
+  const mW=(PW-M*2)/META.length;
+  META.forEach((m,i)=>{
+    const cx=M+i*mW;
+    c.font='22px '+F; c.fillStyle='#6B7280';
+    c.fillText(m.lbl.toUpperCase(),cx,HDR_H+34);
+    c.font='bold 32px '+F; c.fillStyle='#111827';
+    c.fillText(m.val,cx,HDR_H+72);
+    if(i<META.length-1){c.fillStyle='#D1D5DB';c.fillRect(cx+mW-1,HDR_H+16,2,62);}
+  });
+
+  /* Stats strip */
+  const STATS=[
+    {lbl:'TOTAL TRADES',  val:String(s.total_trades||0),   sub:(s.winners||0)+'W  /  '+(s.losers||0)+'L',    clr:'#111827', bg:null},
+    {lbl:'WIN RATE',      val:(s.win_rate||0)+'%',          sub:(s.win_rate||0)>=50?'Above average':'Below average', clr:(s.win_rate||0)>=50?'#15803D':'#B91C1C', bg:(s.win_rate||0)>=50?'#F0FDF4':'#FEF2F2'},
+    {lbl:'GROSS P&L',     val:((s.gross_pnl||0)>=0?'+':'')+'₹'+(s.gross_pnl||0).toFixed(0), sub:'Before charges', clr:(s.gross_pnl||0)>=0?'#15803D':'#B91C1C', bg:(s.gross_pnl||0)>=0?'#F0FDF4':'#FEF2F2'},
+    {lbl:'NET P&L',       val:((s.net_pnl||0)>=0?'+':'')+'₹'+(s.net_pnl||0).toFixed(0),     sub:'After charges',  clr:(s.net_pnl||0)>=0?'#15803D':'#B91C1C',   bg:(s.net_pnl||0)>=0?'#F0FDF4':'#FEF2F2'},
+    {lbl:'AVG WIN',       val:s.avg_win?'+₹'+s.avg_win.toFixed(0):'—',   sub:'Per winning trade', clr:'#15803D', bg:null},
+    {lbl:'AVG LOSS',      val:s.avg_loss?'₹'+s.avg_loss.toFixed(0):'—',  sub:'Per losing trade',  clr:'#B91C1C', bg:null},
+    {lbl:'PROFIT FACTOR', val:s.profit_factor?s.profit_factor.toFixed(2):'—', sub:(s.profit_factor||0)>=1?'Positive edge':'Needs improvement', clr:(s.profit_factor||0)>=1?'#15803D':'#B91C1C', bg:(s.profit_factor||0)>=1?'#F0FDF4':'#FEF2F2'},
+  ];
+  const sW=(PW-M*2)/STATS.length, SY=STATS_Y+4;
+  STATS.forEach((st,i)=>{
+    const cx=M+i*sW;
+    if(st.bg){c.fillStyle=st.bg;c.fillRect(cx+4,SY+4,sW-8,STATS_H-8);}
+    if(i<STATS.length-1){c.fillStyle='#E5E7EB';c.fillRect(cx+sW-1,SY+10,1,STATS_H-20);}
+    c.textAlign='center';
+    c.font='20px '+F; c.fillStyle='#9CA3AF';
+    c.fillText(st.lbl,cx+sW/2,SY+28);
+    c.font='bold 40px '+F; c.fillStyle=st.clr;
+    c.fillText(st.val,cx+sW/2,SY+74);
+    c.font='18px '+F; c.fillStyle='#9CA3AF';
+    c.fillText(st.sub,cx+sW/2,SY+98);
+    c.textAlign='left';
+  });
+  c.fillStyle='#E5E7EB'; c.fillRect(M,STATS_Y+STATS_H+4,PW-M*2,2);
+
+  /* ── Chart panel — white screenshot composited here ── */
+  const CX=M, CY=CHART_Y;
+  /* Subtle border */
+  c.strokeStyle='#D1D5DB'; c.lineWidth=2; c.strokeRect(CX,CY,CHART_W,CHART_H);
+  /* Chart caption */
+  c.font='bold 20px '+F; c.fillStyle='#374151';
+  c.fillText('NIFTY 50  ·  5-Minute  ·  '+date,CX+12,CY-12);
+  /* Draw the white-themed chart screenshot */
+  if(candles.length){
+    c.drawImage(chartCv,CX,CY,CHART_W,CHART_H);
+
+    /* ── Trade dot+connector overlay on the report canvas ──
+       Same approach as the live UI overlay.
+       We map time→x and price→y using the chart's coordinate space
+       scaled to the report canvas dimensions. ── */
+    if(tradesData.length && candles.length>=2){
+      const lots_ov = summaryData.lot_size||1;
+
+      // Determine visible price range and time range from candle data
+      let minPrice=Infinity, maxPrice=-Infinity, minTime=Infinity, maxTime=-Infinity;
+      candles.forEach(cv=>{
+        if(cv.low  < minPrice) minPrice=cv.low;
+        if(cv.high > maxPrice) maxPrice=cv.high;
+        if(cv.time < minTime)  minTime=cv.time;
+        if(cv.time > maxTime)  maxTime=cv.time;
+      });
+      const tfSec = 5*60;  // 5-minute candles in seconds
+      maxTime += tfSec;    // include last candle width
+
+      // The chart has margins — approximate inner chart area
+      const SCALE_MARGIN_TOP    = 0.10;
+      const SCALE_MARGIN_BOTTOM = 0.20;
+      const PRICE_RANGE = maxPrice - minPrice;
+      const innerH = CHART_H * (1 - SCALE_MARGIN_TOP - SCALE_MARGIN_BOTTOM);
+      const innerY0 = CY + CHART_H * SCALE_MARGIN_TOP;
+      // Time scale: reserve ~50px right margin for price axis labels (scaled)
+      const priceAxisW = 70 * (CHART_W / 2200);  // approx price axis width
+      const timeW = CHART_W - priceAxisW;
+      const TIME_RANGE = maxTime - minTime;
+
+      function toX(ts){ return CX + (ts - minTime) / TIME_RANGE * timeW; }
+      function toY(price){ return innerY0 + innerH - (price - minPrice) / PRICE_RANGE * innerH; }
+
+      const TICK_PDF = Math.max(10, CHART_H / 80);
+      const FONT_SZ  = Math.max(18, CHART_W / 110);
+      // Candle width in report-canvas pixels
+      const candleW  = candles.length > 1 ? timeW / candles.length : 20;
+
+      tradesData.forEach((t,i)=>{
+        const eTs = parseTS(t.open_time), xTs = parseTS(t.exit_time);
+        const isWin = t.pnl>0, isOpen = !t.exit_time;
+        const entrySpot = (t.spot_entry != null) ? t.spot_entry : _niftyAt(eTs);
+        if(!entrySpot || !eTs) return;
+
+        const ex = toX(eTs), ey = toY(entrySpot);
+        const entryClr = t.side==='BUY' ? '#15803D' : '#92400E';
+        const exitClr  = isOpen ? '#92400E' : isWin ? '#15803D' : '#B91C1C';
+        const label    = '#'+(i+1);
+
+        // Horizontal line end — exit time or +3 candles
+        const lineEndX = (!isOpen && xTs) ? toX(xTs) : ex + candleW * 3;
+
+        // ── Horizontal entry line spanning entry→exit ──
+        c.beginPath(); c.moveTo(ex, ey); c.lineTo(lineEndX, ey);
+        c.strokeStyle = entryClr; c.lineWidth = 3; c.setLineDash([]);
+        c.stroke();
+
+        // Entry vertical tick
+        c.beginPath(); c.moveTo(ex, ey-TICK_PDF); c.lineTo(ex, ey+TICK_PDF);
+        c.strokeStyle = entryClr; c.lineWidth = 3; c.stroke();
+
+        // Entry label — trade number, right-aligned before tick
+        c.font = 'bold '+FONT_SZ+'px Arial,sans-serif';
+        c.fillStyle = entryClr; c.textAlign = 'right';
+        c.fillText(label, ex - 6, ey + FONT_SZ*0.35);
+
+        // ── Exit tick + PNL label ──
+        if(!isOpen && xTs){
+          const xx = toX(xTs);
+          const exitSpot = (t.spot_exit != null) ? t.spot_exit : _niftyAt(xTs);
+
+          // Exit tick at entry price level
+          c.beginPath(); c.moveTo(xx, ey-TICK_PDF); c.lineTo(xx, ey+TICK_PDF);
+          c.strokeStyle = exitClr; c.lineWidth = 3.5; c.stroke();
+
+          // PNL label right of exit tick
+          const pnlTxt = (t.pnl>=0?'+':'')+Math.round(t.pnl);
+          c.font = 'bold '+FONT_SZ+'px Arial,sans-serif';
+          c.fillStyle = exitClr; c.textAlign = 'left';
+          c.fillText(pnlTxt, xx + 8, ey + FONT_SZ*0.35);
+
+          // Dashed vertical connector if exit spot differs
+          if(exitSpot && Math.abs(exitSpot - entrySpot) > 1){
+            const xy = toY(exitSpot);
+            c.beginPath(); c.moveTo(xx, ey); c.lineTo(xx, xy);
+            c.strokeStyle = exitClr+'88'; c.lineWidth = 1.5;
+            c.setLineDash([6,5]); c.stroke(); c.setLineDash([]);
+            // Small circle at actual exit Nifty spot
+            c.beginPath(); c.arc(xx, xy, TICK_PDF*0.55, 0, Math.PI*2);
+            c.fillStyle = exitClr; c.fill();
+          }
+        }
+        c.textAlign = 'left';
+      });
+    }
+  } else {
+    c.fillStyle='#F9FAFB'; c.fillRect(CX,CY,CHART_W,CHART_H);
+    c.textAlign='center'; c.font='28px '+F; c.fillStyle='#9CA3AF';
+    c.fillText('No chart data available for this date',CX+CHART_W/2,CY+CHART_H/2);
+    c.textAlign='left';
+  }
+
+  /* ── Trade legend panel ── */
+  const lots=summaryData.lot_size||1;
+  const LX=CX+CHART_W+24, LY=CY, LW=LEG_W, LH=CHART_H;
+  /* Panel shadow */
+  c.shadowColor='rgba(0,0,0,0.06)'; c.shadowBlur=16;
+  c.fillStyle='#FFFFFF'; c.fillRect(LX,LY,LW,LH);
+  c.shadowBlur=0;
+  c.strokeStyle='#E5E7EB'; c.lineWidth=1.5; c.strokeRect(LX,LY,LW,LH);
+
+  /* Legend header */
+  c.fillStyle='#0F4C81'; c.fillRect(LX,LY,LW,54);
+  c.textAlign='center'; c.font='bold 22px '+F; c.fillStyle='#FFFFFF';
+  c.fillText('TRADE LOG',LX+LW/2,LY+36); c.textAlign='left';
+
+  let ry=LY+62;
+  const ROW_H=Math.min(72,Math.floor((LH-62)/Math.max(tradesData.length,1)));
+
+  tradesData.forEach((t,i)=>{
+    if(ry+ROW_H>LY+LH-4) return;
+    const isWin=t.pnl>0, isOpen=!t.exit_time;
+    const barRgb=isOpen?C.openBar:isWin?C.winBar:C.lossBar;
+    const pnlClr=isOpen?'#92400E':isWin?'#15803D':'#B91C1C';
+    const lotCnt=Math.round(t.qty/lots), sym=t.symbol.replace('NIFTY','');
+    const tin=fmtTime(t.open_time), tout=t.exit_time?fmtTime(t.exit_time):'OPEN';
+    const pnl=pnlStr(t.pnl,isOpen);
+
+    if(i%2===1){c.fillStyle='#F9FAFB';c.fillRect(LX,ry,LW,ROW_H);}
+    // Left accent bar
+    c.fillStyle='rgb('+barRgb[0]+','+barRgb[1]+','+barRgb[2]+')';
+    c.fillRect(LX,ry,5,ROW_H);
+
+    // Layout: split row into left info block and right PNL block
+    // Vertical centre of row
+    const mid=ry+ROW_H/2;
+
+    // LEFT — trade number (dim, small) + symbol (bold) on one line, side+lots+time below
+    c.font='bold 22px '+F; c.fillStyle='#111827';
+    c.fillText('#'+(i+1)+' '+sym, LX+12, mid-8);
+
+    // side pill + lots + time all on one line below symbol
+    c.font='18px '+F;
+    c.fillStyle=t.side==='BUY'?'#15803D':'#92400E';
+    c.fillText(t.side+' '+lotCnt+'L', LX+12, mid+14);
+    c.font='16px '+F; c.fillStyle='#9CA3AF';
+    c.fillText('  '+tin+' - '+tout, LX+12+c.measureText(t.side+' '+lotCnt+'L').width+2, mid+14);
+
+    // RIGHT — PNL top, entry→exit below
+    c.textAlign='right';
+    c.font='bold 24px '+F; c.fillStyle=pnlClr;
+    c.fillText(pnl, LX+LW-10, mid-6);
+    c.font='15px '+F; c.fillStyle='#9CA3AF';
+    c.fillText((t.entry||0).toFixed(1)+' > '+(t.exit||0).toFixed(1), LX+LW-10, mid+6);
+    if(t.spot_entry!=null){
+      const spotTxt='S'+t.spot_entry.toFixed(0)+(t.spot_exit!=null?'>'+t.spot_exit.toFixed(0):'');
+      c.font='13px '+F; c.fillStyle='#6B7280';
+      c.fillText(spotTxt, LX+LW-10, mid+22);
+    }
+    c.textAlign='left';
+
+    // Row separator
+    c.fillStyle='#E5E7EB'; c.fillRect(LX+5,ry+ROW_H-1,LW-5,1);
+    ry+=ROW_H;
+  });
+
+  /* Footer */
+  const FY=PH-M-10;
+  c.fillStyle='#E5E7EB'; c.fillRect(M,FY,PW-M*2,1);
+  c.textAlign='center'; c.font='20px '+F; c.fillStyle='#9CA3AF';
+  c.fillText('TARS  ·  Automated Trading System  ·  Page 1 of 2  ·  CONFIDENTIAL',PW/2,FY+32);
+  c.textAlign='left';
+  return cv;
+}
+
+/* ── Page 2: pure jsPDF vector trade table ── */
+function buildPage2(pdf){
+  pdf.addPage('a4','landscape');
+  const PW=297,PH=210,M=12;
+  const lots=summaryData.lot_size||1;
+  const sf=(pdf,rgb)=>pdf.setFillColor(...rgb);
+  const sd=(pdf,rgb)=>pdf.setDrawColor(...rgb);
+  const st=(pdf,rgb)=>pdf.setTextColor(...rgb);
+  const rx=(x,y,w,h,s)=>pdf.rect(x,y,w,h,s||'F');
+  const ln=(x1,y1,x2,y2)=>pdf.line(x1,y1,x2,y2);
+  const tx=(t,x,y,o)=>pdf.text(String(t),x,y,o||{});
+
+  /* White background */
+  sf(pdf,C.white); rx(0,0,PW,PH);
+
+  /* Navy header */
+  sf(pdf,C.navy); rx(0,0,PW,18);
+  pdf.setFont('helvetica','bold'); pdf.setFontSize(11); st(pdf,C.white);
+  tx('TARS',M,12);
+  pdf.setFont('helvetica','normal'); pdf.setFontSize(7.5); st(pdf,[200,220,240]);
+  tx('INTRADAY TRADE LOG  \u00B7  NIFTY 50  \u00B7  '+dateSel.value,M+22,12);
+  pdf.setFontSize(6.5); st(pdf,[150,180,210]);
+  tx('Page 2 of 2',PW-M,12,{align:'right'});
+
+  /* Light-blue meta band */
+  sf(pdf,C.navyLight); rx(0,18,PW,10);
+  sd(pdf,C.midGray); pdf.setLineWidth(0.2); ln(0,28,PW,28);
+  const s=summaryData;
+  const metaItems=['Session: '+dateSel.value,'Trades: '+(s.total_trades||0)+'  ('+(s.winners||0)+'W / '+(s.losers||0)+'L)','Win Rate: '+(s.win_rate||0)+'%','Gross P&L: '+((s.gross_pnl||0)>=0?'+ ':'-  ')+Math.abs(s.gross_pnl||0).toFixed(0),'Net P&L: '+((s.net_pnl||0)>=0?'+ ':'-  ')+Math.abs(s.net_pnl||0).toFixed(0),'Profit Factor: '+(s.profit_factor?s.profit_factor.toFixed(2):'-')];
+  pdf.setFont('helvetica','normal'); pdf.setFontSize(6); st(pdf,C.navy);
+  const mCW=(PW-M*2)/metaItems.length;
+  metaItems.forEach((item,i)=>tx(item,M+i*mCW,25));
+
+  /* Column definitions
+     PNL col widened to 28mm to safely fit "+12,450" at 6pt.
+     Entry/exit trimmed to 1dp (no .toFixed(2)) to reclaim space.
+     Rupee sign: use plain "Rs" — jsPDF built-in Helvetica does not
+     include the Unicode rupee glyph (U+20B9) in its WinAnsi encoding;
+     it renders as a misplaced superscript character. */
+  const COLS=[
+    {key:'sl',      h1:'SL',     h2:'NO',       w:8,  a:'center'},
+    {key:'timein',  h1:'TIME',   h2:'IN',        w:19, a:'center'},
+    {key:'timeout', h1:'TIME',   h2:'OUT',       w:19, a:'center'},
+    {key:'duration',h1:'HELD',   h2:'DURATION',  w:20, a:'center'},
+    {key:'symbol',  h1:'SYMBOL', h2:'& SIDE',    w:32, a:'left'  },
+    {key:'qty',     h1:'QTY',    h2:'(LOTS)',    w:12, a:'center'},
+    {key:'entry',   h1:'ENTRY',  h2:'PRICE',     w:17, a:'right' },
+    {key:'exit',    h1:'EXIT',   h2:'PRICE',     w:17, a:'right' },
+    {key:'spot_in', h1:'SPOT',   h2:'ENTRY',     w:16, a:'right' },
+    {key:'spot_out',h1:'SPOT',   h2:'EXIT',      w:16, a:'right' },
+    {key:'pnl',     h1:'NET',    h2:'P&L',       w:22, a:'right' },
+    {key:'psych',   h1:'PSYCH',  h2:'STATE',     w:24, a:'center'},
+    {key:'remarks', h1:'REMARKS',h2:'/ NOTES',   w:44, a:'left'  },
+    {key:'missed',  h1:'MISSED', h2:'RIDE',      w:20, a:'center'},
+  ];
+  const tableW=COLS.reduce((a,c)=>a+c.w,0);
+  const SX=(PW-tableW)/2;
+  const TY=31,HDR_H=11,ROW_H=14;
+  /* Helper: format currency without Unicode rupee glyph */
+  const inr=(n,dp)=>{ if(n==null) return '-'; return parseFloat(n).toFixed(dp||1); };
+  const inrPnl=(pnl,open)=>{ if(open) return 'OPEN'; return (pnl>=0?'+ ':'-  ')+Math.abs(pnl).toFixed(0); };
+
+  /* Column headers */
+  let cx=SX;
+  COLS.forEach(col=>{
+    sf(pdf,C.lightGray); rx(cx,TY,col.w,HDR_H);
+    sd(pdf,C.midGray); pdf.setLineWidth(0.2);
+    ln(cx+col.w,TY,cx+col.w,TY+HDR_H);
+    pdf.setFont('helvetica','bold'); pdf.setFontSize(5.2); st(pdf,C.inkDim);
+    const ax=col.a==='center'?cx+col.w/2:col.a==='right'?cx+col.w-1.5:cx+2;
+    const aa=col.a==='center'?'center':col.a==='right'?'right':'left';
+    if(col.h1) tx(col.h1,ax,TY+4.2,{align:aa});
+    if(col.h2) tx(col.h2,ax,TY+8.5,{align:aa});
+    cx+=col.w;
+  });
+  /* Navy top accent on header */
+  sf(pdf,C.navy); rx(SX,TY,tableW,1.2);
+  sd(pdf,C.navy); pdf.setLineWidth(0.4); rx(SX,TY,tableW,HDR_H,'S');
+
+  /* Data rows */
+  let ry=TY+HDR_H;
+  tradesData.forEach((t,i)=>{
+    const isWin=t.pnl>0,isOpen=!t.exit_time;
+    const lotCnt=Math.round(t.qty/lots);
+    const pnlFg=isOpen?C.openFg:isWin?C.winFg:C.lossFg;
+    const pnlBg=isOpen?C.openBg:isWin?C.winBg:C.lossBg;
+    const barRgb=isOpen?C.openBar:isWin?C.winBar:C.lossBar;
+    sf(pdf,i%2===0?C.white:C.offWhite); rx(SX,ry,tableW,ROW_H);
+    sf(pdf,barRgb); rx(SX,ry,1.6,ROW_H);
+    const cells={
+      sl:String(i+1),
+      timein:fmtTime(t.open_time,true),
+      timeout:t.exit_time?fmtTime(t.exit_time,true):'-',
+      duration:fmtDur(t.duration_s),
+      symbol:t.symbol.replace('NIFTY','')+' | '+t.side,
+      qty:String(lotCnt)+'L',
+      entry:t.entry?inr(t.entry,1):'-',
+      exit:t.exit?inr(t.exit,1):'-',
+      spot_in:t.spot_entry!=null?inr(t.spot_entry,0):'-',
+      spot_out:t.spot_exit!=null?inr(t.spot_exit,0):'-',
+      pnl:inrPnl(t.pnl,isOpen),
+    };
+    cx=SX;
+    COLS.forEach(col=>{
+      sd(pdf,C.midGray); pdf.setLineWidth(0.15);
+      ln(cx+col.w,ry,cx+col.w,ry+ROW_H);
+      const fillable=col.key==='psych'||col.key==='remarks'||col.key==='missed';
+      if(fillable){
+        sf(pdf,C.white); rx(cx+1.5,ry+2,col.w-3,ROW_H-4);
+        sd(pdf,C.midGray); pdf.setLineWidth(0.25); rx(cx+1.5,ry+2,col.w-3,ROW_H-4,'S');
+        if(col.key==='missed'){
+          const bx=cx+2,by=ry+3.5,bw=6,bh=7;
+          sd(pdf,C.inkDim); pdf.setLineWidth(0.3);
+          rx(bx,by,bw,bh,'S'); rx(bx+bw+2,by,bw,bh,'S');
+          pdf.setFont('helvetica','bold'); pdf.setFontSize(5); st(pdf,C.inkDim);
+          tx('Y',bx+bw/2,by+5.2,{align:'center'}); tx('N',bx+bw+2+bw/2,by+5.2,{align:'center'});
+        }
+        cx+=col.w; return;
+      }
+      if(col.key==='pnl'){sf(pdf,pnlBg);rx(cx+0.5,ry+1,col.w-1,ROW_H-2);st(pdf,pnlFg);pdf.setFont('helvetica','bold');pdf.setFontSize(6.2);}
+      else if(col.key==='symbol'){st(pdf,C.ink);pdf.setFont('helvetica','bold');pdf.setFontSize(6.0);}
+      else{st(pdf,C.inkMid);pdf.setFont('helvetica','normal');pdf.setFontSize(6.2);}
+      const val=cells[col.key]||'';
+      const ax=col.a==='center'?cx+col.w/2:col.a==='right'?cx+col.w-1.5:cx+2.5;
+      const aa=col.a==='center'?'center':col.a==='right'?'right':'left';
+      tx(val,ax,ry+ROW_H/2+2.4,{align:aa});
+      cx+=col.w;
+    });
+    sd(pdf,C.midGray); pdf.setLineWidth(0.15);
+    ln(SX,ry+ROW_H,SX+tableW,ry+ROW_H);
+    ry+=ROW_H;
+  });
+
+  /* Totals row */
+  if(tradesData.length){
+    const gross=summaryData.gross_pnl||0;
+    sf(pdf,C.lightGray); rx(SX,ry,tableW,ROW_H);
+    sd(pdf,C.navy); pdf.setLineWidth(0.4); ln(SX,ry,SX+tableW,ry);
+    pdf.setFont('helvetica','bold'); pdf.setFontSize(6.2); st(pdf,C.inkDim);
+    tx('TOTAL  \u2014  '+tradesData.length+' trades  |  Win Rate: '+(summaryData.win_rate||0)+'%  |  Profit Factor: '+(summaryData.profit_factor||'\u2014'),SX+4,ry+ROW_H/2+2.2);
+    st(pdf,gross>=0?C.winFg:C.lossFg);
+    let pnlX=SX;
+    COLS.forEach(col=>{if(col.key!=='pnl')pnlX+=col.w;});
+    const pnlW=COLS.find(c=>c.key==='pnl').w;
+    tx((gross>=0?'+ ':'-  ')+Math.abs(gross).toFixed(0),pnlX+pnlW-1.5,ry+ROW_H/2+2.2,{align:'right'});
+    sd(pdf,C.navy); pdf.setLineWidth(0.4); rx(SX,ry,tableW,ROW_H,'S');
+  }
+
+  /* Table outer border */
+  sd(pdf,C.inkDim); pdf.setLineWidth(0.4); rx(SX,TY,tableW,ry-TY,'S');
+
+  /* Footer */
+  const FY=PH-14;
+  sf(pdf,C.lightGray); rx(0,FY,PW,14);
+  sd(pdf,C.midGray); pdf.setLineWidth(0.2); ln(0,FY,PW,FY);
+  /* Colour swatches */
+  const sw=[{rgb:C.winBar,lbl:'Winner'},{rgb:C.lossBar,lbl:'Loser'},{rgb:C.openBar,lbl:'Open / Pending'}];
+  let sx=M;
+  sw.forEach(s=>{sf(pdf,s.rgb);rx(sx,FY+4,4.5,4.5);pdf.setFont('helvetica','normal');pdf.setFontSize(5.5);st(pdf,C.inkDim);tx(s.lbl,sx+6.5,FY+8.2);sx+=26;});
+  pdf.setFont('helvetica','italic'); pdf.setFontSize(5.5); st(pdf,C.inkDim);
+  tx('Psych State \u00B7 Remarks \u00B7 Missed Ride  \u2014  post-session review columns',PW/2,FY+8.2,{align:'center'});
+  pdf.setFont('helvetica','normal');
+  tx('TARS  \u00B7  Automated Trading System  \u00B7  CONFIDENTIAL',PW-M,FY+8.2,{align:'right'});
+}
+
+/* ════════════════════════════════
+   EXPORT
+════════════════════════════════ */
+async function exportPDF(){
+  if(!tradesData.length && !summaryData.total_trades){showToast('No trades to export');return;}
+  const btn=document.getElementById('btnPDF'); btn.disabled=true;
+  try{
+    showExport('BUILDING REPORT','Loading jsPDF…');
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    showExport('BUILDING REPORT','Fetching chart data…');
+    // Ensure latest trade data is loaded for the selected date
+    await loadTrades();
+    showExport('BUILDING REPORT','Rendering white-theme chart…');
+    const page1=await buildPage1Canvas();
+    showExport('BUILDING REPORT','Drawing trade table…');
+    await new Promise(r=>setTimeout(r,30));
+    const {jsPDF}=window.jspdf;
+    const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+    pdf.setFillColor(...C.white); pdf.rect(0,0,297,210,'F');
+    showExport('BUILDING REPORT','Encoding PDF…');
+    await new Promise(r=>setTimeout(r,20));
+    pdf.addImage(page1.toDataURL('image/png'),'PNG',0,0,297,210,undefined,'FAST');
+    buildPage2(pdf);
+    pdf.save('TARS_Report_'+dateSel.value+'.pdf');
+    hideExport(); showToast('PDF ready ✓');
+  }catch(e){hideExport();showToast('Error: '+e.message);console.error(e);}
+  finally{btn.disabled=false;}
+}
+async function exportJPG(){
+  const btn=document.getElementById('btnJPG'); btn.disabled=true;
+  try{
+    showExport('EXPORTING CHART','Fetching chart data…');
+    await loadTrades();
+    showExport('EXPORTING CHART','Rendering white-theme chart…');
+    const page1=await buildPage1Canvas();
+    const link=document.createElement('a');
+    link.download='TARS_Chart_'+dateSel.value+'.jpg';
+    link.href=page1.toDataURL('image/jpeg',0.97); link.click();
+    hideExport(); showToast('JPG ready ✓');
+  }catch(e){hideExport();showToast('Error: '+e.message);console.error(e);}
+  finally{btn.disabled=false;}
+}
+
+/* ════════════════════════════════
+   LOAD ALL
+════════════════════════════════ */
+async function loadAll(){
+  setMsg('LOADING\u2026'); showMsg();
+  const [chartOk]=await Promise.all([loadChartData(),loadTrades()]);
+  renderSummary(); renderLegend(); renderDrawer();
+  if(chartOk){renderMarkers();renderPriceLines();hideMsg();if(!tradesData.length){setMsg('NO TRADES FOR THIS DATE');setTimeout(hideMsg,2500);}}
+  else{setMsg('NO CHART DATA');if(tradesData.length)setTimeout(hideMsg,2000);}
+  chart.timeScale().fitContent();
+}
+
+let _ri=null;
+function setupRefresh(){clearInterval(_ri);if(dateSel.value===todayIST())_ri=setInterval(loadAll,30000);}
+dateSel.addEventListener('change',setupRefresh);
+
+(async()=>{initChart();await loadAll();setupRefresh();connectLive();})();
+</script>
+</body>
+</html>

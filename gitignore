@@ -1,0 +1,51 @@
+# ── Python ──────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Virtualenv ───────────────────────
+#.venv/
+#venv/
+ENV/
+
+# ── Runtime / auto-generated ─────────
+ltp_watcher          # compiled binary
+#logs/
+.pids/
+*.log
+
+# ── Sensitive data ───────────────────
+
+credentials.py
+# Either add it here or scrub credentials before committing
+# angelonewebsocket.py
+
+# ── Database (contains trade data) ───
+#TARSDatabase.db
+TARSDatabase.db-wal
+TARSDatabase.db-shm
+
+# ── Live data files (auto-updated) ───
+#tokendata.json
+#watches.json
+#vixdata.json
+
+# ── Config has live capital state ────
+# Commit a config.example.json instead and add config.json here if desired
+# config.json
+
+# ── OS ───────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+# ── Others ───────────────────────────────
+adapter.html
+adapter.py
+

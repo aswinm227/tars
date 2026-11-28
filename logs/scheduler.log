@@ -1,0 +1,2372 @@
+[scheduler 13:43] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=28434)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=28456)
+[0;33m  ⚠[0m OrderWatcher already running (pid=28459)
+[scheduler 14:30] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=30834)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=30855)
+[0;33m  ⚠[0m OrderWatcher already running (pid=30860)
+[scheduler 14:32] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=30999)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=31019)
+[0;33m  ⚠[0m OrderWatcher already running (pid=31024)
+[scheduler 14:38] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=31486)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=31510)
+[0;33m  ⚠[0m OrderWatcher already running (pid=31515)
+[scheduler 14:42] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=31777)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=31796)
+[0;33m  ⚠[0m OrderWatcher already running (pid=31801)
+[scheduler 14:55] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=32421)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=32440)
+[0;33m  ⚠[0m OrderWatcher already running (pid=32445)
+[scheduler 15:20] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=33596)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=33615)
+[0;33m  ⚠[0m OrderWatcher already running (pid=33620)
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=33620)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=33615)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=34285)
+[scheduler 09:15] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=71625)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=71653)
+[0;33m  ⚠[0m OrderWatcher already running (pid=71658)
+[scheduler 12:31] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=79888)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=79907)
+[0;33m  ⚠[0m OrderWatcher already running (pid=79912)
+[scheduler 12:50] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=80835)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=80854)
+[0;33m  ⚠[0m OrderWatcher already running (pid=80859)
+[scheduler 12:52] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=81031)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=81050)
+[0;33m  ⚠[0m OrderWatcher already running (pid=81055)
+[scheduler 13:20] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=82331)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=82350)
+[0;33m  ⚠[0m OrderWatcher already running (pid=82355)
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=82355)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=82350)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=88003)
+[scheduler 09:15] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=125500)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=125527) → logs/ExecutionEngine.log
+[0;33m  ⚠[0m OrderWatcher already running (pid=125538)
+[scheduler 09:34] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=950)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=972)
+[0;33m  ⚠[0m OrderWatcher already running (pid=977)
+[scheduler 11:56] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=7179)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=7198)
+[0;33m  ⚠[0m OrderWatcher already running (pid=7203)
+[scheduler 12:45] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=9344)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=9363)
+[0;33m  ⚠[0m OrderWatcher already running (pid=9368)
+[scheduler 13:15] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=10704)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=10723)
+[0;33m  ⚠[0m OrderWatcher already running (pid=10728)
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=10728)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=10723)
+  [2mangelonewebsocket not running[0m
+[scheduler 09:15] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=53926)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=53953)
+[0;33m  ⚠[0m OrderWatcher already running (pid=53958)
+[scheduler 14:29] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=67132)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=67151)
+[0;33m  ⚠[0m OrderWatcher already running (pid=67156)
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=67156)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=67151)
+  [2mangelonewebsocket not running[0m
+[scheduler 09:15] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2183774)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2183795)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2183800)
+[scheduler 14:45] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2193591)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2193606)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2193611)
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2193611)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2193606)
+  [2mangelonewebsocket not running[0m
+[scheduler 09:15] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2224293)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2224314)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2224319)
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2224319)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2224314)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2236456)
+[scheduler 09:15] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2266867)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2266886)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2266891)
+[scheduler 11:04] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2266867)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2270592)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2270597)
+[scheduler 11:15] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2266867)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2270984)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2270989)
+[scheduler 11:16] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2266867)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2271085)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2271090)
+[scheduler 11:29] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2266867)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2271519)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2271525)
+[scheduler 11:31] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2266867)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2271645)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2271652)
+[scheduler 11:39] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2266867)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2271961)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2271966)
+[scheduler 11:40] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2266867)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2272058)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2272063)
+[scheduler 11:42] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2266867)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2272208)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2272213)
+[scheduler 12:55] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2266867)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2274732)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2274737)
+[scheduler 12:59] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2266867)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2274926)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2274933)
+[scheduler 13:00] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2266867)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2275039)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2275044)
+[scheduler 13:11] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2266867)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2276303)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2276308)
+[scheduler 13:12] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2266867)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2276396)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2276401)
+[scheduler 13:44] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2266867)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2277734)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2277740)
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2277740)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2277734)
+  [2mangelonewebsocket not running[0m
+[scheduler 09:15] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2309253)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2309268)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2309275)
+[scheduler 09:41] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2310245)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2310264)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2310269)
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2310269)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2310264)
+  [2mangelonewebsocket not running[0m
+[scheduler 09:15] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2348824) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2348843) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2348848) → logs/OrderWatcher.log
+[scheduler 12:17] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2348824)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2355948)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2355953)
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=2355953)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2355948)
+  [2mangelonewebsocket not running[0m
+[scheduler 09:15] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2473029) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2473040) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2473045) → logs/OrderWatcher.log
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2473045)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2473040)
+  [2mangelonewebsocket not running[0m
+[scheduler 09:15] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2516004)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2516030)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2516038)
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=2516038)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2516030)
+  [2mangelonewebsocket not running[0m
+[scheduler 09:15] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2572437) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2572450) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2572456) → logs/OrderWatcher.log
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2572456)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2572450)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2588919)
+[scheduler 09:15] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2623116) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2623125) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2623130) → logs/OrderWatcher.log
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2623130)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2623125)
+  [2mangelonewebsocket not running[0m
+[scheduler 09:15] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2666863) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2666880) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2666885) → logs/OrderWatcher.log
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2666885)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2666880)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2684599)
+[scheduler 09:15] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2790638) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2790646) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2790652) → logs/OrderWatcher.log
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2790652)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2790646)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2803672)
+[scheduler 09:15] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2830179)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2830196)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2830201)
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=2830201)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2830196)
+  [2mangelonewebsocket not running[0m
+[scheduler 09:15] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2872360)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2872380) → logs/ExecutionEngine.log
+[0;33m  ⚠[0m OrderWatcher already running (pid=2872389)
+[scheduler 09:25] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2872833) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2872808)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2872813)
+[scheduler 09:35] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2873524)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2873538)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2873543)
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2873543)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2873538)
+  [2mangelonewebsocket not running[0m
+[scheduler 09:15] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2915628) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2915641) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2915650) → logs/OrderWatcher.log
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2915650)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2915641)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2928781)
+[scheduler 09:15] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2959987)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2960006)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2960011)
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2960011)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2960006)
+  [2mangelonewebsocket not running[0m
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3139109) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3139126) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3139132) → logs/OrderWatcher.log
+[scheduler 11:27] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3145138)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=3145158)
+[0;33m  ⚠[0m OrderWatcher already running (pid=3145163)
+[scheduler 13:36] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3151866)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=3151886)
+[0;33m  ⚠[0m OrderWatcher already running (pid=3151891)
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=3151891)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3151886)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3157658)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3195988)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=3196007)
+[0;33m  ⚠[0m OrderWatcher already running (pid=3196012)
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3196012)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3196007)
+  [2mangelonewebsocket not running[0m
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3235421) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3235428) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3235435) → logs/OrderWatcher.log
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3235435)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3235428)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3248503)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3280482)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=3280497)
+[0;33m  ⚠[0m OrderWatcher already running (pid=3280502)
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=3280502)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3280497)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3295406)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3332456)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=3332478)
+[0;33m  ⚠[0m OrderWatcher already running (pid=3332483)
+[scheduler 09:35] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3332456)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=3332478)
+[0;33m  ⚠[0m OrderWatcher already running (pid=3332483)
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=3332483)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3332478)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3332456)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3488054) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3488070) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3488075) → logs/OrderWatcher.log
+[scheduler 13:31] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3500153)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=3500169)
+[0;33m  ⚠[0m OrderWatcher already running (pid=3500176)
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3500176)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3500169)
+  [2mangelonewebsocket not running[0m
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3548300)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=3548322)
+[0;33m  ⚠[0m OrderWatcher already running (pid=3548327)
+[scheduler 10:05] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3551193)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=3551209)
+[0;33m  ⚠[0m OrderWatcher already running (pid=3551214)
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=3551214)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3551209)
+  [2mangelonewebsocket not running[0m
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3607062) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3607075) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3607080) → logs/OrderWatcher.log
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3607080)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3607075)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3618029)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3651058) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3651067) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3651072) → logs/OrderWatcher.log
+[scheduler 15:36] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3651072)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3651067)
+  [2mangelonewebsocket not running[0m
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3688183)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=3688198)
+[0;32m  ✓[0m OrderWatcher started (pid=3688212) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3688212)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3688198)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3688183)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3804731) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3804740) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3804745) → logs/OrderWatcher.log
+[scheduler 09:44] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3806116)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=3806126)
+[0;33m  ⚠[0m OrderWatcher already running (pid=3806131)
+[scheduler 09:58] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3806865)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=3806876)
+[0;33m  ⚠[0m OrderWatcher already running (pid=3806881)
+[scheduler 10:29] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3808275)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=3808285)
+[0;33m  ⚠[0m OrderWatcher already running (pid=3808292)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=3808292)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3808285)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3808275)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3847954) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3848004) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3848009) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=3848009)
+/srv/TARS5.0/run.sh: line 63: 3848009 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3848004)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3847954)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3894465) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3894474) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3894479) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=3894479)
+/srv/TARS5.0/run.sh: line 63: 3894479 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3894474)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3894465)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3942192)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=3942215)
+[0;33m  ⚠[0m OrderWatcher already running (pid=3942221)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=3942221)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3942215)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3942192)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3989294) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3989301) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3989306) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=3989306)
+/srv/TARS5.0/run.sh: line 68: 3989306 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3989301)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3989294)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=4105922)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=4105941)
+[0;32m  ✓[0m OrderWatcher started (pid=4105952) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=4105952)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=4105941)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=4105922)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=4155985) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=4155999) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=4156004) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=4156004)
+/srv/TARS5.0/run.sh: line 68: 4156004 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=4155999)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=4155985)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=5772) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=5782) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=5787) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=5787)
+/srv/TARS5.0/run.sh: line 68:  5787 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=5782)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=5772)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=51553) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=51563) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=51568) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=51568)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=51563)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=51553)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=89923) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=89944) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=89949) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=89949)
+/srv/TARS5.0/run.sh: line 63: 89949 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=89944)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=89923)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=193851) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=193860) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=193865) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=193865)
+/srv/TARS5.0/run.sh: line 68: 193865 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=193860)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=193851)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=230906)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=230923)
+[0;33m  ⚠[0m OrderWatcher already running (pid=230928)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=230928)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=230923)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=230906)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=264784) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=264803) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=264808) → logs/OrderWatcher.log
+[scheduler 10:45] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=267374)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=267382)
+[0;33m  ⚠[0m OrderWatcher already running (pid=267387)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=267387)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=267382)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=267374)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=300140)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=300156)
+[0;33m  ⚠[0m OrderWatcher already running (pid=300161)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=300161)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=300156)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=300140)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=333297) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=333304) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=333310) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=333310)
+/srv/TARS5.0/run.sh: line 63: 333310 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=333304)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=333297)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=430982) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=430989) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=430994) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=430994)
+/srv/TARS5.0/run.sh: line 63: 430994 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=430989)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=430982)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=462611) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=462618) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=462623) → logs/OrderWatcher.log
+[scheduler 12:51] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=467789)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=467799)
+[0;33m  ⚠[0m OrderWatcher already running (pid=467804)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=467804)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=467799)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=467789)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=498473) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=498483) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=498488) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=498488)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=498483)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=498473)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=535329) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=535352) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=535357) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=535357)
+/srv/TARS5.0/run.sh: line 68: 535357 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=535352)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=535329)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=574283) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=574290) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=574295) → logs/OrderWatcher.log
+[scheduler 12:00] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=581073)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=581087)
+[0;33m  ⚠[0m OrderWatcher already running (pid=581092)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=581092)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=581087)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=581073)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=689737)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=689754)
+[0;33m  ⚠[0m OrderWatcher already running (pid=689759)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=689759)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=689754)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=689737)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=728309) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=728318) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=728323) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=728323)
+/srv/TARS5.0/run.sh: line 68: 728323 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=728318)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=728309)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=771358)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=771373)
+[0;33m  ⚠[0m OrderWatcher already running (pid=771378)
+[scheduler 09:29] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=771889)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=771903)
+[0;33m  ⚠[0m OrderWatcher already running (pid=771908)
+[scheduler 09:32] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=772331)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=772343)
+[0;33m  ⚠[0m OrderWatcher already running (pid=772350)
+[scheduler 09:36] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=772560)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=772570)
+[0;33m  ⚠[0m OrderWatcher already running (pid=772575)
+[scheduler 12:07] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=777700)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=777711)
+[0;33m  ⚠[0m OrderWatcher already running (pid=777717)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=777717)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=777711)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=777700)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=812306) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=812316) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=812321) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=812321)
+/srv/TARS5.0/run.sh: line 63: 812321 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=812316)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=812306)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=853050)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=853057)
+[0;33m  ⚠[0m OrderWatcher already running (pid=853062)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=853062)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=853057)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=853050)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=951307) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=951315) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=951320) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=951320)
+/srv/TARS5.0/run.sh: line 63: 951320 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=951315)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=951307)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=993054)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=993069)
+[0;32m  ✓[0m OrderWatcher started (pid=993078) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=993078)
+/srv/TARS5.0/run.sh: line 68: 993078 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=993069)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=993054)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1037713) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1037722) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=1037727) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=1037727)
+/srv/TARS5.0/run.sh: line 63: 1037727 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1037722)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1037713)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1068182) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1068191) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=1068196) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=1068196)
+/srv/TARS5.0/run.sh: line 68: 1068196 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1068191)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1068182)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1105756) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1105780) → logs/ExecutionEngine.log
+[0;33m  ⚠[0m OrderWatcher already running (pid=1105789)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=1105789)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1105780)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1105756)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=1366846)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=1366863)
+[0;32m  ✓[0m OrderWatcher started (pid=1366872) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=1366872)
+/srv/TARS5.0/run.sh: line 63: 1366872 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1366863)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1366846)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1407584) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1407596) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=1407601) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=1407601)
+/srv/TARS5.0/run.sh: line 68: 1407601 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1407596)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1407584)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1445045) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1445052) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=1445057) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=1445057)
+/srv/TARS5.0/run.sh: line 63: 1445057 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1445052)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1445045)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1551186) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1551197) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=1551206) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=1551206)
+/srv/TARS5.0/run.sh: line 68: 1551206 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1551197)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1551186)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1590184) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1590191) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=1590196) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=1590196)
+/srv/TARS5.0/run.sh: line 68: 1590196 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1590191)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1590184)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1622059) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1622067) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=1622072) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=1622072)
+/srv/TARS5.0/run.sh: line 63: 1622072 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1622067)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1622059)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=1657446)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=1657464)
+[0;33m  ⚠[0m OrderWatcher already running (pid=1657469)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=1657469)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1657464)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1657446)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1695815) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1695822) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=1695841) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=1695841)
+/srv/TARS5.0/run.sh: line 68: 1695841 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1695822)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1695815)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1780989) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1781001) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=1781006) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+  [2mOrderWatcher not running[0m
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1781001)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1780989)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=1820738)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1820750) → logs/ExecutionEngine.log
+[0;33m  ⚠[0m OrderWatcher already running (pid=1820760)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+  [2mOrderWatcher not running[0m
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1820750)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1820738)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1864673) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1864680) → logs/ExecutionEngine.log
+[0;31m  ✗[0m OrderWatcher failed to start — check logs/OrderWatcher.log
+      File "/srv/TARS5.0/OrderWatcher.py", line 513, in main
+        sync_db(force=True)
+      File "/srv/TARS5.0/OrderWatcher.py", line 142, in sync_db
+        _be_shifted     &= cur_pids   # drop IDs of positions that have closed
+    UnboundLocalError: local variable '_be_shifted' referenced before assignment
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+  [2mOrderWatcher not running[0m
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1864680)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1864673)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1899685) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1899694) → logs/ExecutionEngine.log
+[0;31m  ✗[0m OrderWatcher failed to start — check logs/OrderWatcher.log
+      File "/srv/TARS5.0/OrderWatcher.py", line 513, in main
+        sync_db(force=True)
+      File "/srv/TARS5.0/OrderWatcher.py", line 142, in sync_db
+        _be_shifted     &= cur_pids   # drop IDs of positions that have closed
+    UnboundLocalError: local variable '_be_shifted' referenced before assignment
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+  [2mOrderWatcher not running[0m
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1899694)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1899685)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1942319) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1942329) → logs/ExecutionEngine.log
+[0;31m  ✗[0m OrderWatcher failed to start — check logs/OrderWatcher.log
+      File "/srv/TARS5.0/OrderWatcher.py", line 513, in main
+        sync_db(force=True)
+      File "/srv/TARS5.0/OrderWatcher.py", line 142, in sync_db
+        _be_shifted     &= cur_pids   # drop IDs of positions that have closed
+    UnboundLocalError: local variable '_be_shifted' referenced before assignment
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+  [2mOrderWatcher not running[0m
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1942329)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1942319)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2062466) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2062475) → logs/ExecutionEngine.log
+[0;31m  ✗[0m OrderWatcher failed to start — check logs/OrderWatcher.log
+      File "/srv/TARS5.0/OrderWatcher.py", line 513, in main
+        sync_db(force=True)
+      File "/srv/TARS5.0/OrderWatcher.py", line 142, in sync_db
+        _be_shifted     &= cur_pids   # drop IDs of positions that have closed
+    UnboundLocalError: local variable '_be_shifted' referenced before assignment
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+  [2mOrderWatcher not running[0m
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2062475)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2062466)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2111481) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2111488) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2111494) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=2111494)
+/srv/TARS5.0/run.sh: line 63: 2111494 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2111488)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2111481)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2146658)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2146675) → logs/ExecutionEngine.log
+[0;33m  ⚠[0m OrderWatcher already running (pid=2146684)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2146684)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2146675)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2146658)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2184251) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2184259) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2184264) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=2184264)
+/srv/TARS5.0/run.sh: line 68: 2184264 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2184259)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2184251)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2226266) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2226277) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2226285) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=2226285)
+/srv/TARS5.0/run.sh: line 68: 2226285 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2226277)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2226266)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2345594) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2345601) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2345606) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=2345606)
+/srv/TARS5.0/run.sh: line 63: 2345606 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2345601)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2345594)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2376147) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2376156) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2376161) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=2376161)
+/srv/TARS5.0/run.sh: line 63: 2376161 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2376156)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2376147)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2409008) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2409019) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2409024) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=2409024)
+/srv/TARS5.0/run.sh: line 68: 2409024 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2409019)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2409008)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2447771)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2447788)
+[0;32m  ✓[0m OrderWatcher started (pid=2447797) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=2447797)
+/srv/TARS5.0/run.sh: line 63: 2447797 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2447788)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2447771)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2485198) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2485210) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2485215) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=2485215)
+/srv/TARS5.0/run.sh: line 63: 2485215 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2485210)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2485198)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2585337)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2585352)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2585357)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2585357)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2585352)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2585337)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2623183) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2623204) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2623209) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=2623209)
+/srv/TARS5.0/run.sh: line 68: 2623209 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2623204)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2623183)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2659527) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2659546)
+[0;32m  ✓[0m OrderWatcher started (pid=2659555) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=2659555)
+/srv/TARS5.0/run.sh: line 63: 2659555 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2659546)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2659527)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2691766) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2691776) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2691781) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=2691781)
+/srv/TARS5.0/run.sh: line 63: 2691781 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2691776)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2691766)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2722321) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2722328) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2722333) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=2722333)
+/srv/TARS5.0/run.sh: line 68: 2722333 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2722328)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2722321)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2804287)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2804303)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2804308)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=2804308)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2804303)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2804287)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2840549) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2840558) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2840563) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=2840563)
+/srv/TARS5.0/run.sh: line 68: 2840563 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2840558)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2840549)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2871874)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2871889)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2871894)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2871894)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2871889)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2871874)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2900543) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2900563) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2900568) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=2900568)
+/srv/TARS5.0/run.sh: line 68: 2900568 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2900563)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2900543)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2931426)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2931467) → logs/ExecutionEngine.log
+[0;33m  ⚠[0m OrderWatcher already running (pid=2931476)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=2931476)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2931467)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2931426)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3018337) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3018344) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3018349) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=3018349)
+/srv/TARS5.0/run.sh: line 68: 3018349 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3018344)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3018337)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3049011)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=3049027)
+[0;33m  ⚠[0m OrderWatcher already running (pid=3049032)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=3049032)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3049027)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3049011)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3077895) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3077902) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3077907) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=3077907)
+/srv/TARS5.0/run.sh: line 68: 3077907 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3077902)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3077895)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3107039)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=3107046)
+[0;33m  ⚠[0m OrderWatcher already running (pid=3107051)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=3107051)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3107046)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3107039)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3142440) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3142449) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3142454) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=3142454)
+/srv/TARS5.0/run.sh: line 68: 3142454 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3142449)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3142440)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3234989) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3235010) → logs/ExecutionEngine.log
+[0;33m  ⚠[0m OrderWatcher already running (pid=3235019)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3235019)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3235010)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3234989)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3274173) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3274182) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3274187) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3274187)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3274182)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3274173)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3335780) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3335793) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3335798) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3335798)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3335793)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3335780)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3382443) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3382465) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3382470) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3382470)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3382465)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3382443)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3422554) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3422567) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3422572) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3422572)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3422567)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3422554)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3565095)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=3565118)
+[0;33m  ⚠[0m OrderWatcher already running (pid=3565123)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3565123)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3565118)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3565095)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3621380) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3621397) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3621403) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3621403)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3621397)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3621380)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3668986)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3669000) → logs/ExecutionEngine.log
+[0;33m  ⚠[0m OrderWatcher already running (pid=3669009)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3669009)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3669000)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3668986)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3711956) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3711969) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3711974) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3711974)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3711969)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3711956)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3754223) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3754233) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3754238) → logs/OrderWatcher.log
+[scheduler 13:08] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3761563)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=3761573)
+[0;33m  ⚠[0m OrderWatcher already running (pid=3761578)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3761578)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3761573)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3761563)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3873225) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3873236) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3873241) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3873241)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3873236)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3873225)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3917028) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3917039) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3917044) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3917044)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3917039)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3917028)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3962930)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=3962945)
+[0;33m  ⚠[0m OrderWatcher already running (pid=3962958)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3962958)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3962945)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3962930)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=15720) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=15731) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=15736) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=15736)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=15731)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=15720)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=42840) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=42851) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=42856) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=42856)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=42851)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=50630)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=124498) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=124517) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=124522) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=124522)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=124517)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=124498)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=158344) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=158355) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=158360) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=158360)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=158355)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=158344)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=192337) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=192356) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=192361) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=192361)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=192356)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=192337)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=222211) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=222218) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=222223) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=222223)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=222218)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=222211)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=254100) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=254111) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=254116) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=254116)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=254111)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=254100)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=349715) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=349736) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=349741) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=349741)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=349736)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=349715)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=383398) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=383419) → logs/ExecutionEngine.log
+[0;33m  ⚠[0m OrderWatcher already running (pid=383428)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=383428)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=383419)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=383398)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=417832) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=417839) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=417844) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=417844)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=417839)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=417832)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=453340) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=453351) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=453356) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=453356)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=453351)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=453340)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=484850) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=484869) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=484874) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=484874)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=484869)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=484850)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=584050)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=584068)
+[0;33m  ⚠[0m OrderWatcher already running (pid=584073)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=584073)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=584068)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=584050)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=621945) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=621954) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=621959) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=621959)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=621954)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=621945)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=656198) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=656207) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=656212) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=656212)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=656207)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=656198)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=694327) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=694354) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=694359) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=694359)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=694354)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=694327)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=727072) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=727080) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=727085) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=727085)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=727080)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=727072)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=810870)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=810887)
+[0;32m  ✓[0m OrderWatcher started (pid=810896) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=810896)
+/srv/TARS5.0/run.sh: line 68: 810896 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=810887)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=810870)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=842133) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=842144) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=842149) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=842149)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=842144)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=842133)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=878273)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=878290)
+[0;33m  ⚠[0m OrderWatcher already running (pid=878296)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=878296)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=878290)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=878273)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=908823) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=908831) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=908836) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=908836)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=908831)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=908823)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=940725) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=940733) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=940738) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=940738)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=940733)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=940725)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1035273) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1035283) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=1035288) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=1035288)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1035283)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1035273)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1081617) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1081630) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=1081635) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=1081635)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1081630)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1081617)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=1125333)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=1125344)
+[0;33m  ⚠[0m OrderWatcher already running (pid=1125350)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=1125350)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1125344)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1125333)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1164978) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1165006) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=1165011) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=1165011)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1165006)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1164978)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1198941) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1198950) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=1198955) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=1198955)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1198950)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1198941)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1316406) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1316415) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=1316420) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=1316420)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1316415)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1316406)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1358757) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1358767) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=1358772) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=1358772)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1358767)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1358757)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1395858) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1395877) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=1395882) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=1395882)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1395877)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1395858)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1432030) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1432040) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=1432045) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=1432045)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1432040)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1432030)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1464953) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1464970) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=1464975) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=1464975)
+/srv/TARS5.0/run.sh: line 68: 1464975 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1464970)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1464953)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1569027) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1569037) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=1569042) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=1569042)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1569037)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1569027)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1606456) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1606463) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=1606468) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=1606468)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1606463)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1606456)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=1646847)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=1646854)
+[0;33m  ⚠[0m OrderWatcher already running (pid=1646859)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=1646859)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1646854)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1646847)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1680086) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1680093) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=1680098) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=1680098)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1680093)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1680086)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1712744) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1712753) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=1712758) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=1712758)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1712753)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1712744)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1795980) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1796009) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=1796014) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=1796014)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1796009)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1795980)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1830071) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=1830094)
+[0;32m  ✓[0m OrderWatcher started (pid=1830103) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=1830103)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1830094)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1830071)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1858651) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1858662) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=1858667) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=1858667)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1858662)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1858651)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=1892216) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=1892225) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=1892230) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=1892230)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1892225)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1892216)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=1938142)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=1938157)
+[0;33m  ⚠[0m OrderWatcher already running (pid=1938162)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=1938162)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=1938157)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=1938142)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2081198) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2081209) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2081214) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2081214)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2081209)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2081198)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2137509) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2137532) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2137539) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=2137539)
+/srv/TARS5.0/run.sh: line 68: 2137539 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2137532)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2137509)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2198667) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2198684) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2198691) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2198691)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2198684)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2201590)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2256488)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2256519)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2256526)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2256526)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2256519)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2256488)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2322376) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2322390) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2322398) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2322398)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2322390)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2322376)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2493607) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2493620) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2493625) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2493625)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2493620)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2493607)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2556986) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2556999) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2557004) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2557004)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2556999)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2556986)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2624616) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2624629) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2624636) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2624636)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2624629)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2624616)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2686856) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2686881) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2686886) → logs/OrderWatcher.log
+[scheduler 11:56] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2694874)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2694889)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2694897)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2694897)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2694889)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2694874)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2753479) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2753505) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2753510) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2753510)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2753505)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2753479)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=2901186)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=2901205)
+[0;33m  ⚠[0m OrderWatcher already running (pid=2901210)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2901210)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2901205)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2901186)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2933410) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2933417) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2933422) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2933422)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2933417)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2933442)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2964307) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2964327) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2964332) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2964332)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2964327)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2964307)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=2992926) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=2992935) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=2992940) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=2992940)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=2992935)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=2992926)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3021537) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3021557) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3021562) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3021562)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3021557)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3021537)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3090189)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=3090206)
+[0;33m  ⚠[0m OrderWatcher already running (pid=3090211)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3090211)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3090206)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3090189)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3121407) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3121417) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3121422) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=3121422)
+/srv/TARS5.0/run.sh: line 68: 3121422 Killed                  nohup bash -c "cd '$DIR' && exec $cmd" >> "$logfile" 2>&1
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3121417)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3121407)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3153660) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3153667) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3153672) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3153672)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3153667)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3153660)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3185653)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=3185670)
+[0;33m  ⚠[0m OrderWatcher already running (pid=3185675)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3185675)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3185670)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3185653)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3228137) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3228152) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3228157) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3228157)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3228152)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3228137)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3352750) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3352765) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3352770) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3352770)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3352765)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3352750)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3402441) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3402454) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3402459) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3402459)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3402454)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3402441)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3450404)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=3450424)
+[0;33m  ⚠[0m OrderWatcher already running (pid=3450429)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3450429)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3450424)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3450404)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3498302) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3498313) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3498318) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3498318)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3498313)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3498302)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3541553)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=3541573)
+[0;33m  ⚠[0m OrderWatcher already running (pid=3541579)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3541579)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3541573)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3541553)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3668865) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3668876) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3668883) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3668883)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3668876)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3668865)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3714598)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=3714616)
+[0;33m  ⚠[0m OrderWatcher already running (pid=3714621)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;33m  ⚠[0m Force-killed OrderWatcher (pid=3714621)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3714616)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3714598)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3761244) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3761257) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3761262) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3761262)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3761257)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3761244)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;33m  ⚠[0m angelonewebsocket already running (pid=3808781)
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;33m  ⚠[0m ExecutionEngine already running (pid=3808802)
+[0;33m  ⚠[0m OrderWatcher already running (pid=3808807)
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3808807)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3808802)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3808781)
+[scheduler 09:14] Market open (09:15 pre-start) — starting services
+[0;36m[TARS][0m Starting market services …
+[0;32m  ✓[0m angelonewebsocket started (pid=3859804) → logs/angelonewebsocket.log
+[0;36m[TARS][0m   Waiting 15s for AngelOne WS to connect …
+[0;32m  ✓[0m ExecutionEngine started (pid=3859818) → logs/ExecutionEngine.log
+[0;32m  ✓[0m OrderWatcher started (pid=3859823) → logs/OrderWatcher.log
+[scheduler 15:31] Market closed — stopping services
+[0;36m[TARS][0m Market closed — stopping market services …
+[0;32m  ✓[0m Stopped OrderWatcher (pid=3859823)
+[0;32m  ✓[0m Stopped ExecutionEngine (pid=3859818)
+[0;32m  ✓[0m Stopped angelonewebsocket (pid=3859804)

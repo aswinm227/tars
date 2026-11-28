@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TARS — Access</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:      #090b0f;
+      --surface: #0e1117;
+      --border:  #1c2230;
+      --accent:  #00e5ff;
+      --accent2: #ff4d6d;
+      --green:   #00ff9d;
+      --muted:   #3a4a5c;
+      --text:    #c8d6e5;
+      --mono:    'Share Tech Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* ── Scanline overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.08) 2px,
+        rgba(0,0,0,0.08) 4px
+      );
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* ── Grid background ── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 360px;
+      padding: 0 20px;
+      animation: fadeIn 0.6s ease both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Logo ── */
+    .logo-block {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .logo-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--accent), 0 0 24px rgba(0,229,255,0.3);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 8px var(--accent), 0 0 16px rgba(0,229,255,0.3); }
+      50%       { box-shadow: 0 0 16px var(--accent), 0 0 32px rgba(0,229,255,0.5); }
+    }
+
+    .logo-text {
+      font-size: 1.6rem;
+      font-weight: 400;
+      letter-spacing: .25em;
+      color: #fff;
+    }
+
+    .logo-sub {
+      font-size: .6rem;
+      color: var(--muted);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 32px 28px;
+      position: relative;
+    }
+
+    /* top accent line */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    .card-label {
+      font-size: .58rem;
+      letter-spacing: .18em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    /* ── Input ── */
+    .field { position: relative; margin-bottom: 20px; }
+
+    .field input {
+      width: 100%;
+      background: rgba(0,0,0,0.4);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: .85rem;
+      padding: 12px 14px 12px 40px;
+      outline: none;
+      transition: border-color .15s;
+      letter-spacing: .05em;
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(0,229,255,0.08);
+    }
+
+    .field-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: .8rem;
+      pointer-events: none;
+      transition: color .15s;
+    }
+
+    .field input:focus ~ .field-icon { color: var(--accent); }
+
+    /* ── Button ── */
+    .btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid var(--accent);
+      border-radius: 3px;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: .75rem;
+      letter-spacing: .18em;
+      padding: 13px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: background .15s, color .15s, box-shadow .15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: rgba(0,229,255,0.08);
+      box-shadow: 0 0 16px rgba(0,229,255,0.15);
+    }
+
+    .btn:active:not(:disabled) { transform: scale(.99); }
+
+    .btn:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    /* spinner */
+    .spinner {
+      width: 12px; height: 12px;
+      border: 1.5px solid rgba(0,229,255,0.3);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin .6s linear infinite;
+      display: none;
+    }
+    .btn.loading .spinner { display: block; }
+    .btn.loading .btn-txt { display: none; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Error ── */
+    .error-msg {
+      margin-top: 14px;
+      font-size: .68rem;
+      color: var(--accent2);
+      letter-spacing: .05em;
+      min-height: 16px;
+      text-align: center;
+      display: none;
+    }
+    .error-msg.show { display: block; }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: .55rem;
+      color: var(--muted);
+      letter-spacing: .1em;
+    }
+  
+/* ══════════════════════════════════════
+   RESPONSIVE — tablet & desktop
+══════════════════════════════════════ */
+@media (min-width: 768px) {
+  header, .page-header {
+    max-width: 400px;
+    margin-left: auto; margin-right: auto;
+    padding-left: 28px; padding-right: 28px;
+  }
+  .container, .content-wrap, .report-wrap,
+  .history-wrap, .main-wrap {
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+  /* fallback: constrain body padding for pages without wrapper */
+  body > * { box-sizing: border-box; }
+  table { width: 100%; }
+  th, td { padding: 10px 14px; }
+}
+@media (min-width: 1024px) {
+  header, .page-header {
+    max-width: 400px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="logo-block">
+    <div class="logo-mark">
+      <div class="logo-dot"></div>
+      <span class="logo-text">TARS</span>
+    </div>
+    <div class="logo-sub">Tactical Autonomous Risk Simulator</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label">// Secure Access</div>
+
+    <div class="field">
+      <input type="password" id="pwInput" placeholder="Enter access key"
+             autocomplete="current-password" onkeydown="onKey(event)"/>
+      <span class="field-icon">⬡</span>
+    </div>
+
+    <button class="btn" id="loginBtn" onclick="doLogin()">
+      <span class="btn-txt">AUTHENTICATE</span>
+      <div class="spinner"></div>
+    </button>
+
+    <div class="error-msg" id="errMsg"></div>
+  </div>
+
+  <div class="footer">SESSION · ENCRYPTED · 12H TTL</div>
+</div>
+
+<script>
+function onKey(e) {
+  if (e.key === 'Enter') doLogin();
+}
+
+function showError(msg) {
+  const el = document.getElementById('errMsg');
+  el.textContent = '⚠ ' + msg;
+  el.classList.add('show');
+}
+
+function clearError() {
+  document.getElementById('errMsg').classList.remove('show');
+}
+
+async function doLogin() {
+  const pw  = document.getElementById('pwInput').value.trim();
+  const btn = document.getElementById('loginBtn');
+  if (!pw) { showError('Access key required'); return; }
+
+  clearError();
+  btn.classList.add('loading');
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('/login', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ password: pw }),
+    });
+
+    if (res.ok) {
+      // Redirect to dashboard
+      window.location.href = '/';
+    } else {
+      const data = await res.json().catch(() => ({}));
+      showError(data.detail || 'Authentication failed');
+      document.getElementById('pwInput').value = '';
+      document.getElementById('pwInput').focus();
+    }
+  } catch(e) {
+    showError('Connection error — try again');
+  } finally {
+    btn.classList.remove('loading');
+    btn.disabled = false;
+  }
+}
+
+// Focus input on load
+window.addEventListener('load', () => {
+  document.getElementById('pwInput').focus();
+});
+</script>
+</body>
+</html>

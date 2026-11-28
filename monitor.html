@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TARS — Monitor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:      #090b0f;
+      --s1:      #0e1117;
+      --s2:      #111620;
+      --border:  #1c2230;
+      --accent:  #00e5ff;
+      --green:   #26a69a;
+      --red:     #ef5350;
+      --yellow:  #ffd166;
+      --text:    #c9d1d9;
+      --dim:     #6b7280;
+      --mono:    'Share Tech Mono', monospace;
+      --sans:    'Barlow', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100%; }
+    body { max-width: 960px; margin: 0 auto; padding: 16px; }
+
+    body::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,229,255,0.01) 2px, rgba(0,229,255,0.01) 4px);
+    }
+
+    /* ── header ── */
+    .hdr { display: flex; align-items: center; gap: 12px; padding: 12px 0 16px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+    .hdr-logo { font-family: var(--mono); font-size: 1.1rem; color: var(--accent); letter-spacing: .2em; }
+    .hdr-sub  { font-family: var(--mono); font-size: .6rem; color: var(--dim); letter-spacing: .15em; }
+    .hdr-time { font-family: var(--mono); font-size: .72rem; color: var(--dim); margin-left: auto; }
+    .back-btn { font-family: var(--mono); font-size: .6rem; letter-spacing: .1em; color: var(--dim); text-decoration: none; border: 1px solid var(--border); padding: 4px 10px; border-radius: 2px; transition: all .15s; }
+    .back-btn:hover { color: var(--accent); border-color: var(--accent); }
+    .refresh-btn { font-family: var(--mono); font-size: .6rem; letter-spacing: .1em; background: none; color: var(--dim); border: 1px solid var(--border); padding: 4px 10px; border-radius: 2px; cursor: pointer; transition: all .15s; }
+    .refresh-btn:hover { color: var(--accent); border-color: var(--accent); }
+    .refresh-btn:active { opacity: .6; }
+
+    /* ── section label ── */
+    .sec-label { font-family: var(--mono); font-size: .52rem; color: var(--dim); letter-spacing: .18em; text-transform: uppercase; margin-bottom: 8px; padding-left: 2px; }
+
+    /* ── service grid ── */
+    .svc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin-bottom: 24px; }
+    .svc-card { background: var(--s1); border: 1px solid var(--border); border-radius: 3px; padding: 12px 14px; position: relative; overflow: hidden; }
+    .svc-card.alive  { border-color: rgba(38,166,154,.4); }
+    .svc-card.dead   { border-color: rgba(239,83,80,.3); }
+    .svc-card.gray   { border-color: var(--border); }
+    .svc-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; }
+    .svc-card.alive::before  { background: var(--green); }
+    .svc-card.dead::before   { background: var(--red); }
+    .svc-card.gray::before   { background: var(--border); }
+    .svc-name { font-family: var(--mono); font-size: .68rem; color: #fff; letter-spacing: .05em; margin-bottom: 6px; }
+    .svc-status { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .dot.alive { background: var(--green); box-shadow: 0 0 6px var(--green); }
+    .dot.dead  { background: var(--red); }
+    .dot.gray  { background: var(--dim); }
+    .svc-label { font-family: var(--mono); font-size: .62rem; }
+    .svc-label.alive { color: var(--green); }
+    .svc-label.dead  { color: var(--red); }
+    .svc-label.gray  { color: var(--dim); }
+    .svc-pid  { font-family: var(--mono); font-size: .55rem; color: var(--dim); }
+    .svc-mem  { font-family: var(--mono); font-size: .55rem; color: var(--dim); margin-top: 4px; }
+
+    /* ── stat row ── */
+    .stat-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin-bottom: 24px; }
+    .stat-card { background: var(--s1); border: 1px solid var(--border); border-radius: 3px; padding: 10px 14px; }
+    .stat-label { font-family: var(--mono); font-size: .5rem; color: var(--dim); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+    .stat-val   { font-family: var(--mono); font-size: 1.1rem; color: var(--accent); }
+    .stat-sub   { font-family: var(--mono); font-size: .55rem; color: var(--dim); margin-top: 2px; }
+
+    /* ── tick sample ── */
+    .tick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 6px; margin-bottom: 24px; }
+    .tick-cell { background: var(--s2); border: 1px solid var(--border); border-radius: 2px; padding: 6px 10px; display: flex; justify-content: space-between; align-items: center; }
+    .tick-sym  { font-family: var(--mono); font-size: .6rem; color: var(--dim); }
+    .tick-val  { font-family: var(--mono); font-size: .72rem; color: #fff; }
+
+    /* ── log panels ── */
+    .log-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 24px; }
+    @media (max-width: 600px) { .log-grid { grid-template-columns: 1fr; } }
+    .log-panel { background: var(--s1); border: 1px solid var(--border); border-radius: 3px; overflow: hidden; }
+    .log-hdr { background: var(--s2); padding: 6px 12px; border-bottom: 1px solid var(--border); font-family: var(--mono); font-size: .58rem; color: var(--dim); letter-spacing: .1em; display: flex; justify-content: space-between; align-items: center; }
+    .log-hdr .log-dot { width: 6px; height: 6px; border-radius: 50%; }
+    .log-body { padding: 8px 10px; min-height: 80px; max-height: 160px; overflow-y: auto; }
+    .log-line { font-family: var(--mono); font-size: .55rem; color: var(--dim); line-height: 1.6; white-space: pre-wrap; word-break: break-all; }
+    .log-line.err  { color: var(--red); }
+    .log-line.warn { color: var(--yellow); }
+    .log-line.ok   { color: var(--green); }
+    .log-line.info { color: var(--text); }
+    .log-empty { font-family: var(--mono); font-size: .55rem; color: var(--border); padding: 8px 0; }
+
+    /* ── footer ── */
+    .footer { border-top: 1px solid var(--border); padding-top: 12px; font-family: var(--mono); font-size: .55rem; color: var(--border); text-align: center; }
+
+    /* ── loading ── */
+    .loading-overlay { position: fixed; inset: 0; background: rgba(9,11,15,.8); display: flex; align-items: center; justify-content: center; z-index: 100; }
+    .loading-overlay.hidden { display: none; }
+    .spin { width: 28px; height: 28px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .6s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── restart button ── */
+    .restart-wrap { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+    .restart-btn {
+      font-family: var(--mono); font-size: .62rem; letter-spacing: .1em;
+      padding: 7px 18px; background: none; position: relative; overflow: hidden;
+      border: 1px solid rgba(239,83,80,.5); color: var(--red);
+      border-radius: 2px; cursor: pointer; transition: border-color .15s;
+      user-select: none;
+    }
+    .restart-btn:hover { border-color: var(--red); }
+    #restartBar {
+      position: absolute; left: 0; top: 0; height: 100%; width: 0%;
+      background: rgba(239,83,80,.25); pointer-events: none; transition: none;
+    }
+
+  /* ── error banner ── */
+    .err-banner { display: none; background: rgba(239,83,80,.08); border: 1px solid rgba(239,83,80,.3); border-radius: 3px; padding: 10px 14px; margin-bottom: 16px; font-family: var(--mono); font-size: .65rem; color: var(--red); }
+    .err-banner.show { display: block; }
+  
+/* ══════════════════════════════════════
+   RESPONSIVE — tablet & desktop
+══════════════════════════════════════ */
+@media (min-width: 768px) {
+  header, .page-header {
+    max-width: 960px;
+    margin-left: auto; margin-right: auto;
+    padding-left: 28px; padding-right: 28px;
+  }
+  .container, .content-wrap, .report-wrap,
+  .history-wrap, .main-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+  /* fallback: constrain body padding for pages without wrapper */
+  body > * { box-sizing: border-box; }
+  table { width: 100%; }
+  th, td { padding: 10px 14px; }
+}
+@media (min-width: 1024px) {
+  header, .page-header {
+    max-width: 960px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div class="loading-overlay" id="loader"><div class="spin"></div></div>
+
+<div class="hdr">
+  <div>
+    <div class="hdr-logo">TARS // MONITOR</div>
+    <div class="hdr-sub">SYSTEM HEALTH SNAPSHOT</div>
+  </div>
+  <a href="/" class="back-btn">← DASHBOARD</a>
+  <button class="refresh-btn" onclick="loadData()">⟳ REFRESH</button>
+  <div class="hdr-time" id="snapTime">—</div>
+</div>
+
+<div class="err-banner" id="errBanner"></div>
+
+<div class="restart-wrap">
+  <button class="restart-btn" id="restartBtn"
+    onmousedown="startRestart(event)" ontouchstart="startRestart(event)"
+    onmouseup="cancelRestart()" onmouseleave="cancelRestart()"
+    ontouchend="cancelRestart()" ontouchcancel="cancelRestart()">
+    <span id="restartLbl">⚡ HOLD 2s · RESTART TARS</span>
+    <span id="restartBar"></span>
+  </button>
+</div>
+
+<!-- SERVICES -->
+<div class="sec-label">Processes</div>
+<div class="svc-grid" id="svcGrid">
+  <!-- populated by JS -->
+</div>
+
+<!-- STATS -->
+<div class="sec-label">Feed Health</div>
+<div class="stat-row" id="statRow">
+</div>
+
+<!-- TICK SAMPLE -->
+<div class="sec-label">Live Tick Sample</div>
+<div class="tick-grid" id="tickGrid"></div>
+
+<!-- LOGS -->
+<div class="sec-label">Recent Logs</div>
+<div class="log-grid" id="logGrid"></div>
+
+<div class="footer" id="footer">fetched at page load · refresh manually</div>
+
+<script>
+const SVC_LABELS = {
+  main:              'main.py  (FastAPI :8000)',
+  angelonewebsocket: 'angelonewebsocket',
+  ExecutionEngine:   'ExecutionEngine',
+  OrderWatcher:      'OrderWatcher',
+  scheduler:         'scheduler',
+};
+
+// Expected alive: market-hour services only alive during market hours
+const MARKET_SVC = ['angelonewebsocket', 'ExecutionEngine', 'OrderWatcher'];
+
+function colorLine(line) {
+  const l = line.toLowerCase();
+  if (/error|exception|traceback|failed|fatal/.test(l)) return 'err';
+  if (/warn|warning/.test(l)) return 'warn';
+  if (/✓|success|started|connected|login/.test(l)) return 'ok';
+  if (/info/.test(l)) return 'info';
+  return '';
+}
+
+/* ── Emergency restart ── */
+let _rstTimer = null, _rstRaf = null;
+const RST_MS = 2000;
+
+function startRestart(e) {
+  e.preventDefault();
+  if (_rstTimer) return;
+  const bar = document.getElementById('restartBar');
+  const start = performance.now();
+  bar.style.transition = 'none'; bar.style.width = '0%';
+  function tick() {
+    const pct = Math.min(100, (performance.now() - start) / RST_MS * 100);
+    bar.style.width = pct + '%';
+    if (pct < 100) _rstRaf = requestAnimationFrame(tick);
+  }
+  _rstRaf = requestAnimationFrame(tick);
+  _rstTimer = setTimeout(async () => {
+    _rstTimer = null; cancelAnimationFrame(_rstRaf);
+    bar.style.width = '100%';
+    const btn = document.getElementById('restartBtn');
+    btn.disabled = true;
+    document.getElementById('restartLbl').textContent = '⟳ RESTARTING…';
+    try {
+      const res = await fetch('/restart', { method: 'POST' });
+      const d   = await res.json();
+      if (res.ok) {
+        document.getElementById('restartLbl').textContent = '✓ RESTARTING — reconnecting…';
+        // Poll until main.py comes back up, then reload
+        const poll = setInterval(async () => {
+          try {
+            const r = await fetch('/monitor_data');
+            if (r.ok) { clearInterval(poll); location.reload(); }
+          } catch(e) {}
+        }, 1500);
+      } else {
+        document.getElementById('restartLbl').textContent = '⚠ ' + (d.detail || 'FAILED');
+        setTimeout(() => {
+          document.getElementById('restartLbl').textContent = '⚡ HOLD 2s · RESTART TARS';
+          bar.style.width = '0%'; btn.disabled = false;
+        }, 3000);
+      }
+    } catch(e) {
+      // fetch will throw when server goes down — that's expected
+      document.getElementById('restartLbl').textContent = '✓ RESTARTING — reconnecting…';
+      const poll = setInterval(async () => {
+        try {
+          const r = await fetch('/monitor_data');
+          if (r.ok) { clearInterval(poll); location.reload(); }
+        } catch(e) {}
+      }, 1500);
+    }
+  }, RST_MS);
+}
+
+function cancelRestart() {
+  if (_rstTimer) { clearTimeout(_rstTimer); _rstTimer = null; }
+  if (_rstRaf)   { cancelAnimationFrame(_rstRaf); _rstRaf = null; }
+  const bar = document.getElementById('restartBar');
+  if (bar) bar.style.width = '0%';
+}
+
+async function loadData() {
+  document.getElementById('loader').classList.remove('hidden');
+  document.getElementById('errBanner').classList.remove('show');
+  try {
+    const res = await fetch('/monitor_data');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const d = await res.json();
+    render(d);
+  } catch(e) {
+    const b = document.getElementById('errBanner');
+    b.textContent = '⚠ Could not reach /monitor_data — is main.py running? (' + e.message + ')';
+    b.classList.add('show');
+  } finally {
+    document.getElementById('loader').classList.add('hidden');
+  }
+}
+
+function render(d) {
+  document.getElementById('snapTime').textContent = d.time || '—';
+
+  // ── Services ──
+  const grid = document.getElementById('svcGrid');
+  grid.innerHTML = '';
+  const svcs = d.services || {};
+  for (const [key, label] of Object.entries(SVC_LABELS)) {
+    const s     = svcs[key] || {};
+    const alive = s.alive;
+    const cls   = alive ? 'alive' : (s.pid ? 'dead' : 'gray');
+    const card  = document.createElement('div');
+    card.className = `svc-card ${cls}`;
+    card.innerHTML = `
+      <div class="svc-name">${label}</div>
+      <div class="svc-status">
+        <div class="dot ${cls}"></div>
+        <span class="svc-label ${cls}">${alive ? 'RUNNING' : (s.pid ? 'DEAD' : 'NOT STARTED')}</span>
+      </div>
+      <div class="svc-pid">${s.pid ? 'pid ' + s.pid : '—'}</div>
+      ${s.mem_mb != null ? `<div class="svc-mem">${s.mem_mb} MB${s.cpu != null ? '  ·  ' + s.cpu.toFixed(1) + '% CPU' : ''}</div>` : ''}
+    `;
+    grid.appendChild(card);
+  }
+
+  // ── Stats ──
+  const statRow = document.getElementById('statRow');
+  const vix     = d.vix || {};
+  statRow.innerHTML = `
+    <div class="stat-card">
+      <div class="stat-label">India VIX</div>
+      <div class="stat-val">${vix.VIX ?? '—'}</div>
+      <div class="stat-sub">updated ${vix.updated_at ?? '—'}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Tracked Symbols</div>
+      <div class="stat-val">${d.tick_count ?? '—'}</div>
+      <div class="stat-sub">live tick keys</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Candle Store</div>
+      <div class="stat-val">${d.candle_count ?? '—'}</div>
+      <div class="stat-sub">symbols with history</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Feed Status</div>
+      <div class="stat-val" style="color:${d.tick_count > 0 ? 'var(--green)' : 'var(--red)'}">${d.tick_count > 0 ? 'LIVE' : 'NO FEED'}</div>
+      <div class="stat-sub">${d.tick_count > 0 ? 'ticks flowing' : 'check angelonewebsocket'}</div>
+    </div>
+  `;
+
+  // ── Tick sample ──
+  const tickGrid = document.getElementById('tickGrid');
+  tickGrid.innerHTML = '';
+  const sample = d.tick_sample || {};
+  if (Object.keys(sample).length === 0) {
+    tickGrid.innerHTML = '<div style="font-family:var(--mono);font-size:.6rem;color:var(--border);">No ticks yet</div>';
+  } else {
+    for (const [sym, val] of Object.entries(sample)) {
+      const cell = document.createElement('div');
+      cell.className = 'tick-cell';
+      cell.innerHTML = `<span class="tick-sym">${sym}</span><span class="tick-val">${typeof val === 'number' ? val.toFixed(2) : val}</span>`;
+      tickGrid.appendChild(cell);
+    }
+  }
+
+  // ── Logs ──
+  const logGrid = document.getElementById('logGrid');
+  logGrid.innerHTML = '';
+  const logs = d.logs || {};
+  const LOG_ORDER = ['main', 'angelonewebsocket', 'ExecutionEngine', 'OrderWatcher', 'scheduler'];
+  for (const key of LOG_ORDER) {
+    const lines = logs[key] || [];
+    const dot   = (svcs[key]?.alive) ? 'var(--green)' : 'var(--dim)';
+    const panel = document.createElement('div');
+    panel.className = 'log-panel';
+    panel.innerHTML = `
+      <div class="log-hdr">
+        <span>${SVC_LABELS[key] || key}</span>
+        <div class="log-dot" style="background:${dot}"></div>
+      </div>
+      <div class="log-body">
+        ${lines.length
+          ? lines.map(l => `<div class="log-line ${colorLine(l)}">${escHtml(l)}</div>`).join('')
+          : '<div class="log-empty">no log file found</div>'
+        }
+      </div>
+    `;
+    // auto-scroll to bottom
+    const body = panel.querySelector('.log-body');
+    panel.appendChild(document.createElement('div'));
+    logGrid.appendChild(panel);
+    requestAnimationFrame(() => { body.scrollTop = body.scrollHeight; });
+  }
+
+  document.getElementById('footer').textContent =
+    `fetched at ${new Date().toLocaleTimeString()} · click ⟳ REFRESH to reload`;
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// Load on page open
+loadData();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+[I 261127 09:14:39 angelonewebsocket:251] 📡 Connecting to SmartAPI WebSocket …
+[I 261127 09:14:39 angelonewebsocket:328] 🚀 LTP Relay WebSocket running at ws://localhost:9000
+[I 261127 09:14:40 angelonewebsocket:233] SmartAPI WebSocket opened ✅
+[I 261127 09:14:40 angelonewebsocket:302] 🔗 Client connected (1 total)
+[I 261127 09:14:47 angelonewebsocket:302] 🔗 Client connected (2 total)
+[I 261127 10:14:40 angelonewebsocket:271] [VIX] refreshed → 16.56  (10:14:40)
+[I 261127 11:14:41 angelonewebsocket:271] [VIX] refreshed → 16.61  (11:14:41)
+[I 261127 12:14:42 angelonewebsocket:271] [VIX] refreshed → 16.59  (12:14:42)
+[I 261127 13:14:43 angelonewebsocket:271] [VIX] refreshed → 16.52  (13:14:43)
+[I 261127 14:14:44 angelonewebsocket:271] [VIX] refreshed → 16.55  (14:14:44)
+[I 261127 15:14:44 angelonewebsocket:271] [VIX] refreshed → 16.49  (15:14:44)
+[I 261127 15:31:08 angelonewebsocket:318] ❌ Client disconnected

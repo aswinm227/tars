@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TARS · Adapter Monitor</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0c0e10;
+    --surface:   #13171a;
+    --border:    #1e2428;
+    --muted:     #3a4148;
+    --dim:       #6b7580;
+    --text:      #d4dbe2;
+    --bright:    #eef2f6;
+    --green:     #2dce89;
+    --green-dim: #1a4a36;
+    --red:       #f75555;
+    --red-dim:   #4a1a1a;
+    --amber:     #f7a935;
+    --amber-dim: #3d2a0a;
+    --blue:      #4aa8f7;
+    --mono:      'IBM Plex Mono', monospace;
+    --sans:      'IBM Plex Sans', sans-serif;
+  }
+
+  html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 14px; }
+
+  /* ── Layout ── */
+  .shell { display: grid; grid-template-rows: 52px 1fr; height: 100vh; }
+
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px; border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .topbar-left { display: flex; align-items: center; gap: 12px; }
+  .logo { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--bright); letter-spacing: .08em; }
+  .logo span { color: var(--green); }
+
+  .status-pill {
+    display: flex; align-items: center; gap: 6px;
+    padding: 3px 10px; border-radius: 20px;
+    font-family: var(--mono); font-size: 11px; font-weight: 500;
+    background: var(--green-dim); color: var(--green); border: 1px solid #2dce8944;
+    transition: all .3s;
+  }
+  .status-pill.disconnected { background: var(--red-dim); color: var(--red); border-color: #f7555544; }
+  .status-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: pulse 2s infinite; }
+  .status-pill.disconnected .dot { animation: none; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  .topbar-right { display: flex; align-items: center; gap: 16px; }
+  .counter { font-family: var(--mono); font-size: 12px; color: var(--dim); }
+  .counter b { color: var(--text); }
+  .btn-clear {
+    padding: 5px 12px; border-radius: 6px; border: 1px solid var(--border);
+    background: transparent; color: var(--dim); font-family: var(--sans); font-size: 12px;
+    cursor: pointer; transition: all .15s;
+  }
+  .btn-clear:hover { border-color: var(--muted); color: var(--text); }
+
+  /* ── Body split ── */
+  .body { display: grid; grid-template-columns: 1fr 300px; overflow: hidden; }
+
+  /* ── Event feed ── */
+  .feed-wrap { overflow-y: auto; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .feed-wrap::-webkit-scrollbar { width: 4px; }
+  .feed-wrap::-webkit-scrollbar-track { background: transparent; }
+  .feed-wrap::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 2px; }
+
+  .empty-state {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    height: 100%; gap: 12px; color: var(--muted);
+  }
+  .empty-state .icon { font-size: 32px; opacity: .4; }
+  .empty-state p { font-family: var(--mono); font-size: 12px; }
+
+  /* ── Event card ── */
+  .event-card {
+    border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface); overflow: hidden;
+    animation: slideIn .2s ease-out;
+  }
+  @keyframes slideIn { from { opacity:0; transform: translateY(-6px); } to { opacity:1; transform: translateY(0); } }
+
+  .event-card.open  { border-left: 3px solid var(--green); }
+  .event-card.close { border-left: 3px solid var(--red); }
+
+  .card-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border-bottom: 1px solid var(--border);
+  }
+  .badge {
+    font-family: var(--mono); font-size: 10px; font-weight: 500;
+    padding: 2px 7px; border-radius: 4px; letter-spacing: .06em;
+  }
+  .badge.open  { background: var(--green-dim); color: var(--green); }
+  .badge.close { background: var(--red-dim);   color: var(--red);   }
+  .badge.buy   { background: #0d2e4a; color: var(--blue); }
+  .badge.sell  { background: #2e1a1a; color: var(--red); }
+  .badge.sl    { background: var(--red-dim);   color: var(--red); }
+  .badge.tp    { background: var(--green-dim); color: var(--green); }
+  .badge.sq    { background: var(--amber-dim); color: var(--amber); }
+
+  .symbol { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--bright); flex: 1; }
+  .card-time { font-family: var(--mono); font-size: 11px; color: var(--dim); margin-left: auto; }
+
+  .card-body { padding: 10px 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; }
+  .kv { display: flex; flex-direction: column; gap: 2px; }
+  .kv .k { font-size: 10px; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; }
+  .kv .v { font-family: var(--mono); font-size: 12px; color: var(--text); }
+  .kv .v.pos { color: var(--green); }
+  .kv .v.neg { color: var(--red); }
+  .kv .v.hi  { color: var(--bright); }
+
+  .card-raw {
+    padding: 8px 14px; border-top: 1px solid var(--border);
+    font-family: var(--mono); font-size: 10px; color: var(--dim);
+    white-space: pre-wrap; word-break: break-all;
+    cursor: pointer; transition: color .15s;
+  }
+  .card-raw:hover { color: var(--text); }
+  .card-raw.expanded { color: var(--text); }
+
+  /* ── Stats sidebar ── */
+  .sidebar { border-left: 1px solid var(--border); padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+
+  .sidebar-section h3 {
+    font-size: 10px; text-transform: uppercase; letter-spacing: .1em;
+    color: var(--dim); margin-bottom: 10px;
+  }
+
+  .stat-row { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-label { font-size: 12px; color: var(--dim); }
+  .stat-val { font-family: var(--mono); font-size: 13px; color: var(--text); }
+  .stat-val.pos { color: var(--green); }
+  .stat-val.neg { color: var(--red); }
+
+  .recent-sym {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 5px 8px; border-radius: 5px; margin-bottom: 4px;
+    background: var(--bg); font-family: var(--mono); font-size: 11px;
+  }
+  .recent-sym .rs-name { color: var(--text); }
+  .recent-sym .rs-side { font-size: 10px; }
+  .recent-sym .rs-side.buy  { color: var(--blue); }
+  .recent-sym .rs-side.sell { color: var(--red); }
+
+  @media (max-width: 700px) {
+    .body { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="logo">TARS <span>·</span> ADAPTER</div>
+      <div class="status-pill disconnected" id="pill">
+        <span class="dot"></span>
+        <span id="pill-text">connecting</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="counter">events: <b id="ctr">0</b></div>
+      <button class="btn-clear" onclick="clearFeed()">clear</button>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="body">
+
+    <!-- Feed -->
+    <div class="feed-wrap" id="feed">
+      <div class="empty-state" id="empty">
+        <div class="icon">⬡</div>
+        <p>waiting for adapter events…</p>
+      </div>
+    </div>
+
+    <!-- Sidebar stats -->
+    <div class="sidebar">
+      <div class="sidebar-section">
+        <h3>session stats</h3>
+        <div class="stat-row"><span class="stat-label">positions opened</span><span class="stat-val" id="s-open">0</span></div>
+        <div class="stat-row"><span class="stat-label">positions closed</span><span class="stat-val" id="s-close">0</span></div>
+        <div class="stat-row"><span class="stat-label">SL hits</span><span class="stat-val neg" id="s-sl">0</span></div>
+        <div class="stat-row"><span class="stat-label">TP hits</span><span class="stat-val pos" id="s-tp">0</span></div>
+        <div class="stat-row"><span class="stat-label">squareoffs</span><span class="stat-val" id="s-sq">0</span></div>
+        <div class="stat-row"><span class="stat-label">net PNL (session)</span><span class="stat-val" id="s-pnl">₹0</span></div>
+      </div>
+      <div class="sidebar-section">
+        <h3>recent symbols</h3>
+        <div id="recent-syms"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  let count = 0, opens = 0, closes = 0, slHits = 0, tpHits = 0, sqHits = 0, netPnl = 0;
+  const recentSyms = [];
+
+  const feed    = document.getElementById('feed');
+  const empty   = document.getElementById('empty');
+  const pill    = document.getElementById('pill');
+  const pillTxt = document.getElementById('pill-text');
+
+  function setStatus(connected) {
+    pill.className = 'status-pill' + (connected ? '' : ' disconnected');
+    pillTxt.textContent = connected ? 'live' : 'reconnecting…';
+  }
+
+  function clearFeed() {
+    feed.innerHTML = '';
+    feed.appendChild(empty);
+    empty.style.display = 'flex';
+    count = opens = closes = slHits = tpHits = sqHits = netPnl = 0;
+    recentSyms.length = 0;
+    updateStats();
+  }
+
+  function updateStats() {
+    document.getElementById('ctr').textContent    = count;
+    document.getElementById('s-open').textContent  = opens;
+    document.getElementById('s-close').textContent = closes;
+    document.getElementById('s-sl').textContent    = slHits;
+    document.getElementById('s-tp').textContent    = tpHits;
+    document.getElementById('s-sq').textContent    = sqHits;
+    const pnlEl = document.getElementById('s-pnl');
+    pnlEl.textContent = (netPnl >= 0 ? '+' : '') + '₹' + netPnl.toFixed(2);
+    pnlEl.className   = 'stat-val ' + (netPnl >= 0 ? 'pos' : 'neg');
+
+    const container = document.getElementById('recent-syms');
+    container.innerHTML = '';
+    recentSyms.slice(-8).reverse().forEach(s => {
+      const d = document.createElement('div');
+      d.className = 'recent-sym';
+      d.innerHTML = `<span class="rs-name">${s.symbol}</span><span class="rs-side ${s.side.toLowerCase()}">${s.side}</span>`;
+      container.appendChild(d);
+    });
+  }
+
+  function reasonBadge(reason) {
+    if (!reason) return '';
+    const cls = reason === 'SL' ? 'sl' : reason === 'TP' ? 'tp' : 'sq';
+    return `<span class="badge ${cls}">${reason}</span>`;
+  }
+
+  function renderOpen(e) {
+    opens++;
+    recentSyms.push({ symbol: e.symbol, side: e.side });
+    const spotTag = e.spot_triggered ? ' <span class="badge sq">SPOT</span>' : '';
+    return `
+      <div class="event-card open">
+        <div class="card-header">
+          <span class="badge open">OPEN</span>
+          <span class="badge ${e.side.toLowerCase()}">${e.side}</span>
+          ${spotTag}
+          <span class="symbol">${e.symbol}</span>
+          <span class="card-time">${e.time}</span>
+        </div>
+        <div class="card-body">
+          <div class="kv"><span class="k">lots</span><span class="v hi">${e.lots}</span></div>
+          <div class="kv"><span class="k">units</span><span class="v">${e.abs_qty}</span></div>
+          <div class="kv"><span class="k">fill price</span><span class="v hi">₹${e.price?.toFixed(2) ?? '—'}</span></div>
+          <div class="kv"><span class="k">source</span><span class="v">${e.source}</span></div>
+          <div class="kv"><span class="k">stoploss</span><span class="v neg">${e.stoploss ? '₹' + e.stoploss.toFixed(2) : '—'}</span></div>
+          <div class="kv"><span class="k">takeprofit</span><span class="v pos">${e.takeprofit ? '₹' + e.takeprofit.toFixed(2) : '—'}</span></div>
+        </div>
+        <div class="card-raw" onclick="toggleRaw(this)">${abbrevJson(e)}</div>
+      </div>`;
+  }
+
+  function renderClose(e) {
+    closes++;
+    netPnl += e.pnl || 0;
+    recentSyms.push({ symbol: e.symbol, side: e.exit_side });
+    const pnlCls = (e.pnl >= 0) ? 'pos' : 'neg';
+    const pnlStr = (e.pnl >= 0 ? '+' : '') + '₹' + (e.pnl?.toFixed(2) ?? '0');
+    if (e.reason === 'SL') slHits++;
+    else if (e.reason === 'TP') tpHits++;
+    else sqHits++;
+    return `
+      <div class="event-card close">
+        <div class="card-header">
+          <span class="badge close">CLOSE</span>
+          <span class="badge ${e.exit_side.toLowerCase()}">${e.exit_side}</span>
+          ${reasonBadge(e.reason)}
+          <span class="symbol">${e.symbol}</span>
+          <span class="card-time">${e.time}</span>
+        </div>
+        <div class="card-body">
+          <div class="kv"><span class="k">lots</span><span class="v hi">${e.lots}</span></div>
+          <div class="kv"><span class="k">pnl</span><span class="v ${pnlCls}">${pnlStr}</span></div>
+          <div class="kv"><span class="k">entry price</span><span class="v">₹${e.avg_price?.toFixed(2) ?? '—'}</span></div>
+          <div class="kv"><span class="k">exit price</span><span class="v hi">₹${e.exit_price?.toFixed(2) ?? '—'}</span></div>
+          <div class="kv"><span class="k">reason</span><span class="v">${e.reason}</span></div>
+          <div class="kv"><span class="k">nifty spot</span><span class="v">${e.nifty_spot ? e.nifty_spot.toFixed(1) : '—'}</span></div>
+        </div>
+        <div class="card-raw" onclick="toggleRaw(this)">${abbrevJson(e)}</div>
+      </div>`;
+  }
+
+  function abbrevJson(e) {
+    const s = JSON.stringify(e, null, 2);
+    return s.length > 180 ? s.slice(0, 180) + '… (click to expand)' : s;
+  }
+
+  function toggleRaw(el) {
+    if (el.classList.contains('expanded')) {
+      const e = JSON.parse(el.dataset.full);
+      el.textContent = abbrevJson(e);
+      el.classList.remove('expanded');
+    } else {
+      el.classList.add('expanded');
+      el.textContent = el.dataset.full;
+    }
+  }
+
+  function addEvent(e) {
+    empty.style.display = 'none';
+    count++;
+    let html = '';
+    if (e.hook === 'on_position_open')  html = renderOpen(e);
+    if (e.hook === 'on_position_close') html = renderClose(e);
+    if (!html) return;
+
+    const div = document.createElement('div');
+    div.innerHTML = html;
+    const card = div.firstElementChild;
+    // Store full JSON on the raw element for expand
+    const raw = card.querySelector('.card-raw');
+    if (raw) raw.dataset.full = JSON.stringify(e, null, 2);
+
+    feed.insertBefore(card, feed.firstChild);
+    updateStats();
+  }
+
+  // ── SSE connection with auto-reconnect ────────────────────────────────────
+  let es;
+  function connect() {
+    setStatus(false);
+    es = new EventSource('/adapter-stream');
+    es.onopen = () => setStatus(true);
+    es.onmessage = (msg) => {
+      try { addEvent(JSON.parse(msg.data)); } catch(e) {}
+    };
+    es.onerror = () => {
+      setStatus(false);
+      es.close();
+      setTimeout(connect, 3000);
+    };
+  }
+  connect();
+</script>
+</body>
+</html>

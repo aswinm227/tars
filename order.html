@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>TARS — Order</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
+  <style>
+    :root {
+      --bg:      #090b0f;
+      --s1:      #0e1117;
+      --s2:      #111620;
+      --bd:      #1c2230;
+      --bd2:     #232d3f;
+      --accent:  #00e5ff;
+      --green:   #00ff9d;
+      --red:     #ff4d6d;
+      --yellow:  #ffd166;
+      --text:    #c9d1d9;
+      --dim:     #6b7280;
+      --mono:    'Share Tech Mono', monospace;
+      --sans:    'Barlow', sans-serif;
+      /* mobile touch target */
+      --touch:   30px;
+    }
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+
+    html, body {
+      height:100%; background:var(--bg); color:var(--text);
+      font-family:var(--sans); overflow-x:hidden;
+      /* prevent rubber-band scroll revealing white bg */
+      overscroll-behavior:none;
+    }
+    body::before {
+      content:''; position:fixed; inset:0; pointer-events:none; z-index:9999;
+      background:repeating-linear-gradient(0deg,transparent,transparent 2px,
+        rgba(0,229,255,.011) 2px,rgba(0,229,255,.011) 4px);
+    }
+
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.3;transform:scale(.65)} }
+    @keyframes spin   { to{transform:rotate(360deg)} }
+    @keyframes fadein { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+
+    /* ── HEADER ─────────────────────────────────────────── */
+    header {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 14px; height:50px;
+      border-bottom:1px solid var(--bd);
+      background:rgba(9,11,15,.97); backdrop-filter:blur(14px);
+      position:sticky; top:0; z-index:200;
+    }
+    .logo {
+      font-family:var(--mono); font-size:.88rem; color:var(--accent);
+      letter-spacing:.18em; display:flex; align-items:center; gap:8px; cursor:pointer;
+      min-width:60px;
+    }
+    .logo-dot { width:8px; height:8px; border-radius:50%; background:var(--accent);
+      animation:pulse 2s ease-in-out infinite; flex-shrink:0; }
+
+    .hdr-mid { display:flex; flex-direction:column; align-items:center; gap:2px; flex:1; }
+    .hdr-sym  { font-family:var(--mono); font-size:1rem; color:#fff;
+      letter-spacing:.06em; line-height:1; }
+    .hdr-ltp  { font-family:var(--mono); font-size:.7rem; letter-spacing:.08em;
+      color:var(--accent); transition:color .2s; }
+    .hdr-ltp.up { color:var(--green); }
+    .hdr-ltp.dn { color:var(--red);   }
+
+    .back-btn {
+      font-family:var(--mono); font-size:.62rem; letter-spacing:.1em;
+      color:var(--dim); background:none; border:1px solid var(--bd);
+      padding:8px 14px; border-radius:2px; cursor:pointer; text-decoration:none;
+      transition:all .15s; white-space:nowrap; min-height:var(--touch);
+      display:flex; align-items:center;
+    }
+    .back-btn:hover { color:var(--accent); border-color:var(--accent); }
+
+    /* ── MARKET STRIP ───────────────────────────────────── */
+    .mkt-strip {
+      display:grid; grid-template-columns:1fr 1fr 1fr;
+      border-bottom:1px solid var(--bd);
+    }
+    .mkt-cell { padding:8px 10px; border-right:1px solid var(--bd); }
+    .mkt-cell:last-child { border-right:none; }
+    .mkt-name { font-family:var(--mono); font-size:.5rem; color:var(--dim);
+      letter-spacing:.1em; text-transform:uppercase; }
+    .mkt-val  { font-family:var(--mono); font-size:.85rem; color:#fff; margin-top:2px; }
+    .mkt-val.vix-val { color:var(--yellow); }
+
+    /* ── CHART BLOCK ────────────────────────────────────── */
+    .chart-block { background:var(--s1); border-bottom:1px solid var(--bd); }
+
+    .chart-tabs {
+      display:flex; gap:0; border-bottom:1px solid var(--bd);
+      overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+    }
+    .chart-tabs::-webkit-scrollbar { display:none; }
+    .ctab {
+      font-family:var(--mono); font-size:.58rem; letter-spacing:.08em;
+      padding:10px 16px; border:none; border-right:1px solid var(--bd);
+      background:none; color:var(--dim); cursor:pointer; white-space:nowrap;
+      transition:all .13s; flex-shrink:0; position:relative;
+      min-height:var(--touch);
+    }
+    .ctab::after {
+      content:''; position:absolute; bottom:0; left:0; right:0;
+      height:2px; background:transparent; transition:background .13s;
+    }
+    .ctab.on { color:var(--accent); background:rgba(0,229,255,.05); }
+    .ctab.on::after { background:var(--accent); }
+
+    .chart-topbar {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:6px 12px 5px;
+    }
+    .chart-sym-lbl { font-family:var(--mono); font-size:.56rem; color:var(--dim);
+      letter-spacing:.08em; display:flex; align-items:center; gap:5px; }
+    .live-dot { width:6px; height:6px; border-radius:50%; background:var(--green);
+      animation:pulse .9s ease-in-out infinite; display:none; }
+    .tf-row { display:flex; gap:4px; }
+    .tf-btn {
+      font-family:var(--mono); font-size:.56rem; padding:6px 10px;
+      border:1px solid var(--bd2); border-radius:2px; background:none;
+      color:var(--dim); cursor:pointer; transition:all .12s;
+      min-height:36px; min-width:36px;
+    }
+    .tf-btn.on  { border-color:var(--accent); color:var(--accent); background:rgba(0,229,255,.07); }
+
+    #chartStage   { height:165px; position:relative; }
+    #chartDiv     { width:100%; height:100%; }
+    #chartMsg     {
+      position:absolute; inset:0; display:flex; align-items:center;
+      justify-content:center; background:rgba(9,11,15,.72);
+      font-family:var(--mono); font-size:.62rem; color:var(--dim);
+      letter-spacing:.1em; gap:8px;
+    }
+    .mini-spin { width:12px; height:12px; border:2px solid var(--bd);
+      border-top-color:var(--accent); border-radius:50%; animation:spin .55s linear infinite; }
+
+    .chart-footer {
+      display:grid; grid-template-columns:repeat(5,1fr);
+      background:var(--s2); border-top:1px solid var(--bd); padding:5px 8px;
+    }
+    .cf { text-align:center; }
+    .cf-l { font-family:var(--mono); font-size:.47rem; color:var(--dim);
+      letter-spacing:.06em; text-transform:uppercase; }
+    .cf-v { font-family:var(--mono); font-size:.68rem; color:var(--text); margin-top:1px; }
+    .cf-v.up { color:var(--green); } .cf-v.dn { color:var(--red); }
+
+    /* ── ORDER FORM ─────────────────────────────────────── */
+    .form-wrap {
+      padding:14px 14px calc(env(safe-area-inset-bottom, 0px) + 28px);
+      animation:fadein .2s ease;
+    }
+
+    /* BUY / SELL */
+    .side-bar {
+      display:grid; grid-template-columns:1fr 1fr;
+      border:1px solid var(--bd); border-radius:3px;
+      overflow:hidden; margin-bottom:12px;
+    }
+    .side-btn {
+      font-family:var(--mono); font-size:.88rem; letter-spacing:.15em;
+      padding:0; height:25px; border:none; cursor:pointer;
+      background:var(--s2); color:var(--dim);
+      transition:all .15s; position:relative;
+    }
+    .side-btn + .side-btn { border-left:1px solid var(--bd); }
+    .side-btn::after {
+      content:''; position:absolute; bottom:0; left:0; right:0;
+      height:2px; background:transparent; transition:background .15s;
+    }
+    .side-btn.buy.active  { color:var(--green); background:rgba(0,255,157,.07); }
+    .side-btn.buy.active::after  { background:var(--green); }
+    .side-btn.sell.active { color:var(--red);   background:rgba(255,77,109,.07); }
+    .side-btn.sell.active::after { background:var(--red); }
+
+    /* mode + qty */
+    .row-mode-qty {
+      display:grid; grid-template-columns:auto 1fr; gap:10px;
+      align-items:end; margin-bottom:12px;
+    }
+    .mode-grp { display:flex; border:1px solid var(--bd); border-radius:2px; overflow:hidden; }
+    .mode-btn {
+      font-family:var(--mono); font-size:.65rem; letter-spacing:.1em;
+      padding:0 20px; height:var(--touch); border:none;
+      background:var(--s2); color:var(--dim);
+      cursor:pointer; transition:all .13s;
+    }
+    .mode-btn + .mode-btn { border-left:1px solid var(--bd); }
+    .mode-btn.active { color:var(--accent); background:rgba(0,229,255,.08); }
+
+    .field-wrap { display:flex; flex-direction:column; gap:5px; }
+    .field-label {
+      font-family:var(--mono); font-size:.52rem; letter-spacing:.12em;
+      color:var(--dim); text-transform:uppercase;
+      display:flex; align-items:center; gap:6px;
+    }
+
+    /* price + sl */
+    .row-price-sl {
+      display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;
+    }
+    .field-input {
+      width:100%; background:var(--bg); border:1px solid var(--bd);
+      color:#fff; font-family:var(--mono); font-size:1rem;
+      padding:0 12px; height:var(--touch); border-radius:2px;
+      transition:border-color .15s; -webkit-appearance:none;
+      /* bigger tap area */
+    }
+    .field-input:focus { outline:none; border-color:var(--accent); }
+    .field-input::placeholder { color:var(--dim); opacity:.5; }
+    .field-input:disabled { color:var(--dim); border-style:dashed; cursor:not-allowed; }
+    .field-hint { font-family:var(--mono); font-size:.54rem; color:var(--red);
+      min-height:14px; letter-spacing:.03em; }
+
+    /* qty stepper */
+    .qty-stepper { display:flex; border:1px solid var(--bd); border-radius:2px;
+      overflow:hidden; height:var(--touch); }
+    .qty-btn {
+      width:44px; background:var(--s2); border:none; color:var(--dim);
+      font-size:1.25rem; cursor:pointer; font-family:var(--mono);
+      transition:all .12s; flex-shrink:0;
+    }
+    .qty-btn:active { color:var(--accent); background:rgba(0,229,255,.08); }
+    .qty-input {
+      flex:1; text-align:center; background:var(--bg); border:none;
+      border-left:1px solid var(--bd); border-right:1px solid var(--bd);
+      color:#fff; font-family:var(--mono); font-size:1rem;
+      padding:4px; -webkit-appearance:none;
+    }
+    .qty-input:focus { outline:none; }
+
+    /* vix tag */
+    .vix-tag {
+      font-size:.46rem; color:var(--yellow);
+      border:1px solid rgba(255,209,102,.3);
+      padding:2px 5px; border-radius:2px; letter-spacing:.05em;
+    }
+
+    /* TP */
+    .opt-label { font-size:.44rem; color:var(--dim); letter-spacing:.04em; }
+
+    /* ── CAPITAL + MAX LOSS SUMMARY ─────────────────────── */
+    .cap-strip {
+      display:grid; grid-template-columns:1fr 1fr;
+      border:1px solid var(--bd); border-radius:2px;
+      gap:1px; background:var(--bd); margin-bottom:12px;
+    }
+    /* second row spans full width */
+    .cap-strip .cap-cell.wide {
+      grid-column: 1 / -1;
+    }
+    .cap-cell { background:var(--s2); padding:10px 12px; }
+    .cap-lbl  { font-family:var(--mono); font-size:.5rem; color:var(--dim);
+      letter-spacing:.08em; text-transform:uppercase; }
+    .cap-val  { font-family:var(--mono); font-size:.9rem; color:var(--text); margin-top:4px; }
+    .cap-val.hi   { color:var(--accent); }
+    .cap-val.bad  { color:var(--red); }
+    .cap-val.loss { color:var(--red); }
+    /* max loss row — more prominent */
+    .cap-cell.wide .cap-lbl { font-size:.52rem; }
+    .cap-cell.wide .cap-val { font-size:1rem; }
+
+    /* row 2: available + deployed */
+    .cap-strip-b {
+      display:grid; grid-template-columns:1fr 1fr;
+      border:1px solid var(--bd); border-top:none; border-radius:0 0 2px 2px;
+      gap:1px; background:var(--bd); margin-top:-1px; margin-bottom:12px;
+    }
+    .cap-strip-b .cap-cell { background:var(--s2); }
+
+    /* submit */
+    .submit-btn {
+      width:100%; height:56px; font-family:var(--mono); font-size:.88rem;
+      letter-spacing:.18em; border:none; border-radius:2px; cursor:pointer;
+      transition:opacity .15s, transform .1s; position:relative;
+      overflow:hidden; font-weight:600;
+      /* safe area padding for notched phones */
+      padding-bottom:env(safe-area-inset-bottom, 0px);
+    }
+    .submit-btn.buy-mode  { background:var(--green); color:#000; }
+    .submit-btn.sell-mode { background:var(--red);   color:#fff; }
+    .submit-btn:active   { transform:scale(.985); opacity:.82; }
+    .submit-btn:disabled { opacity:.35; cursor:not-allowed; }
+    .submit-btn .spinner {
+      display:none; width:14px; height:14px;
+      border:2px solid rgba(0,0,0,.25); border-top-color:#000;
+      border-radius:50%; animation:spin .5s linear infinite;
+      position:absolute; right:16px; top:50%; transform:translateY(-50%);
+    }
+    .submit-btn.loading .spinner { display:block; }
+    .submit-btn.loading { pointer-events:none; }
+
+    /* toast */
+    .toast {
+      position:fixed; bottom:calc(20px + env(safe-area-inset-bottom, 0px));
+      left:50%; transform:translateX(-50%) translateY(80px);
+      font-family:var(--mono); font-size:.7rem; letter-spacing:.07em;
+      padding:10px 22px; border-radius:3px; transition:transform .28s ease;
+      z-index:600; white-space:nowrap; pointer-events:none;
+    }
+    .toast.error   { background:rgba(255,77,109,.14); border:1px solid var(--red);   color:var(--red); }
+    .toast.success { background:rgba(0,255,157,.12);  border:1px solid var(--green); color:var(--green); }
+    .toast.show    { transform:translateX(-50%) translateY(0); }
+
+
+
+    /* ── RESPONSIVE ─────────────────────────────────────── */
+    /* on very small screens shrink font a touch */
+    @media (max-width: 360px) {
+      .mode-btn { padding:0 13px; font-size:.6rem; }
+      .side-btn { font-size:.78rem; }
+      .cap-val  { font-size:.82rem; }
+    }
+  
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE — tablet (768px+) and desktop (1024px+)
+═══════════════════════════════════════════════════════════════════════════ */
+@media (min-width: 768px) {
+  body { max-width: 100%; }
+
+  header {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 14px 24px;
+  }
+
+  /* Two-column shell */
+  .page-body {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    grid-template-rows: auto 1fr;
+    gap: 0 16px;
+    align-items: start;
+    padding: 16px 16px 40px;
+  }
+
+  /* Market strip spans full width above both columns */
+  .mkt-strip {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+    border-radius: 4px;
+  }
+
+  /* Chart block takes left column */
+  .chart-block {
+    grid-column: 1;
+    grid-row: 2;
+    position: sticky;
+    top: 72px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  #chartDiv, #chartStage { height: 340px !important; }
+
+  /* Form takes right column */
+  .form-wrap {
+    grid-column: 2;
+    grid-row: 2;
+    max-width: 360px;
+    border-radius: 4px;
+  }
+
+  .order-summary { margin-top: 12px; }
+}
+
+@media (min-width: 1024px) {
+  .page-body {
+    max-width: 1100px;
+    grid-template-columns: 1fr 380px;
+  }
+
+  .form-wrap { max-width: 380px; }
+  #chartDiv, #chartStage { height: 400px !important; }
+}
+
+  
+    /* Max-loss cap colour states */
+    .cap-val.loss.near   { color: #ff9d3d !important; }   /* within 80% of cap */
+    .cap-val.loss.breach { color: var(--red) !important; animation: blink-loss 0.7s step-start infinite; }
+    @keyframes blink-loss { 50% { opacity: 0.45; } }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo" onclick="window.location.href='/'">
+    <div class="logo-dot"></div>TARS
+  </div>
+  <div class="hdr-mid">
+    <div class="hdr-sym" id="hdrSym">—</div>
+    <div class="hdr-ltp" id="hdrLtp">LTP —</div>
+  </div>
+  <a href="#" class="back-btn" id="backBtn">← BACK</a>
+</header>
+
+<div class="page-body">
+<!-- MARKET STRIP -->
+<div class="mkt-strip">
+  <div class="mkt-cell">
+    <div class="mkt-name">NIFTY</div>
+    <div class="mkt-val" id="mktNifty">—</div>
+  </div>
+  <div class="mkt-cell">
+    <div class="mkt-name">BANK NIFTY</div>
+    <div class="mkt-val" id="mktBank">—</div>
+  </div>
+  <div class="mkt-cell">
+    <div class="mkt-name">VIX</div>
+    <div class="mkt-val vix-val" id="mktVix">—</div>
+  </div>
+</div>
+
+<!-- CHART BLOCK -->
+<div class="chart-block">
+  <div class="chart-tabs" id="chartTabs"></div>
+
+  <div class="chart-topbar">
+    <div class="chart-sym-lbl">
+      <span class="live-dot" id="liveDot"></span>
+      <span id="chartSymLbl">—</span>
+    </div>
+    <div class="tf-row" id="tfRow">
+      <button class="tf-btn"    data-iv="ONE_MINUTE">1m</button>
+      <button class="tf-btn on" data-iv="FIVE_MINUTE">5m</button>
+      <button class="tf-btn"    data-iv="FIFTEEN_MINUTE">15m</button>
+      <button class="tf-btn"    data-iv="ONE_HOUR">1h</button>
+      <button class="tf-btn"    data-iv="ONE_DAY">D</button>
+    </div>
+  </div>
+
+  <div id="chartStage">
+    <div id="chartDiv"></div>
+    <div id="chartMsg"><div class="mini-spin"></div>LOADING…</div>
+  </div>
+
+  <div class="chart-footer">
+    <div class="cf"><div class="cf-l">O</div><div class="cf-v" id="fO">—</div></div>
+    <div class="cf"><div class="cf-l">H</div><div class="cf-v" id="fH">—</div></div>
+    <div class="cf"><div class="cf-l">L</div><div class="cf-v" id="fL">—</div></div>
+    <div class="cf"><div class="cf-l">C</div><div class="cf-v" id="fC">—</div></div>
+    <div class="cf"><div class="cf-l">Chg%</div><div class="cf-v" id="fChg">—</div></div>
+  </div>
+</div>
+
+<!-- ORDER FORM -->
+<div class="form-wrap">
+
+  <!-- BUY / SELL -->
+  <div class="side-bar">
+    <button class="side-btn buy"  id="btnBuy"  onclick="setSide('BUY')">BUY</button>
+    <button class="side-btn sell" id="btnSell" onclick="setSide('SELL')">SELL</button>
+  </div>
+
+  <!-- MODE + QTY -->
+  <div class="row-mode-qty">
+    <div>
+      <div class="field-label" style="margin-bottom:5px">Mode</div>
+      <div class="mode-grp">
+        <button class="mode-btn" id="btnMkt" onclick="setMode('MKT')">MKT</button>
+        <button class="mode-btn" id="btnLmt" onclick="setMode('LMT')">LMT</button>
+      </div>
+    </div>
+    <div class="field-wrap">
+      <div class="field-label">Lots (×<span id="lotSizeLabel">1</span>)</div>
+      <div class="qty-stepper">
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <input  class="qty-input" id="qty" type="number" value="1" min="1"
+                inputmode="numeric" oninput="updateSummary()" style="
+    width: 130px;"/>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICE + SL -->
+  <div class="row-price-sl">
+    <div class="field-wrap">
+      <div class="field-label">Price <span id="priceSpotNote" style="font-size:.44rem;color:var(--dim);display:none">(auto on spot entry)</span></div>
+      <input class="field-input" id="priceInput" type="number" step="0.05" min="0"
+             placeholder="0.00" inputmode="decimal"
+             onfocus="onPriceFocus()" oninput="onPriceChange()"/>
+    </div>
+    <div class="field-wrap">
+      <div class="field-label">
+        Stoploss
+        <span class="vix-tag" id="vixTag">VIX —</span>
+      </div>
+      <input class="field-input" id="slInput" type="number" step="0.05"
+             placeholder="auto" inputmode="decimal"
+             oninput="updateSummary()" disabled/>
+      <div class="field-hint" id="slHint"></div>
+    </div>
+  </div>
+
+  <!-- SPOT ENTRY + TP — two-column row -->
+  <div class="row-price-sl" style="margin-bottom:12px">
+    <div class="field-wrap">
+      <div class="field-label">
+        Entry — <span id="spotEntryLabel">NIFTY</span> spot
+        <span class="opt-label">OPTIONAL</span>
+      </div>
+      <input class="field-input" id="spotEntryInput" type="number" step="1"
+             placeholder="Leave blank to skip" inputmode="decimal"
+             oninput="validateSpotEntry()"/>
+      <div class="field-hint" id="spotEntryHint"></div>
+    </div>
+    <div class="field-wrap">
+      <div class="field-label">
+        Target — <span id="spotTpLabel">NIFTY</span> spot
+        <span class="opt-label">OPTIONAL</span>
+      </div>
+      <input class="field-input" id="tpInput" type="number" step="0.05"
+             placeholder="Leave blank to skip" inputmode="decimal" oninput="validateTP()"/>
+      <div class="field-hint" id="tpHint"></div>
+    </div>
+  </div>
+
+  <!-- CAPITAL SUMMARY — top row: Required + Max Loss -->
+  <div class="cap-strip">
+    <div class="cap-cell">
+      <div class="cap-lbl">Capital Required</div>
+      <div class="cap-val hi" id="sumRequired">₹0</div>
+    </div>
+    <div class="cap-cell">
+      <div class="cap-lbl" id="sumPortfolioLbl">Portfolio headroom</div>
+      <div class="cap-val" id="sumHeadroom" style="color:var(--green)">—</div>
+    </div>
+    <div class="cap-cell">
+      <div class="cap-lbl">Max Loss <span id="sumMaxLossCap" style="font-size:0.65rem;color:var(--yellow);margin-left:4px"></span></div>
+      <div class="cap-val loss" id="sumMaxLoss">—</div>
+    </div>
+  </div>
+
+  <!-- bottom row: Available + Deployed -->
+  <div class="cap-strip-b">
+    <div class="cap-cell">
+      <div class="cap-lbl">Available</div>
+      <div class="cap-val" id="sumAvailable">—</div>
+    </div>
+    <div class="cap-cell">
+      <div class="cap-lbl">Deployed</div>
+      <div class="cap-val" id="sumDeployed">—</div>
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <button class="submit-btn buy-mode" id="placeBtn" onclick="placeOrder()">
+    PLACE BUY ORDER<div class="spinner"></div>
+  </button>
+
+
+</div>
+
+<div class="toast" id="toast"></div>
+</div><!-- /page-body -->
+
+<script>
+/* ══════════════════════════════════════════════════════════
+   CACHE
+══════════════════════════════════════════════════════════ */
+function cacheGet(key, ttl) {
+  try {
+    const raw = sessionStorage.getItem(key);
+    if (!raw) return null;
+    const obj = JSON.parse(raw);
+    if (Date.now() - obj.t > (ttl || 30000)) return null;
+    return obj.v;
+  } catch(e) { return null; }
+}
+function cacheSet(key, val, ttl) {
+  try { sessionStorage.setItem(key, JSON.stringify({v:val, t:Date.now(), ttl:ttl||30000})); } catch(e){}
+}
+
+/* ══════════════════════════════════════════════════════════
+   STATE
+══════════════════════════════════════════════════════════ */
+const params   = new URLSearchParams(window.location.search);
+const symbol   = params.get('symbol') || '';
+const initType = params.get('type')   || 'BUY';
+
+let orderSide    = initType;
+let orderMode    = 'MKT';
+let liveLTP      = 0;
+let prevLTP      = 0;
+let niftyLTP     = 0;
+let sensexLTP    = 0;
+let currentVix   = 0;
+let availCapital = 0;
+let lotSize      = (symbol || '').toUpperCase().startsWith('SENSEX') ? 20 : 75;
+let alreadyDeployed     = 0;
+let openPositionMaxLoss = 0;   // sum of max-loss across all open positions with SL
+let defaultQty          = 1;   // loaded from config.json: default_qty
+let portfolioMaxLoss    = 5000; // loaded from config.json: portfolio_max_loss
+
+let candles      = [];
+let liveCandle   = null;
+let currentIv    = 'FIVE_MINUTE';
+let chartReady   = false;
+let lwChart      = null;
+let lwSeries     = null;
+let activeChartSym = symbol || 'NIFTY';
+
+const IV_TO_TF = {
+  ONE_MINUTE:1, THREE_MINUTE:3, FIVE_MINUTE:5,
+  TEN_MINUTE:10, FIFTEEN_MINUTE:15, THIRTY_MINUTE:30,
+  ONE_HOUR:60, ONE_DAY:60
+};
+
+/* ══════════════════════════════════════════════════════════
+   BOOT
+══════════════════════════════════════════════════════════ */
+document.getElementById('hdrSym').textContent = symbol || '—';
+setSide(initType, true);
+setMode('MKT', true);
+_updateSpotLabels();   // set NIFTY/SENSEX label immediately on page load
+
+document.getElementById('backBtn').addEventListener('click', ev => {
+  ev.preventDefault();
+  if (window.parent !== window && window.parent.closePanel) window.parent.closePanel();
+  else { if (history.length > 1) history.back(); else location.href = '/'; }
+});
+
+/* ── Risk-based lot cap ─────────────────────────────────────────────────────
+   Declared here — ABOVE the loadFromCache IIFE — so const is initialized
+   before updateSummary/maxSafeLots are called on page load.
+── */
+const MAX_LOSS_LIMIT = 4000;
+
+function maxSafeLots() {
+  const price = parseFloat(document.getElementById('priceInput').value) || liveLTP;
+  const sl    = parseFloat(document.getElementById('slInput').value);
+  let slDist = 0;
+  if (price > 0 && !isNaN(sl) && sl >= 0) {
+    // sl === 0 means the option is so cheap the SL was clamped to zero (can't go negative).
+    // Real max loss per unit is the full premium paid (price - 0 = price).
+    slDist = Math.abs(price - sl);
+  } else if (currentVix > 0) {
+    const isSensex = (symbol || '').toUpperCase().startsWith('SENSEX');
+    slDist = isSensex ? currentVix * 3 : currentVix;
+  }
+  if (!slDist || slDist <= 0 || !lotSize) return Infinity;
+
+  // Cap 1: per-order loss must not exceed MAX_LOSS_LIMIT (₹6k)
+  const capFromOrder = Math.floor(MAX_LOSS_LIMIT / (slDist * lotSize));
+
+  // Cap 2: portfolio headroom = portfolioMaxLoss − existing open position risk
+  const headroom         = Math.max(0, portfolioMaxLoss - openPositionMaxLoss);
+  const capFromPortfolio = headroom > 0
+    ? Math.floor(headroom / (slDist * lotSize))
+    : 0;  // zero headroom → block entirely
+
+  // Tighter of the two wins
+  return Math.max(1, Math.min(capFromOrder, capFromPortfolio));
+}
+
+(function loadFromCache() {
+  const vd = cacheGet('tars_vix', 90000);
+  if (vd) {
+    currentVix = parseFloat(vd.vix) || 0;
+    const _isSensexC = (symbol || '').toUpperCase().startsWith('SENSEX');
+    document.getElementById('vixTag').textContent  = _isSensexC
+      ? 'VIX ' + currentVix.toFixed(1) + ' (3×)'
+      : 'VIX ' + currentVix.toFixed(1);
+    document.getElementById('mktVix').textContent  = currentVix.toFixed(1);
+  }
+  const cfg = cacheGet('tars_config', 30000);
+  if (cfg) {
+    lotSize          = (symbol||'').toUpperCase().startsWith('SENSEX') ? (cfg.sensex_lot_size||20) : (cfg.nifty_lot_size||75);
+    availCapital     = cfg.CAPITAL   || 0;
+    portfolioMaxLoss = parseFloat(cfg.portfolio_max_loss) || 5000;
+    if (cfg.default_qty) {
+      defaultQty = parseInt(cfg.default_qty) || 1;
+    }
+    document.getElementById('lotSizeLabel').textContent = lotSize;
+    updateSummary();
+  }
+  if (liveLTP && currentVix) updateSL();
+})();
+
+/* ══════════════════════════════════════════════════════════
+   CHART TABS
+══════════════════════════════════════════════════════════ */
+(function buildTabs() {
+  const wrap = document.getElementById('chartTabs');
+  const tabs = symbol ? [symbol, 'NIFTY', 'BANKNIFTY'] : ['NIFTY', 'BANKNIFTY'];
+  tabs.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.className   = 'ctab' + (i === 0 ? ' on' : '');
+    b.dataset.sym = s;
+    b.textContent = s === 'BANKNIFTY' ? 'BANK' : s;
+    b.onclick     = () => switchChartSym(s);
+    wrap.appendChild(b);
+  });
+})();
+
+function switchChartSym(sym) {
+  activeChartSym = sym;
+  document.querySelectorAll('.ctab').forEach(b => b.classList.toggle('on', b.dataset.sym === sym));
+  loadChart(currentIv, sym);
+}
+
+document.getElementById('tfRow').addEventListener('click', e => {
+  const b = e.target.closest('.tf-btn');
+  if (b && !b.classList.contains('on')) loadChart(b.dataset.iv, activeChartSym);
+});
+
+/* ══════════════════════════════════════════════════════════
+   CHART
+══════════════════════════════════════════════════════════ */
+function todayISTUnix(h, m) {
+  const ist = new Date(new Date().toLocaleString('en-US', {timeZone:'Asia/Kolkata'}));
+  const iso = `${ist.getFullYear()}-${String(ist.getMonth()+1).padStart(2,'0')}-${String(ist.getDate()).padStart(2,'0')}T${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:00+05:30`;
+  return Math.floor(new Date(iso).getTime() / 1000);
+}
+function showMsg(html) { const m=document.getElementById('chartMsg'); m.innerHTML=html; m.style.display='flex'; }
+function hideMsg()     { document.getElementById('chartMsg').style.display='none'; }
+
+function setFooter(c) {
+  if (!c) return;
+  const o=c.o??c.open, h=c.h??c.high, l=c.l??c.low, cl=c.c??c.close;
+  const chg = o>0 ? ((cl-o)/o*100) : 0;
+  const cls = 'cf-v '+(cl>=o?'up':'dn');
+  document.getElementById('fO').textContent   = o.toFixed(2);
+  document.getElementById('fH').textContent   = h.toFixed(2);
+  document.getElementById('fL').textContent   = l.toFixed(2);
+  document.getElementById('fC').textContent   = cl.toFixed(2);
+  document.getElementById('fC').className     = cls;
+  document.getElementById('fChg').textContent = (cl>=o?'+':'')+chg.toFixed(2)+'%';
+  document.getElementById('fChg').className   = cls;
+}
+
+function initLWChart() {
+  const el = document.getElementById('chartDiv');
+  if (lwChart) { try { lwChart.remove(); } catch(e){} lwChart=null; lwSeries=null; }
+  const fmtTime = t => {
+    const d = new Date((t+19800)*1000);
+    return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0');
+  };
+  lwChart = LightweightCharts.createChart(el, {
+    width: el.clientWidth||320, height: 165,
+    localization: { timeFormatter: fmtTime },
+    layout: { background:{color:'#0e1117'}, textColor:'#6b7280',
+      fontFamily:"'Share Tech Mono',monospace", fontSize:9 },
+    grid: { vertLines:{color:'#1c2230'}, horzLines:{color:'#1c2230'} },
+    crosshair: {
+      mode: LightweightCharts.CrosshairMode.Normal,
+      vertLine:{color:'rgba(0,229,255,.3)',labelBackgroundColor:'#111620'},
+      horzLine:{color:'rgba(0,229,255,.3)',labelBackgroundColor:'#111620'},
+    },
+    rightPriceScale: { borderColor:'#1c2230', autoScale:true },
+    timeScale: {
+      borderColor:'#1c2230', timeVisible:true, secondsVisible:false, rightOffset:2,
+      tickMarkFormatter: fmtTime,
+    },
+    handleScroll:true, handleScale:true,
+  });
+  lwSeries = lwChart.addCandlestickSeries({
+    upColor:'#26a69a', downColor:'#ef5350',
+    borderUpColor:'#26a69a', borderDownColor:'#ef5350',
+    wickUpColor:'#26a69a', wickDownColor:'#ef5350',
+  });
+  lwChart.subscribeCrosshairMove(p => {
+    const c = p?.seriesData?.get(lwSeries);
+    if (c) setFooter({o:c.open,h:c.high,l:c.low,c:c.close});
+  });
+  new ResizeObserver(() => { if (lwChart) lwChart.applyOptions({width:el.clientWidth}); }).observe(el);
+}
+
+async function loadChart(iv, sym) {
+  sym = sym || activeChartSym;
+  activeChartSym = sym;
+  currentIv  = iv;
+  chartReady = false;
+  liveCandle = null;
+  document.querySelectorAll('.tf-btn').forEach(b => b.classList.toggle('on', b.dataset.iv===iv));
+  document.getElementById('chartSymLbl').textContent = sym;
+  showMsg('<div class="mini-spin"></div>LOADING…');
+  const tf = IV_TO_TF[iv] || 5;
+  const ck = `chart_${sym}_${tf}`;
+  try {
+    let data = cacheGet(ck, 10000);
+    if (!data) {
+      const r = await fetch(`/chart_data?symbol=${encodeURIComponent(sym)}&tf=${tf}`);
+      if (!r.ok) throw new Error(r.status);
+      data = await r.json();
+      cacheSet(ck, data, 10000);
+    }
+    candles    = data.candles || [];
+    liveCandle = data.live ? {...data.live, live:true} : null;
+    if (!candles.length && !liveCandle) { showMsg('NO DATA YET'); return; }
+    if (!lwChart) initLWChart();
+    const bars = candles.map(c=>({time:c.t,open:c.o,high:c.h,low:c.l,close:c.c}));
+    if (liveCandle) bars.push({time:liveCandle.t,open:liveCandle.o,high:liveCandle.h,low:liveCandle.l,close:liveCandle.c});
+    lwSeries.setData(bars);
+    lwChart.timeScale().setVisibleRange({from:todayISTUnix(9,15), to:todayISTUnix(15,30)});
+    lwChart.timeScale().applyOptions({rightOffset:2});
+    lwChart.priceScale('right').applyOptions({autoScale:true});
+    chartReady = true;
+    hideMsg();
+    setFooter(liveCandle ?? candles[candles.length-1]);
+    document.getElementById('liveDot').style.display = iv!=='ONE_DAY' ? 'block' : 'none';
+  } catch(e) { showMsg('⚠ '+e.message); }
+}
+
+function updateLiveCandle(ltp, sym) {
+  if (!chartReady || !lwSeries || currentIv==='ONE_DAY') return;
+  if (sym !== activeChartSym) return;
+  const ist  = new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+  if (ist.getHours()*60+ist.getMinutes() < 9*60+15) return;
+  const tf = IV_TO_TF[currentIv]||5;
+  const ts = Math.floor(ist.getTime()/1000/(tf*60))*tf*60;
+  if (!liveCandle || liveCandle.t!==ts)
+    liveCandle = {t:ts,o:ltp,h:ltp,l:ltp,c:ltp,live:true};
+  else {
+    liveCandle.h = Math.max(liveCandle.h,ltp);
+    liveCandle.l = Math.min(liveCandle.l,ltp);
+    liveCandle.c = ltp;
+  }
+  try { lwSeries.update({time:liveCandle.t,open:liveCandle.o,high:liveCandle.h,low:liveCandle.l,close:liveCandle.c}); } catch(e){}
+  setFooter(liveCandle);
+}
+
+requestAnimationFrame(() => { initLWChart(); loadChart(currentIv, activeChartSym); });
+
+/* ══════════════════════════════════════════════════════════
+   WEBSOCKET
+   Priority: SW BroadcastChannel → raw WS fallback.
+   Protocol auto-detected: wss:// on HTTPS, ws:// on HTTP.
+   This ensures no mixed-content block behind Apache/nginx TLS.
+══════════════════════════════════════════════════════════ */
+function initWS() {
+  // 1. If SW is active use its shared WS via BroadcastChannel — zero extra connection
+  if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+    const ch = new BroadcastChannel('tars_tick');
+    ch.onmessage = ({ data }) => {
+      if (data.type === 'tick') onTick(data.data);
+    };
+    // Ask SW for the last known tick immediately so the form has data on load
+    navigator.serviceWorker.controller.postMessage('get_last_tick');
+    navigator.serviceWorker.onmessage = ({ data }) => {
+      if (data.type === 'tick') onTick(data.data);
+    };
+    return;
+  }
+
+  // 2. Fallback: open a direct WS. Use wss:// when page is served over HTTPS
+  //    to prevent mixed-content browser block (required behind Apache/nginx TLS).
+  const proto = location.protocol === 'https:' ? 'wss://' : 'ws://';
+  const ws = new WebSocket(proto + location.host + '/ws');
+  ws.onmessage = ({data}) => { try { onTick(JSON.parse(data)); } catch(e){} };
+  ws.onclose   = () => setTimeout(initWS, 1500);
+  ws.onerror   = () => { try { ws.close(); } catch(e){} };
+}
+
+function onTick(tick) {
+  if (tick.NIFTY) {
+    niftyLTP = parseFloat(tick.NIFTY);
+    document.getElementById('mktNifty').textContent = niftyLTP.toFixed(2);
+    if (activeChartSym === 'NIFTY') updateLiveCandle(niftyLTP, 'NIFTY');
+  }
+  if (tick.BANKNIFTY) {
+    document.getElementById('mktBank').textContent = parseFloat(tick.BANKNIFTY).toFixed(2);
+    if (activeChartSym === 'BANKNIFTY') updateLiveCandle(parseFloat(tick.BANKNIFTY), 'BANKNIFTY');
+  }
+  if (tick.SENSEX) {
+    sensexLTP = parseFloat(tick.SENSEX);
+  }
+  if (!symbol) return;
+  const key = [symbol, 'NIFTY'+symbol].find(k => k in tick);
+  if (!key) return;
+  prevLTP = liveLTP;
+  liveLTP = parseFloat(tick[key]);
+  const ltpEl = document.getElementById('hdrLtp');
+  ltpEl.textContent = 'LTP ₹' + liveLTP.toFixed(2);
+  ltpEl.className   = 'hdr-ltp ' + (liveLTP>prevLTP?'up': liveLTP<prevLTP?'dn':'');
+  if (orderMode === 'MKT') {
+    const p = document.getElementById('priceInput');
+    if (document.activeElement !== p) {
+      p.value = liveLTP;
+      updateSL();       // recalc SL from new price
+      updateSummary();  // recalc required + max loss
+    }
+  }
+  if (activeChartSym === symbol) updateLiveCandle(liveLTP, symbol);
+}
+
+initWS();
+
+/* ══════════════════════════════════════════════════════════
+   ASYNC DATA (config + vix + deployed)
+══════════════════════════════════════════════════════════ */
+async function fetchAll() {
+  try {
+    let vd = cacheGet('tars_vix', 90000);
+    if (!vd) { vd = await fetch('/vix').then(r=>r.json()); cacheSet('tars_vix', vd, 90000); }
+    currentVix = parseFloat(vd.vix) || 0;
+    const _isSensexF = (symbol || '').toUpperCase().startsWith('SENSEX');
+    document.getElementById('vixTag').textContent = _isSensexF
+      ? 'VIX ' + currentVix.toFixed(1) + ' (3×)'
+      : 'VIX ' + currentVix.toFixed(1);
+    document.getElementById('mktVix').textContent = currentVix.toFixed(1);
+    updateSL();
+  } catch(e){}
+
+  try {
+    let cfg = cacheGet('tars_config', 20000);
+    if (!cfg) { cfg = await fetch('/config').then(r=>r.json()); cacheSet('tars_config', cfg, 20000); }
+    lotSize          = (symbol||'').toUpperCase().startsWith('SENSEX') ? (cfg.sensex_lot_size||20) : (cfg.nifty_lot_size||75);
+    availCapital     = cfg.CAPITAL   || 0;
+    portfolioMaxLoss = parseFloat(cfg.portfolio_max_loss) || 5000;
+    if (cfg.default_qty) {
+      defaultQty = parseInt(cfg.default_qty) || 1;
+    }
+    document.getElementById('lotSizeLabel').textContent = lotSize;
+    updateSummary();
+  } catch(e){}
+
+  try {
+    const pos = await fetch('/positions').then(r=>r.json());
+    const arr = Array.isArray(pos) ? pos : (pos.positions || []);
+    alreadyDeployed = arr.reduce((s,p) => s + parseFloat(p.avg_price||0)*parseInt(p.qty||0), 0);
+    // Sum max-loss of open positions that have SL set — feeds portfolio cap
+    openPositionMaxLoss = arr.reduce((s, p) => {
+      const sl = p.sl != null ? parseFloat(p.sl) : null;
+      if (sl === null || isNaN(sl)) return s;
+      return s + Math.abs(parseFloat(p.avg_price||0) - sl) * parseInt(p.qty||0);
+    }, 0);
+    _applyQtyLock(arr);
+    updateSummary();
+  } catch(e){}
+}
+
+fetchAll();
+
+setInterval(async () => {
+  try {
+    const cfg = await fetch('/config').then(r=>r.json());
+    cacheSet('tars_config', cfg, 20000);
+    lotSize          = (symbol||'').toUpperCase().startsWith('SENSEX') ? (cfg.sensex_lot_size||20) : (cfg.nifty_lot_size||75);
+    availCapital     = cfg.CAPITAL || 0;
+    portfolioMaxLoss = parseFloat(cfg.portfolio_max_loss) || 5000;
+    if (cfg.default_qty) {
+      defaultQty = parseInt(cfg.default_qty) || 1;
+    }
+    document.getElementById('lotSizeLabel').textContent = lotSize;
+    updateSummary();
+  } catch(e){}
+}, 10000);
+
+/* ══════════════════════════════════════════════════════════
+   FORM LOGIC
+══════════════════════════════════════════════════════════ */
+function showToast(msg, type='error') {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = `toast ${type} show`;
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+function setSide(side, silent) {
+  orderSide = side;
+  document.getElementById('btnBuy').classList.toggle('active',  side==='BUY');
+  document.getElementById('btnSell').classList.toggle('active', side==='SELL');
+  const btn = document.getElementById('placeBtn');
+  btn.className = 'submit-btn '+(side==='BUY'?'buy-mode':'sell-mode');
+  btn.childNodes[0].textContent = `PLACE ${side} ORDER `;
+  _updateSpotLabels();
+  if (!silent) { updateSL(); validateTP(); updateSummary(); }
+}
+
+function setMode(mode, silent) {
+  orderMode = mode;
+  document.getElementById('btnMkt').classList.toggle('active', mode==='MKT');
+  document.getElementById('btnLmt').classList.toggle('active', mode==='LMT');
+  const p = document.getElementById('priceInput');
+  p.disabled = false;
+  if (mode === 'MKT') {
+    p.value = liveLTP || '';
+    if (liveLTP) { updateSL(); }
+  } else {
+    p.value = '';
+    p.focus();
+  }
+  if (!silent) updateSummary();
+}
+
+function onPriceFocus() {
+  if (orderMode === 'MKT') {
+    orderMode = 'LMT';
+    document.getElementById('btnMkt').classList.remove('active');
+    document.getElementById('btnLmt').classList.add('active');
+    const p = document.getElementById('priceInput');
+    p.disabled = false;
+    p.value    = liveLTP || '';
+    setTimeout(() => p.select(), 0);
+    updateSL(); updateSummary();
+  }
+}
+
+function _applyQtyLock(openPositions) {
+  const hasOpen  = openPositions && openPositions.length > 0;
+  const qtyInput = document.getElementById('qty');
+  const qtyBtns  = document.querySelectorAll('.qty-btn');
+  if (!hasOpen) {
+    // No open positions — reset to default_qty and lock stepper
+    qtyInput.value    = defaultQty;
+    qtyInput.readOnly = true;
+    qtyInput.style.color  = 'var(--dim)';
+    qtyBtns.forEach(b => {
+      b.disabled = true;
+      b.style.opacity = '0.35';
+      b.style.cursor  = 'not-allowed';
+    });
+  } else {
+    // Has open positions — unlock stepper
+    qtyInput.readOnly = false;
+    qtyInput.style.color  = '';
+    qtyBtns.forEach(b => {
+      b.disabled = false;
+      b.style.opacity = '';
+      b.style.cursor  = '';
+    });
+  }
+  updateSummary();
+}
+
+function changeQty(delta) {
+  const el  = document.getElementById('qty');
+  const cap = maxSafeLots();
+  const raw = Math.max(1, parseInt(el.value||1) + delta);
+  el.value  = cap === Infinity ? raw : Math.min(raw, cap);
+  updateSummary();
+}
+
+function updateSL() {
+  const price = parseFloat(document.getElementById('priceInput').value) || liveLTP;
+  if (!price || !currentVix) return;
+  // SENSEX lot size is ~1/3 of NIFTY (20 vs 65), so use 3× VIX as SL distance.
+  const isSensex   = (symbol || '').toUpperCase().startsWith('SENSEX');
+  const slDistance = isSensex ? currentVix * 3 : currentVix;
+  let sl;
+  if (orderSide === 'BUY') {
+    if (price <= slDistance) {
+      // Option is cheaper than the VIX-based SL distance.
+      // Real max loss = full premium paid. Set SL to 0.05 (minimum tick) so
+      // OrderWatcher can actually fire when the option drops to near-zero.
+      // Do NOT use 0 — OW skips sl=0 positions in its hit check.
+      sl = 0.05;
+    } else {
+      sl = price - slDistance;
+    }
+  } else {
+    sl = price + slDistance;
+  }
+  document.getElementById('slInput').value = sl.toFixed(2);
+  updateSummary(); // always recalc max loss after SL changes
+}
+
+function onPriceChange() {
+  updateSL();    // recalc SL first (so updateSummary gets fresh SL)
+  validateTP();
+  updateSummary();
+}
+
+function optionType() {
+  if (symbol.endsWith('CE')) return 'CE';
+  if (symbol.endsWith('PE')) return 'PE';
+  return null;
+}
+
+function _currentSpotLTP() {
+  // Returns the relevant spot LTP for the current symbol
+  const sym = (symbol || '').toUpperCase();
+  return sym.startsWith('SENSEX') ? sensexLTP : niftyLTP;
+}
+
+function _spotLabel() {
+  return (symbol || '').toUpperCase().startsWith('SENSEX') ? 'SENSEX' : 'NIFTY';
+}
+
+function _updateSpotLabels() {
+  const lbl = _spotLabel();
+  const seL = document.getElementById('spotEntryLabel');
+  const tpL = document.getElementById('spotTpLabel');
+  if (seL) seL.textContent = lbl;
+  if (tpL) tpL.textContent = lbl;
+}
+
+function validateSpotEntry() {
+  const hint      = document.getElementById('spotEntryHint');
+  const priceNote = document.getElementById('priceSpotNote');
+  const val       = parseFloat(document.getElementById('spotEntryInput').value);
+  hint.textContent = '';
+  hint.style.color = 'var(--dim)';
+  if (!val || isNaN(val)) {
+    if (priceNote) priceNote.style.display = 'none';
+    return;
+  }
+  const spotLTP = _currentSpotLTP();
+  const lbl     = _spotLabel();
+  const when    = spotLTP > 0
+    ? (val > spotLTP ? 'rises to' : 'falls to')
+    : 'reaches';
+  hint.textContent = `Will buy at market when ${lbl} spot ${when} ₹${val.toFixed(0)}`;
+  if (priceNote) priceNote.style.display = 'inline';
+}
+
+function validateTP() {
+  const hint = document.getElementById('tpHint');
+  const tp   = parseFloat(document.getElementById('tpInput').value);
+  hint.textContent = '';
+  if (!tp || isNaN(tp)) return;
+  const ot      = optionType();
+  const spotLTP = _currentSpotLTP();
+  if (ot && spotLTP > 0) {
+    const needsRise = (ot==='CE'&&orderSide==='BUY')  || (ot==='PE'&&orderSide==='SELL');
+    const needsFall = (ot==='PE'&&orderSide==='BUY')  || (ot==='CE'&&orderSide==='SELL');
+    if (needsRise && tp <= spotLTP) {
+      hint.textContent = `⚠ ${ot} ${orderSide}: target must be ABOVE spot ₹${spotLTP.toFixed(0)}`; return;
+    }
+    if (needsFall && tp >= spotLTP) {
+      hint.textContent = `⚠ ${ot} ${orderSide}: target must be BELOW spot ₹${spotLTP.toFixed(0)}`; return;
+    }
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   SUMMARY — Required capital + Max Loss (KEY FIX)
+   Max Loss = |price - stoploss| × qty × lotSize
+   This is called from every input that affects the calc:
+     - priceInput (oninput → onPriceChange → updateSummary)
+     - slInput    (oninput → updateSummary)
+     - qty        (oninput → updateSummary)
+     - side change (setSide)
+     - MKT tick   (onTick → updateSL → updateSummary)
+══════════════════════════════════════════════════════════ */
+function updateSummary() {
+  const price = parseFloat(document.getElementById('priceInput').value) || 0;
+  const sl    = parseFloat(document.getElementById('slInput').value);
+  const cap   = maxSafeLots();                       // risk-based lot ceiling
+
+  // Silently clamp qty if user typed a number exceeding the cap
+  const qtyEl = document.getElementById('qty');
+  let   qty   = parseInt(qtyEl.value) || 0;
+  if (cap !== Infinity && qty > cap) {
+    qtyEl.value = cap;
+    qty = cap;
+  }
+
+  // Capital required
+  const required = price * qty * lotSize;
+  const reqEl    = document.getElementById('sumRequired');
+  reqEl.textContent = required > 0
+    ? '₹' + Math.round(required).toLocaleString('en-IN')
+    : '₹0';
+  reqEl.className = 'cap-val ' + (availCapital > 0 && required > availCapital ? 'bad' : 'hi');
+
+  // Max Loss — colour-codes: orange when near limit, red when at/over
+  const maxLossEl = document.getElementById('sumMaxLoss');
+  const capEl     = document.getElementById('sumMaxLossCap');
+  if (price > 0 && !isNaN(sl) && sl >= 0 && qty > 0) {
+    // sl === 0 is valid: option so cheap SL is clamped to zero; real max loss = full premium.
+    const slDist  = Math.abs(price - sl);
+    const maxLoss = slDist * qty * lotSize;
+    maxLossEl.textContent = '₹' + Math.round(maxLoss).toLocaleString('en-IN');
+    if (maxLoss >= MAX_LOSS_LIMIT) {
+      maxLossEl.className = 'cap-val loss breach';    // red — AT the cap
+    } else if (maxLoss >= MAX_LOSS_LIMIT * 0.8) {
+      maxLossEl.className = 'cap-val loss near';      // orange — within 80%
+    } else {
+      maxLossEl.className = 'cap-val loss';           // normal
+    }
+    // Show the lot ceiling hint
+    if (capEl) capEl.textContent = cap === Infinity ? '' : `max ${cap} lot${cap!==1?'s':''}`;
+  } else {
+    maxLossEl.textContent = '—';
+    maxLossEl.className   = 'cap-val loss';
+    if (capEl) capEl.textContent = cap === Infinity ? '' : `max ${cap} lot${cap!==1?'s':''}`;
+  }
+
+  // Available + deployed
+  document.getElementById('sumAvailable').textContent =
+    availCapital > 0 ? '₹' + Math.round(availCapital).toLocaleString('en-IN') : '—';
+  document.getElementById('sumDeployed').textContent =
+    alreadyDeployed > 0 ? '₹' + Math.round(alreadyDeployed).toLocaleString('en-IN') : '₹0';
+
+  // Portfolio headroom
+  const headroomEl  = document.getElementById('sumHeadroom');
+  const headroomLbl = document.getElementById('sumPortfolioLbl');
+  if (headroomEl) {
+    const headroom = Math.max(0, portfolioMaxLoss - openPositionMaxLoss);
+    headroomEl.textContent = '₹' + Math.round(headroom).toLocaleString('en-IN')
+      + ' of ₹' + Math.round(portfolioMaxLoss).toLocaleString('en-IN');
+    headroomEl.style.color = headroom <= 0 ? 'var(--red)'
+      : headroom < portfolioMaxLoss * 0.25 ? '#ff9d3d' : 'var(--green)';
+    if (headroomLbl) headroomLbl.textContent =
+      'Portfolio headroom · open risk ₹' + Math.round(openPositionMaxLoss).toLocaleString('en-IN');
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   PLACE ORDER
+══════════════════════════════════════════════════════════ */
+async function placeOrder() {
+  const price = parseFloat(document.getElementById('priceInput').value);
+  const sl    = parseFloat(document.getElementById('slInput').value);
+  const qty   = parseInt(document.getElementById('qty').value);
+  const tp    = parseFloat(document.getElementById('tpInput').value) || null;
+
+  if (!symbol)              { showToast('⚠ No symbol specified'); return; }
+  if (!price || price <= 0) { showToast('⚠ Invalid price'); return; }
+  if (!qty   || qty <= 0)   { showToast('⚠ Invalid quantity'); return; }
+  if (isNaN(sl) || sl === undefined || sl === null || sl === "") { showToast('⚠ Stoploss is required'); return; }
+  // ── Final risk caps ────────────────────────────────────────────────────
+  const _cap      = maxSafeLots();
+  const _headroom = Math.max(0, portfolioMaxLoss - openPositionMaxLoss);
+
+  // Portfolio completely exhausted — block even qty=1
+  if (_headroom <= 0 && openPositionMaxLoss > 0) {
+    showToast(`⚠ Portfolio limit full — open positions already use ₹${Math.round(openPositionMaxLoss).toLocaleString('en-IN')} of ₹${Math.round(portfolioMaxLoss).toLocaleString('en-IN')}`);
+    return;
+  }
+
+  // qty exceeds the tighter cap
+  if (_cap !== Infinity && qty > _cap) {
+    const reason = _headroom < portfolioMaxLoss
+      ? `⚠ Max ${_cap} lot${_cap!==1?'s':''} — portfolio headroom ₹${Math.round(_headroom).toLocaleString('en-IN')} remaining`
+      : `⚠ Max ${_cap} lot${_cap!==1?'s':''} allowed (₹${MAX_LOSS_LIMIT.toLocaleString()} per-order cap)`;
+    showToast(reason);
+    document.getElementById('qty').value = Math.max(1, _cap);
+    updateSummary();
+    return;
+  }
+  const spotEntry = parseFloat(document.getElementById('spotEntryInput').value) || null;
+  const spotLTP   = _currentSpotLTP();
+  // Spot entry: no direction enforcement — user decides when they want to enter.
+  // OW will fire a market fill (at option LTP) when spot hits the trigger.
+  // Price field is not required; liveLTP is used as the fill reference.
+
+  if (tp) {
+    const ot = optionType();
+    if (ot && spotLTP > 0) {
+      const needsRise = (ot==='CE'&&orderSide==='BUY')||(ot==='PE'&&orderSide==='SELL');
+      const needsFall = (ot==='PE'&&orderSide==='BUY')||(ot==='CE'&&orderSide==='SELL');
+      if (needsRise && tp<=spotLTP) { showToast(`⚠ ${ot} ${orderSide}: target must be above ₹${spotLTP.toFixed(0)}`); return; }
+      if (needsFall && tp>=spotLTP) { showToast(`⚠ ${ot} ${orderSide}: target must be below ₹${spotLTP.toFixed(0)}`); return; }
+    }
+  }
+
+  const btn = document.getElementById('placeBtn');
+  btn.classList.add('loading'); btn.disabled = true;
+
+  try {
+    const res    = await fetch('/place_order', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({symbol, ordertype:orderSide,
+                            mode: spotEntry ? 'LMT' : orderMode,
+                            qty,
+                            price: spotEntry ? (liveLTP || price) : price,
+                            stoploss:sl, takeprofit:tp,
+                            spot_entry_trigger: spotEntry || null})
+    });
+    const result = await res.json();
+    if (res.ok && result.status === 'success') {
+      showToast(`✓ ${orderSide} ${symbol} @ ₹${price} placed`, 'success');
+      setTimeout(() => {
+        if (window.parent !== window && window.parent.closePanel) window.parent.closePanel();
+        else window.location.href = '/';
+      }, 1100);
+    } else {
+      showToast('⚠ ' + (result.detail || JSON.stringify(result)));
+      btn.classList.remove('loading'); btn.disabled = false;
+    }
+  } catch(err) {
+    showToast('⚠ Order failed — ' + err.message);
+    btn.classList.remove('loading'); btn.disabled = false;
+  }
+}
+
+</script>
+</body>
+</html>

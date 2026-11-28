@@ -1,0 +1,61 @@
+[I 261102 09:14:43 angelonewebsocket:251] 📡 Connecting to SmartAPI WebSocket …
+[I 261102 09:14:43 angelonewebsocket:328] 🚀 LTP Relay WebSocket running at ws://localhost:9000
+[I 261102 09:14:44 angelonewebsocket:233] SmartAPI WebSocket opened ✅
+[I 261102 09:14:45 angelonewebsocket:302] 🔗 Client connected (1 total)
+[I 261102 09:14:51 angelonewebsocket:302] 🔗 Client connected (2 total)
+[I 261102 09:47:38 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261102 09:59:14 angelonewebsocket:318] ❌ Client disconnected
+[I 261102 09:59:44 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261102 10:00:14 angelonewebsocket:318] ❌ Client disconnected
+[I 261102 10:00:44 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261102 10:01:14 angelonewebsocket:318] ❌ Client disconnected
+[I 261102 10:01:44 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261102 10:02:14 angelonewebsocket:318] ❌ Client disconnected
+[I 261102 10:02:34 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261102 10:04:14 angelonewebsocket:318] ❌ Client disconnected
+[I 261102 10:04:44 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261102 10:05:14 angelonewebsocket:318] ❌ Client disconnected
+[I 261102 10:05:44 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261102 10:08:16 angelonewebsocket:318] ❌ Client disconnected
+[I 261102 10:08:44 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261102 10:09:14 angelonewebsocket:318] ❌ Client disconnected
+[I 261102 10:09:44 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261102 10:10:14 angelonewebsocket:318] ❌ Client disconnected
+[I 261102 10:10:44 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261102 10:11:14 angelonewebsocket:318] ❌ Client disconnected
+[I 261102 10:11:44 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261102 10:12:14 angelonewebsocket:318] ❌ Client disconnected
+[I 261102 10:12:44 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261102 10:13:14 angelonewebsocket:318] ❌ Client disconnected
+[I 261102 10:13:36 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261102 10:14:44 angelonewebsocket:271] [VIX] refreshed → 15.62  (10:14:44)
+[I 261102 10:15:16 angelonewebsocket:318] ❌ Client disconnected
+[I 261102 10:15:44 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261102 10:16:14 angelonewebsocket:318] ❌ Client disconnected
+[I 261102 10:16:45 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261102 10:17:14 angelonewebsocket:318] ❌ Client disconnected
+[I 261102 10:17:37 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261102 10:17:44 angelonewebsocket:302] 🔗 Client connected (4 total)
+[I 261102 10:18:14 angelonewebsocket:318] ❌ Client disconnected
+[I 261102 10:18:44 angelonewebsocket:302] 🔗 Client connected (4 total)
+[I 261102 10:20:26 angelonewebsocket:318] ❌ Client disconnected
+[I 261102 10:20:42 angelonewebsocket:318] ❌ Client disconnected
+[I 261102 10:20:44 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261102 10:21:14 angelonewebsocket:318] ❌ Client disconnected
+[I 261102 10:21:44 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261102 10:22:14 angelonewebsocket:318] ❌ Client disconnected
+[I 261102 10:22:38 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261102 10:26:14 angelonewebsocket:318] ❌ Client disconnected
+[I 261102 10:26:44 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261102 10:27:46 angelonewebsocket:318] ❌ Client disconnected
+[I 261102 11:14:45 angelonewebsocket:271] [VIX] refreshed → 15.65  (11:14:45)
+[I 261102 12:14:46 angelonewebsocket:271] [VIX] refreshed → 15.67  (12:14:46)
+[I 261102 12:47:17 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261102 12:49:45 angelonewebsocket:318] ❌ Client disconnected
+[I 261102 12:58:00 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261102 12:59:35 angelonewebsocket:318] ❌ Client disconnected
+[I 261102 13:14:47 angelonewebsocket:271] [VIX] refreshed → 15.83  (13:14:47)
+[E 261102 14:14:54 smartConnect:221] Error occurred while making a POST request to https://apiconnect.angelone.in/rest/secure/angelbroking/order/v1/getLtpData. Headers: {'Content-type': 'application/json', 'X-ClientLocalIP': '127.0.0.1', 'X-ClientPublicIP': '106.193.147.98', 'X-MACAddress': '97:1c:37:f7:59:0b', 'Accept': 'application/json', 'X-PrivateKey': 'vqJfPYXl', 'X-UserType': 'USER', 'X-SourceID': 'WEB', 'Authorization': 'Bearer eyJhbGciOiJIUzUxMiJ9.eyJ1c2VybmFtZSI6Ik01MDc0NDY5NSIsInJvbGVzIjowLCJ1c2VydHlwZSI6IlVTRVIiLCJ0b2tlbiI6ImV5SmhiR2NpT2lKU1V6STFOaUlzSW5SNWNDSTZJa3BYVkNKOS5leUoxYzJWeVgzUjVjR1VpT2lKamJHbGxiblFpTENKMGIydGxibDkwZVhCbElqb2lkSEpoWkdWZllXTmpaWE56WDNSdmEyVnVJaXdpWjIxZmFXUWlPakV4TENKemIzVnlZMlVpT2lJeklpd2laR1YyYVdObFgybGtJam9pTURsaFlUaGlOV010WkRkak5TMHpaVFl4TFRnMVltRXRNR1E0WVRjM01HVXhPR0k0SWl3aWEybGtJam9pZEhKaFpHVmZhMlY1WDNZeUlpd2liMjF1WlcxaGJtRm5aWEpwWkNJNk1URXNJbkJ5YjJSMVkzUnpJanA3SW1SbGJXRjBJanA3SW5OMFlYUjFjeUk2SW1GamRHbDJaU0o5TENKdFppSTZleUp6ZEdGMGRYTWlPaUpoWTNScGRtVWlmWDBzSW1semN5STZJblJ5WVdSbFgyeHZaMmx1WDNObGNuWnBZMlVpTENKemRXSWlPaUpOTlRBM05EUTJPVFVpTENKbGVIQWlPakUzT1RNMk56YzBOamNzSW01aVppSTZNVGM1TXpVNU1EZzROeXdpYVdGMElqb3hOemt6TlRrd09EZzNMQ0pxZEdraU9pSTFaVGM0TWpabU1pMHdNelV6TFRRMU16SXRPVFV4T0MwNVpqSTRZamhoT1dNMVpHUWlMQ0pVYjJ0bGJpSTZJaUo5LmxRNnRFWmtjM3VCcURKc0lteWNNbExkSXRHMjJMVWtiRm5tZTVNb0hvV0JNYzlYejVfeHpLQURuVXoxcV9kY2pFQ3VPeXFnLUFrbGFhbDBmN0JMMTNZYnhNMmJRX1ppSnZLZm9YTWNONko4YXRyRU0tMzVZbHVnSVBrMFZ1M29CWnB2ZGg4VFdDMER1bExHak1MQmNMdnNPQkxUeHQ2dU1fWlJFc0ZVYjgzTSIsIkFQSS1LRVkiOiJ2cUpmUFlYbCIsImlhdCI6MTc5MzU5MTA2NywiZXhwIjoxNzkzNjQ0MjAwfQ.LqqArlcQcOSHcwW_t_JL9xexeA-wPHcKMlmwc4Dmw9ycO6NQstmiBQ-yw5zvehNwqzYD9N4RNtetx3XNzrL_dw'}, Request: {'exchange': 'NSE', 'tradingsymbol': 'India VIX', 'symboltoken': '99926017'}, Response: HTTPSConnectionPool(host='apiconnect.angelone.in', port=443): Max retries exceeded with url: /rest/secure/angelbroking/order/v1/getLtpData (Caused by ConnectTimeoutError(<HTTPSConnection(host='apiconnect.angelone.in', port=443) at 0x7fb38750f670>, 'Connection to apiconnect.angelone.in timed out. (connect timeout=7)'))
+[W 261102 14:14:54 angelonewebsocket:273] [VIX] refresh failed: HTTPSConnectionPool(host='apiconnect.angelone.in', port=443): Max retries exceeded with url: /rest/secure/angelbroking/order/v1/getLtpData (Caused by ConnectTimeoutError(<HTTPSConnection(host='apiconnect.angelone.in', port=443) at 0x7fb38750f670>, 'Connection to apiconnect.angelone.in timed out. (connect timeout=7)'))
+[I 261102 15:14:55 angelonewebsocket:271] [VIX] refreshed → 15.53  (15:14:55)
+[I 261102 15:31:16 angelonewebsocket:318] ❌ Client disconnected

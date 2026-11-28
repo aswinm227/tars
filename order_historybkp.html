@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TARS — Orders</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg:         #07090d;
+      --surface:    #0d1018;
+      --surface2:   #121620;
+      --border:     #1a2133;
+      --border2:    #232d42;
+      --accent:     #00d4f5;
+      --accent-dim: rgba(0,212,245,0.08);
+      --red:        #ff4560;
+      --red-dim:    rgba(255,69,96,0.08);
+      --green:      #00e5a0;
+      --green-dim:  rgba(0,229,160,0.08);
+      --yellow:     #fbbf24;
+      --yellow-dim: rgba(251,191,36,0.08);
+      --muted:      #3d4f6b;
+      --text:       #cdd5e0;
+      --text2:      #8896a8;
+      --text3:      #4a5c72;
+      --mono:       'Share Tech Mono', monospace;
+      --sans:       'DM Sans', sans-serif;
+      --radius:     12px;
+      --radius-sm:  8px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background: repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,212,245,.012) 3px,rgba(0,212,245,.012) 4px);
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(7,9,13,.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .logo {
+      font-family: var(--mono);
+      font-size: 1rem;
+      color: var(--accent);
+      letter-spacing: .18em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .logo-dot { width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s ease-in-out infinite;flex-shrink:0; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.35;transform:scale(.7)} }
+    .header-actions { display:flex;align-items:center;gap:8px; }
+    .icon-btn {
+      width:38px;height:38px;border-radius:var(--radius-sm);
+      border:1px solid var(--border2);background:var(--surface);
+      color:var(--text2);display:flex;align-items:center;justify-content:center;
+      cursor:pointer;transition:all .18s;font-size:16px;flex-shrink:0;-webkit-appearance:none;
+    }
+    .icon-btn:active { transform:scale(.93);background:var(--surface2); }
+    .icon-btn.accent { border-color:rgba(0,212,245,.4);color:var(--accent); }
+    .icon-btn.spinning svg { animation:spin .7s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .live-dot { width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.8s ease-in-out infinite; }
+
+    /* DATE PANEL */
+    .date-panel {
+      background:var(--surface);border-bottom:1px solid var(--border);
+      padding:12px 16px;display:none;
+    }
+    .date-panel.open { display:block; }
+    .date-panel-header {
+      font-size:.7rem;font-family:var(--mono);color:var(--text3);
+      letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;
+      display:flex;align-items:center;justify-content:space-between;
+    }
+    .clear-dates-btn {
+      font-size:.65rem;font-family:var(--mono);color:var(--red);
+      letter-spacing:.08em;background:none;border:none;cursor:pointer;padding:2px 0;
+    }
+    .date-chips { display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px; }
+    .date-chip {
+      display:flex;align-items:center;gap:5px;
+      background:rgba(0,212,245,.1);border:1px solid rgba(0,212,245,.3);
+      border-radius:20px;padding:5px 10px 5px 12px;
+      font-family:var(--mono);font-size:.7rem;color:var(--accent);letter-spacing:.05em;
+    }
+    .chip-remove {
+      width:16px;height:16px;border-radius:50%;background:rgba(0,212,245,.2);
+      border:none;color:var(--accent);font-size:10px;cursor:pointer;
+      display:flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1;
+    }
+    .date-input-row { display:flex;gap:8px;align-items:center; }
+    .date-input {
+      flex:1;background:var(--surface2);border:1px solid var(--border2);
+      border-radius:var(--radius-sm);color:var(--text);font-family:var(--mono);
+      font-size:.82rem;padding:10px 12px;-webkit-appearance:none;color-scheme:dark;
+    }
+    .date-input:focus { outline:none;border-color:var(--accent); }
+    .add-date-btn {
+      height:40px;padding:0 16px;background:var(--accent-dim);
+      border:1px solid rgba(0,212,245,.3);border-radius:var(--radius-sm);
+      color:var(--accent);font-family:var(--mono);font-size:.72rem;
+      letter-spacing:.08em;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .15s;
+    }
+    .add-date-btn:active { transform:scale(.96); }
+
+    /* STATS */
+    .stats-strip { display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-bottom:1px solid var(--border); }
+    .stat-cell { background:var(--surface);padding:12px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px; }
+    .stat-val { font-family:var(--mono);font-size:1.05rem;color:#fff;letter-spacing:.03em; }
+    .stat-val.green{color:var(--green)} .stat-val.red{color:var(--red)} .stat-val.yellow{color:var(--yellow)}
+    .stat-lbl { font-size:.58rem;color:var(--text3);letter-spacing:.08em;text-transform:uppercase; }
+
+    /* FILTER TABS */
+    .filter-bar {
+      padding:10px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+      background:var(--bg);position:sticky;top:56px;z-index:100;border-bottom:1px solid var(--border);
+    }
+    .filter-bar::-webkit-scrollbar { display:none; }
+    .filter-tab {
+      flex-shrink:0;font-family:var(--mono);font-size:.65rem;letter-spacing:.1em;
+      padding:6px 13px;border-radius:20px;border:1px solid var(--border2);
+      background:transparent;color:var(--text3);cursor:pointer;transition:all .15s;
+      display:flex;align-items:center;gap:5px;
+    }
+    .filter-tab .count { font-size:.58rem;background:var(--border2);border-radius:10px;padding:1px 5px;min-width:16px;text-align:center; }
+    .filter-tab:active { transform:scale(.95); }
+    .filter-tab.active { border-color:var(--accent);color:var(--accent);background:var(--accent-dim); }
+    .filter-tab.active .count { background:rgba(0,212,245,.2); }
+
+    /* EXPORT BAR */
+    .export-bar { padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border); }
+    .result-info { font-size:.72rem;color:var(--text2);font-family:var(--mono);letter-spacing:.04em; }
+    .result-info span { color:var(--accent); }
+    .export-btn {
+      display:flex;align-items:center;gap:6px;padding:8px 14px;
+      background:var(--green-dim);border:1px solid rgba(0,229,160,.35);
+      border-radius:var(--radius-sm);color:var(--green);font-family:var(--mono);
+      font-size:.68rem;letter-spacing:.1em;cursor:pointer;transition:all .15s;flex-shrink:0;
+    }
+    .export-btn:active { transform:scale(.95); }
+    .export-btn svg { width:13px;height:13px; }
+
+    /* ORDER LIST */
+    .order-list { padding:12px 12px calc(70px + var(--safe-bottom));display:flex;flex-direction:column;gap:8px; }
+    .date-divider {
+      font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;color:var(--text3);
+      text-transform:uppercase;padding:12px 4px 4px;display:flex;align-items:center;gap:8px;
+    }
+    .date-divider::after { content:'';flex:1;height:1px;background:var(--border); }
+
+    /* ORDER CARD */
+    .order-card {
+      background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+      overflow:hidden;cursor:pointer;transition:border-color .2s;
+      animation:fadeUp .25s ease both;position:relative;
+    }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+    .order-card:active { transform:scale(.99); }
+    .order-card::before {
+      content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:12px 0 0 12px;
+    }
+    .order-card[data-status="completed"]::before  { background:var(--green); }
+    .order-card[data-status="open"]::before       { background:var(--accent); }
+    .order-card[data-status="pending"]::before    { background:var(--yellow); }
+    .order-card[data-status="denied"]::before     { background:var(--red); }
+    .order-card[data-status="cancelled"]::before  { background:var(--muted); }
+
+    .card-top { padding:13px 13px 10px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px; }
+    .card-left { flex:1;min-width:0; }
+    .symbol-row { display:flex;align-items:center;gap:8px;flex-wrap:wrap; }
+    .symbol { font-family:var(--mono);font-size:.98rem;color:#fff;letter-spacing:.05em;font-weight:400; }
+    .pill { font-family:var(--mono);font-size:.57rem;letter-spacing:.1em;padding:2px 7px;border-radius:10px;font-weight:600; }
+    .pill-buy  { background:var(--green-dim);color:var(--green);border:1px solid rgba(0,229,160,.3); }
+    .pill-sell { background:var(--red-dim);color:var(--red);border:1px solid rgba(255,69,96,.3); }
+    .pill-mode { background:rgba(255,255,255,.04);color:var(--text3);border:1px solid var(--border2); }
+    .ts-row { margin-top:5px;font-size:.68rem;color:var(--text3);font-family:var(--mono);letter-spacing:.03em; }
+    .card-right { text-align:right;flex-shrink:0; }
+    .price-big { font-family:var(--mono);font-size:1rem;color:#fff;letter-spacing:.02em; }
+    .deployed-lbl { font-size:.67rem;color:var(--text2);font-family:var(--mono);margin-top:3px; }
+    .badge {
+      display:inline-flex;align-items:center;font-family:var(--mono);font-size:.58rem;
+      letter-spacing:.1em;padding:3px 8px;border-radius:10px;text-transform:uppercase;margin-top:5px;
+    }
+    .badge-completed{background:var(--green-dim);color:var(--green);border:1px solid rgba(0,229,160,.25)}
+    .badge-open     {background:var(--accent-dim);color:var(--accent);border:1px solid rgba(0,212,245,.25)}
+    .badge-pending  {background:var(--yellow-dim);color:var(--yellow);border:1px solid rgba(251,191,36,.25)}
+    .badge-denied   {background:var(--red-dim);color:var(--red);border:1px solid rgba(255,69,96,.25)}
+    .badge-cancelled{background:rgba(61,79,107,.15);color:var(--muted);border:1px solid rgba(61,79,107,.3)}
+
+    .card-grid {
+      display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;
+      background:var(--border);border-top:1px solid var(--border);margin-left:3px;
+    }
+    .grid-cell { background:var(--surface);padding:8px 10px; }
+    .grid-lbl { font-size:.57rem;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px; }
+    .grid-val { font-family:var(--mono);font-size:.78rem;color:var(--text); }
+
+    .remark-row {
+      display:none;padding:8px 13px 10px 16px;font-size:.7rem;color:var(--text2);
+      font-family:var(--mono);border-top:1px solid var(--border);
+      background:rgba(255,255,255,.015);line-height:1.5;margin-left:3px;
+    }
+    .order-card[data-status="denied"] .remark-row { background:rgba(255,69,96,.04); }
+    .remark-row.visible { display:block; }
+    .remark-key { color:var(--red);margin-right:6px;font-size:.65rem; }
+
+    .cancel-wrap { padding:0 13px 10px 16px;margin-left:3px; }
+    .cancel-btn {
+      font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;
+      padding:9px 14px;border-radius:var(--radius-sm);cursor:pointer;
+      background:var(--red-dim);color:var(--red);border:1px solid rgba(255,69,96,.3);
+      transition:all .15s;width:100%;
+    }
+    .cancel-btn:active { transform:scale(.97); }
+
+    /* STATES */
+    .state-box { display:none;text-align:center;padding:72px 24px;flex-direction:column;align-items:center;gap:12px; }
+    .state-box.visible { display:flex; }
+    .state-icon { font-family:var(--mono);font-size:2.4rem;color:var(--border2); }
+    .state-text { font-family:var(--mono);font-size:.78rem;color:var(--text3);letter-spacing:.1em; }
+    .loading-bars { display:flex;gap:4px; }
+    .loading-bar { width:3px;height:22px;background:var(--accent);border-radius:3px;animation:barPulse 1s ease-in-out infinite; }
+    .loading-bar:nth-child(2){animation-delay:.15s} .loading-bar:nth-child(3){animation-delay:.3s} .loading-bar:nth-child(4){animation-delay:.45s}
+    @keyframes barPulse { 0%,100%{transform:scaleY(.35);opacity:.35} 50%{transform:scaleY(1);opacity:1} }
+
+    /* TOAST */
+    .toast {
+      position:fixed;bottom:calc(24px + var(--safe-bottom));left:50%;
+      transform:translateX(-50%) translateY(100px);
+      padding:11px 20px;border-radius:var(--radius-sm);
+      font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;
+      z-index:9000;transition:transform .28s cubic-bezier(.34,1.56,.64,1);
+      white-space:nowrap;pointer-events:none;
+    }
+    .toast.show { transform:translateX(-50%) translateY(0); }
+    .toast.error  { background:rgba(255,69,96,.18);border:1px solid var(--red);color:var(--red); }
+    .toast.success{ background:rgba(0,229,160,.12);border:1px solid var(--green);color:var(--green); }
+    .toast.info   { background:rgba(0,212,245,.1);border:1px solid var(--accent);color:var(--accent); }
+
+    /* BOTTOM BAR */
+    .sync-bar {
+      position:fixed;bottom:0;left:0;right:0;
+      height:calc(52px + var(--safe-bottom));
+      background:rgba(7,9,13,.97);backdrop-filter:blur(20px);
+      border-top:1px solid var(--border);padding:0 16px var(--safe-bottom);
+      display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:150;
+    }
+    .sync-info {
+      font-size:.65rem;color:var(--text3);font-family:var(--mono);
+      letter-spacing:.04em;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    }
+    .sync-actions { display:flex;gap:8px; }
+  
+/* ══════════════════════════════════════
+   RESPONSIVE — tablet & desktop
+══════════════════════════════════════ */
+@media (min-width: 768px) {
+  header, .page-header {
+    max-width: 1100px;
+    margin-left: auto; margin-right: auto;
+    padding-left: 28px; padding-right: 28px;
+  }
+  .container, .content-wrap, .report-wrap,
+  .history-wrap, .main-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+  /* fallback: constrain body padding for pages without wrapper */
+  body > * { box-sizing: border-box; }
+  table { width: 100%; }
+  th, td { padding: 10px 14px; }
+}
+@media (min-width: 1024px) {
+  header, .page-header {
+    max-width: 1100px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <a href="/" class="logo"><div class="logo-dot"></div>TARS</a>
+  <div class="header-actions">
+    <div class="live-dot"></div>
+    <button class="icon-btn" id="dateToggleBtn" title="Select dates" onclick="toggleDatePanel()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
+        <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+      </svg>
+    </button>
+    <button class="icon-btn" id="refreshBtn" title="Sync" onclick="loadAllOrders()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="date-panel" id="datePanel">
+  <div class="date-panel-header">
+    <span>SELECTED DATES</span>
+    <button class="clear-dates-btn" onclick="clearDates()">CLEAR ALL</button>
+  </div>
+  <div class="date-chips" id="dateChips"></div>
+  <div class="date-input-row">
+    <input type="date" id="dateInput" class="date-input" />
+    <button class="add-date-btn" onclick="addDate()">+ ADD</button>
+  </div>
+</div>
+
+<div class="stats-strip">
+  <div class="stat-cell"><span class="stat-val" id="sTotal">—</span><span class="stat-lbl">Total</span></div>
+  <div class="stat-cell"><span class="stat-val green" id="sCompleted">—</span><span class="stat-lbl">Done</span></div>
+  <div class="stat-cell"><span class="stat-val red" id="sDenied">—</span><span class="stat-lbl">Denied</span></div>
+  <div class="stat-cell"><span class="stat-val yellow" id="sCancelled">—</span><span class="stat-lbl">Cancelled</span></div>
+</div>
+
+<div class="filter-bar">
+  <button class="filter-tab active" data-filter="all"       onclick="setFilter('all',this)">ALL <span class="count" id="fc-all">0</span></button>
+  <button class="filter-tab"        data-filter="completed" onclick="setFilter('completed',this)">DONE <span class="count" id="fc-completed">0</span></button>
+  <button class="filter-tab"        data-filter="open"      onclick="setFilter('open',this)">OPEN <span class="count" id="fc-open">0</span></button>
+  <button class="filter-tab"        data-filter="pending"   onclick="setFilter('pending',this)">PENDING <span class="count" id="fc-pending">0</span></button>
+  <button class="filter-tab"        data-filter="denied"    onclick="setFilter('denied',this)">DENIED <span class="count" id="fc-denied">0</span></button>
+  <button class="filter-tab"        data-filter="cancelled" onclick="setFilter('cancelled',this)">CANCELLED <span class="count" id="fc-cancelled">0</span></button>
+</div>
+
+<div class="export-bar">
+  <div class="result-info" id="resultInfo"><span>—</span> orders</div>
+  <button class="export-btn" onclick="exportToExcel()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+    </svg>
+    EXPORT XLSX
+  </button>
+</div>
+
+<div class="state-box visible" id="loadingState">
+  <div class="loading-bars">
+    <div class="loading-bar"></div><div class="loading-bar"></div>
+    <div class="loading-bar"></div><div class="loading-bar"></div>
+  </div>
+  <div class="state-text">LOADING ORDERS…</div>
+</div>
+
+<div class="state-box" id="emptyState">
+  <div class="state-icon">◈</div>
+  <div class="state-text">NO ORDERS FOUND</div>
+</div>
+
+<div class="order-list" id="orderList"></div>
+<div class="toast" id="toast"></div>
+
+<div class="sync-bar">
+  <div class="sync-info" id="syncInfo">Not synced yet</div>
+  <div class="sync-actions">
+    <button class="icon-btn" onclick="exportToExcel()" title="Export Excel" style="color:var(--green);border-color:rgba(0,229,160,.3)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+let allOrders = [];
+let selectedDates = [];
+let currentFilter = 'all';
+let autoTimer = null;
+
+window.addEventListener('DOMContentLoaded', () => {
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('dateInput').value = today;
+  selectedDates = [today];
+  renderChips();
+  startAutoRefresh();
+});
+
+/* ── DATE PANEL ── */
+function toggleDatePanel() {
+  const panel = document.getElementById('datePanel');
+  const btn   = document.getElementById('dateToggleBtn');
+  const open  = panel.classList.toggle('open');
+  btn.classList.toggle('accent', open);
+}
+
+function addDate() {
+  const val = document.getElementById('dateInput').value;
+  if (!val) return;
+  if (selectedDates.includes(val)) { showToast('Date already added', 'info'); return; }
+  selectedDates.push(val);
+  selectedDates.sort().reverse();
+  renderChips();
+  loadAllOrders();
+}
+
+function removeDate(d) {
+  selectedDates = selectedDates.filter(x => x !== d);
+  renderChips();
+  loadAllOrders();
+}
+
+function clearDates() {
+  selectedDates = [];
+  renderChips();
+  allOrders = [];
+  renderOrders();
+  updateStats([]);
+  updateFilterCounts([]);
+}
+
+function renderChips() {
+  const wrap = document.getElementById('dateChips');
+  if (selectedDates.length === 0) {
+    wrap.innerHTML = '<span style="font-family:var(--mono);font-size:.68rem;color:var(--text3)">No dates selected</span>';
+    return;
+  }
+  wrap.innerHTML = selectedDates.map(d =>
+    `<div class="date-chip">${fmtDate(d)}<button class="chip-remove" onclick="removeDate('${d}')">✕</button></div>`
+  ).join('');
+}
+
+function fmtDate(d) {
+  return new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
+}
+
+/* ── FETCH ── */
+async function loadAllOrders() {
+  if (selectedDates.length === 0) { allOrders = []; renderOrders(); return; }
+  const btn = document.getElementById('refreshBtn');
+  btn.classList.add('spinning');
+  document.getElementById('loadingState').classList.add('visible');
+  try {
+    const results = await Promise.all(
+      selectedDates.map(d =>
+        fetch('/order_history?date=' + d)
+          .then(r => r.ok ? r.json() : Promise.reject('HTTP ' + r.status))
+          .then(data => (data.orders || data).map(o => ({ ...o, _date: d })))
+          .catch(err => { console.warn('Failed', d, err); return []; })
+      )
+    );
+    allOrders = results.flat().sort((a, b) => new Date(b.timestamp || 0) - new Date(a.timestamp || 0));
+    document.getElementById('loadingState').classList.remove('visible');
+    updateStats(allOrders);
+    updateFilterCounts(allOrders);
+    renderOrders();
+    const now = new Date().toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+    document.getElementById('syncInfo').textContent = 'Synced ' + now + ' · ' + allOrders.length + ' orders';
+  } catch (err) {
+    document.getElementById('loadingState').classList.remove('visible');
+    showToast('SYNC FAILED', 'error');
+  } finally {
+    btn.classList.remove('spinning');
+  }
+}
+
+/* ── FILTER ── */
+function setFilter(filter, btn) {
+  currentFilter = filter;
+  document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderOrders();
+}
+
+function filteredOrders() {
+  return currentFilter === 'all' ? allOrders : allOrders.filter(o => o.status === currentFilter);
+}
+
+function updateFilterCounts(orders) {
+  const k = { all: orders.length };
+  ['completed','open','pending','denied','cancelled'].forEach(s => { k[s] = orders.filter(o => o.status === s).length; });
+  Object.entries(k).forEach(([id, v]) => { const el = document.getElementById('fc-' + id); if (el) el.textContent = v; });
+}
+
+/* ── RENDER ── */
+function renderOrders() {
+  const list   = document.getElementById('orderList');
+  const empty  = document.getElementById('emptyState');
+  const orders = filteredOrders();
+
+  document.getElementById('resultInfo').innerHTML = '<span>' + orders.length + '</span> order' + (orders.length !== 1 ? 's' : '');
+  list.innerHTML = '';
+
+  if (orders.length === 0) { empty.classList.add('visible'); return; }
+  empty.classList.remove('visible');
+
+  const groups = {};
+  orders.forEach(o => {
+    const d = o._date || (o.timestamp ? o.timestamp.split(' ')[0] : 'Unknown');
+    if (!groups[d]) groups[d] = [];
+    groups[d].push(o);
+  });
+
+  const priceFmt = p => p != null ? '₹' + parseFloat(p).toFixed(2) : '—';
+  const badgeMap = { completed:'badge-completed', open:'badge-open', pending:'badge-pending', denied:'badge-denied', cancelled:'badge-cancelled' };
+
+  Object.keys(groups).sort().reverse().forEach((date, gi) => {
+    const div = document.createElement('div');
+    div.className = 'date-divider';
+    div.textContent = fmtDate(date) + ' (' + groups[date].length + ')';
+    list.appendChild(div);
+
+    groups[date].forEach((o, i) => {
+      const card = document.createElement('div');
+      card.className = 'order-card';
+      card.dataset.status = o.status;
+      card.style.animationDelay = (gi * .05 + i * .03) + 's';
+
+      const sidePill = o.side === 'BUY' ? '<span class="pill pill-buy">BUY</span>' : '<span class="pill pill-sell">SELL</span>';
+      const deployedFmt = o.deployed != null ? '₹' + parseFloat(o.deployed).toLocaleString('en-IN', { maximumFractionDigits: 0 }) : '—';
+      const tsFmt = o.timestamp ? (o.timestamp.replace(' IST','').split(' ')[1] || '') : '';
+      const badgeClass = badgeMap[o.status] || 'badge-pending';
+      const remarkRow = o.remark ? `<div class="remark-row" id="rmk-${o.id}"><span class="remark-key">⚠ REMARK</span>${o.remark}</div>` : '';
+      const cancelBtn = (o.status === 'open' && o.mode === 'LMT') ? `<div class="cancel-wrap"><button class="cancel-btn" onclick="cancelOrder(${o.id},event)">✕ CANCEL ORDER</button></div>` : '';
+
+      card.innerHTML = `
+        <div class="card-top">
+          <div class="card-left">
+            <div class="symbol-row">
+              <span class="symbol">${o.symbol}</span>${sidePill}<span class="pill pill-mode">${o.mode}</span>
+            </div>
+            <div class="ts-row">${tsFmt}</div>
+          </div>
+          <div class="card-right">
+            <div class="price-big">${priceFmt(o.price)}</div>
+            <div class="deployed-lbl">${deployedFmt}</div>
+            <span class="badge ${badgeClass}">${o.status}</span>
+          </div>
+        </div>
+        <div class="card-grid">
+          <div class="grid-cell"><div class="grid-lbl">QTY</div><div class="grid-val">${o.qty}</div></div>
+          <div class="grid-cell"><div class="grid-lbl">SL</div><div class="grid-val">${priceFmt(o.stoploss)}</div></div>
+          <div class="grid-cell"><div class="grid-lbl">TP</div><div class="grid-val">${o.takeprofit != null ? priceFmt(o.takeprofit) : '—'}</div></div>
+        </div>
+        ${remarkRow}${cancelBtn}`;
+
+      if (o.remark) {
+        card.addEventListener('click', e => {
+          if (e.target.classList.contains('cancel-btn')) return;
+          const r = document.getElementById('rmk-' + o.id);
+          if (r) r.classList.toggle('visible');
+        });
+      }
+      list.appendChild(card);
+    });
+  });
+}
+
+/* ── STATS ── */
+function updateStats(orders) {
+  document.getElementById('sTotal').textContent     = orders.length;
+  document.getElementById('sCompleted').textContent = orders.filter(o => o.status === 'completed').length;
+  document.getElementById('sDenied').textContent    = orders.filter(o => o.status === 'denied').length;
+  document.getElementById('sCancelled').textContent = orders.filter(o => o.status === 'cancelled').length;
+}
+
+/* ── CANCEL ── */
+async function cancelOrder(id, e) {
+  e.stopPropagation();
+  const btn = e.target;
+  btn.textContent = '…'; btn.disabled = true;
+  try {
+    const res  = await fetch('/cancel_order', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ id }) });
+    const data = await res.json();
+    if (res.ok) { showToast('ORDER #' + id + ' CANCELLED', 'success'); await loadAllOrders(); }
+    else { showToast(data.detail || 'Cancel failed', 'error'); btn.textContent = '✕ CANCEL ORDER'; btn.disabled = false; }
+  } catch { showToast('Network error', 'error'); btn.textContent = '✕ CANCEL ORDER'; btn.disabled = false; }
+}
+
+/* ── EXPORT ── */
+function exportToExcel() {
+  const orders = filteredOrders();
+  if (orders.length === 0) { showToast('NO DATA TO EXPORT', 'info'); return; }
+
+  const rows = orders.map(o => ({
+    'Date':       o._date || '',
+    'Time':       o.timestamp ? (o.timestamp.replace(' IST','').split(' ')[1] || '') : '',
+    'Order ID':   o.id,
+    'Symbol':     o.symbol,
+    'Side':       o.side,
+    'Mode':       o.mode,
+    'Qty':        o.qty,
+    'Price':      o.price,
+    'Stoploss':   o.stoploss,
+    'Takeprofit': o.takeprofit,
+    'Deployed':   o.deployed,
+    'Status':     o.status,
+    'Remark':     o.remark || ''
+  }));
+
+  const ws = XLSX.utils.json_to_sheet(rows);
+  ws['!cols'] = [{wch:12},{wch:10},{wch:10},{wch:14},{wch:7},{wch:7},{wch:7},{wch:10},{wch:10},{wch:12},{wch:14},{wch:12},{wch:20}];
+
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Orders');
+
+  const summaryRows = [
+    { Metric:'Total Orders', Value: orders.length },
+    { Metric:'Completed',    Value: orders.filter(o => o.status === 'completed').length },
+    { Metric:'Open',         Value: orders.filter(o => o.status === 'open').length },
+    { Metric:'Pending',      Value: orders.filter(o => o.status === 'pending').length },
+    { Metric:'Denied',       Value: orders.filter(o => o.status === 'denied').length },
+    { Metric:'Cancelled',    Value: orders.filter(o => o.status === 'cancelled').length },
+    { Metric:'Dates',        Value: selectedDates.join(', ') },
+    { Metric:'Filter',       Value: currentFilter },
+    { Metric:'Exported At',  Value: new Date().toLocaleString('en-IN') }
+  ];
+  const ws2 = XLSX.utils.json_to_sheet(summaryRows);
+  ws2['!cols'] = [{wch:20},{wch:30}];
+  XLSX.utils.book_append_sheet(wb, ws2, 'Summary');
+
+  const dateStr = selectedDates.length === 1 ? selectedDates[0] : selectedDates[selectedDates.length-1] + '_to_' + selectedDates[0];
+  XLSX.writeFile(wb, 'TARS_orders_' + dateStr + '.xlsx');
+  showToast('EXPORTED ' + orders.length + ' ORDERS', 'success');
+}
+
+/* ── TOAST ── */
+let toastTimer = null;
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + (type || 'error') + ' show';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+/* ── AUTO REFRESH ── */
+function startAutoRefresh() {
+  loadAllOrders();
+  autoTimer = setInterval(loadAllOrders, 30000);
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) clearInterval(autoTimer);
+  else startAutoRefresh();
+});
+</script>
+</body>
+</html>

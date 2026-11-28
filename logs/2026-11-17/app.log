@@ -1,0 +1,56 @@
+[I 261117 09:14:45 angelonewebsocket:251] 📡 Connecting to SmartAPI WebSocket …
+[I 261117 09:14:45 angelonewebsocket:328] 🚀 LTP Relay WebSocket running at ws://localhost:9000
+[I 261117 09:14:45 angelonewebsocket:233] SmartAPI WebSocket opened ✅
+[I 261117 09:14:46 angelonewebsocket:302] 🔗 Client connected (1 total)
+[I 261117 09:14:46 angelonewebsocket:302] 🔗 Client connected (2 total)
+[I 261117 10:14:46 angelonewebsocket:271] [VIX] refreshed → 15.18  (10:14:46)
+[I 261117 11:00:18 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261117 11:04:30 angelonewebsocket:302] 🔗 Client connected (4 total)
+[I 261117 11:04:32 angelonewebsocket:318] ❌ Client disconnected
+[I 261117 11:04:48 angelonewebsocket:318] ❌ Client disconnected
+[I 261117 11:14:47 angelonewebsocket:271] [VIX] refreshed → 15.47  (11:14:47)
+[I 261117 11:45:02 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261117 11:45:51 angelonewebsocket:318] ❌ Client disconnected
+[I 261117 11:45:54 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261117 11:46:38 angelonewebsocket:318] ❌ Client disconnected
+[I 261117 11:47:37 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261117 11:49:23 angelonewebsocket:318] ❌ Client disconnected
+[I 261117 12:07:28 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261117 12:09:19 angelonewebsocket:318] ❌ Client disconnected
+[I 261117 12:10:54 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261117 12:12:32 angelonewebsocket:318] ❌ Client disconnected
+[I 261117 12:13:39 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261117 12:14:48 angelonewebsocket:271] [VIX] refreshed → 15.38  (12:14:48)
+[I 261117 12:15:15 angelonewebsocket:318] ❌ Client disconnected
+[I 261117 12:16:13 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261117 12:19:35 angelonewebsocket:318] ❌ Client disconnected
+[I 261117 12:22:22 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261117 12:40:16 angelonewebsocket:302] 🔗 Client connected (4 total)
+[I 261117 12:40:56 angelonewebsocket:318] ❌ Client disconnected
+[I 261117 12:42:16 angelonewebsocket:302] 🔗 Client connected (4 total)
+[I 261117 12:43:57 angelonewebsocket:318] ❌ Client disconnected
+[I 261117 12:59:35 angelonewebsocket:318] ❌ Client disconnected
+[I 261117 13:13:01 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261117 13:13:38 angelonewebsocket:318] ❌ Client disconnected
+[I 261117 13:14:50 angelonewebsocket:271] [VIX] refreshed → 15.43  (13:14:50)
+[I 261117 13:19:31 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261117 13:21:10 angelonewebsocket:318] ❌ Client disconnected
+[I 261117 13:33:58 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261117 13:37:20 angelonewebsocket:318] ❌ Client disconnected
+[I 261117 13:57:34 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261117 13:59:29 angelonewebsocket:318] ❌ Client disconnected
+[I 261117 14:04:56 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261117 14:05:13 angelonewebsocket:318] ❌ Client disconnected
+[I 261117 14:05:17 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261117 14:05:37 angelonewebsocket:318] ❌ Client disconnected
+[I 261117 14:06:59 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261117 14:08:47 angelonewebsocket:318] ❌ Client disconnected
+[I 261117 14:14:50 angelonewebsocket:271] [VIX] refreshed → 15.33  (14:14:50)
+[I 261117 14:30:22 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261117 14:32:25 angelonewebsocket:318] ❌ Client disconnected
+[I 261117 14:43:02 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261117 14:44:18 angelonewebsocket:318] ❌ Client disconnected
+[I 261117 14:44:20 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261117 14:50:28 angelonewebsocket:318] ❌ Client disconnected
+[I 261117 15:14:52 angelonewebsocket:271] [VIX] refreshed → 15.57  (15:14:52)
+[I 261117 15:31:15 angelonewebsocket:318] ❌ Client disconnected

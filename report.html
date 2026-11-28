@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<!-- saved from url=(0098)file:///Users/aswinm/Library/Containers/com.termius.mac/Data/tmp/tmp-1004-tOQBSMH7Bsct/report.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TARS — P&amp;L Report</title>
+  <link href="./TARS — P&amp;L Report_files/css2" rel="stylesheet">
+  <!-- fallback: loads the same fonts online if the local "_files" folder is missing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <!-- Export libraries: CDN first, local "_files" copy as fallback -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+  <script>
+    (function(){
+      var base = './TARS — P&L Report_files/';
+      if (typeof XLSX === 'undefined')  document.write('<script src="'+base+'xlsx.full.min.js"><\/script>');
+      if (!window.jspdf)                document.write('<script src="'+base+'jspdf.umd.min.js"><\/script>');
+      if (!window.jspdf || !(window.jspdf.jsPDF && window.jspdf.jsPDF.API && window.jspdf.jsPDF.API.autoTable))
+                                        document.write('<script src="'+base+'jspdf.plugin.autotable.min.js"><\/script>');
+    })();
+  </script>
+  <style>
+    :root {
+      --bg:      #090b0f;
+      --s1:      #0e1117;
+      --s2:      #111620;
+      --s3:      #161d28;
+      --bd:      #1c2230;
+      --bd2:     #232d3f;
+      --cyan:    #00e5ff;
+      --green:   #00c896;
+      --red:     #ff4d6d;
+      --yellow:  #ffd166;
+      --text:    #c9d1d9;
+      --dim:     #6b7280;
+      --dim2:    #4a5568;
+      --mono:    'Share Tech Mono', monospace;
+      --sans:    'Barlow', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: var(--sans); min-height: 100vh;
+      overflow-x: hidden; padding-bottom: 80px;
+    }
+    body::before {
+      content:''; position:fixed; inset:0; pointer-events:none; z-index:9999;
+      background: repeating-linear-gradient(0deg,transparent,transparent 2px,
+        rgba(0,229,255,0.011) 2px,rgba(0,229,255,0.011) 4px);
+    }
+
+    /* ── HEADER ── */
+    header {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:16px 20px; border-bottom:1px solid var(--bd);
+      background:rgba(9,11,15,0.97); backdrop-filter:blur(16px);
+      position:sticky; top:0; z-index:200;
+    }
+    .logo { font-family:var(--mono); font-size:.95rem; letter-spacing:.18em; color:var(--cyan);
+      display:flex; align-items:center; gap:9px; }
+    .logo-dot { width:7px; height:7px; border-radius:50%; background:var(--cyan);
+      animation:pulse 2s ease-in-out infinite; }
+    @keyframes pulse{ 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.3;transform:scale(.65)} }
+    .header-right { display:flex; align-items:center; gap:10px; }
+    .back-link { font-family:var(--mono); font-size:.68rem; letter-spacing:.08em;
+      color:var(--dim); text-decoration:none; border:1px solid var(--bd);
+      padding:6px 14px; border-radius:2px; transition:all .18s; }
+    .back-link:hover { color:var(--cyan); border-color:var(--cyan); }
+    .page-label { font-family:var(--mono); font-size:.7rem; letter-spacing:.14em; color:var(--dim); }
+
+    /* ── DATE FILTER BAR ── */
+    .filter-bar {
+      background:var(--s1); border-bottom:1px solid var(--bd);
+      padding:14px 20px; display:flex; flex-direction:column; gap:12px;
+    }
+
+    /* preset chips */
+    .preset-row { display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; flex-wrap:nowrap; }
+    .preset-row::-webkit-scrollbar { display:none; }
+    .preset { font-family:var(--mono); font-size:.62rem; letter-spacing:.07em;
+      padding:6px 13px; border:1px solid var(--bd2); border-radius:2px;
+      background:none; color:var(--dim); cursor:pointer; white-space:nowrap;
+      transition:all .15s; flex-shrink:0; }
+    .preset:hover  { border-color:var(--cyan); color:var(--cyan); }
+    .preset.active { border-color:var(--cyan); color:var(--cyan); background:rgba(0,229,255,.07); }
+
+    /* date range inputs */
+    .range-row {
+      display:flex; align-items:center; gap:8px;
+    }
+    .range-label { font-family:var(--mono); font-size:.6rem; letter-spacing:.08em;
+      color:var(--dim); white-space:nowrap; flex-shrink:0; }
+    .range-input {
+      font-family:var(--mono); font-size:.68rem; padding:8px 10px;
+      border:1px solid var(--bd2); border-radius:2px;
+      background:var(--s2); color:var(--text); flex:1; min-width:0;
+      color-scheme:dark; transition:border .15s;
+    }
+    .range-input:focus { outline:none; border-color:var(--cyan); }
+    .range-sep { color:var(--dim); font-family:var(--mono); font-size:.7rem; flex-shrink:0; }
+    .apply-btn {
+      font-family:var(--mono); font-size:.68rem; letter-spacing:.08em;
+      padding:8px 18px; background:var(--cyan); color:#000;
+      border:none; border-radius:2px; cursor:pointer; font-weight:700;
+      flex-shrink:0; transition:opacity .15s; white-space:nowrap;
+    }
+    .apply-btn:hover { opacity:.85; }
+    .apply-btn:active { opacity:.7; }
+
+    /* active range display */
+    .range-display {
+      font-family:var(--mono); font-size:.62rem; letter-spacing:.06em;
+      color:var(--dim); padding:0 2px;
+    }
+    .range-display span { color:var(--cyan); }
+
+    /* ── LOADING ── */
+    .loader {
+      display:flex; flex-direction:column; align-items:center;
+      justify-content:center; padding:60px 20px; gap:14px;
+    }
+    .loader-bars { display:flex; gap:5px; }
+    .lb { width:3px; height:22px; background:var(--cyan); border-radius:2px;
+      animation:lb 1s ease-in-out infinite; }
+    .lb:nth-child(2){animation-delay:.15s}
+    .lb:nth-child(3){animation-delay:.30s}
+    .lb:nth-child(4){animation-delay:.45s}
+    @keyframes lb{0%,100%{transform:scaleY(.35);opacity:.35}50%{transform:scaleY(1);opacity:1}}
+    .loader-txt { font-family:var(--mono); font-size:.68rem; color:var(--dim); letter-spacing:.12em; }
+
+    /* ── MAIN CONTENT ── */
+    #content { display:none; }
+    .wrap { padding:0 16px; }
+
+    /* ── SUMMARY STRIP ── */
+    .summary-strip {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:1px; background:var(--bd); border:1px solid var(--bd);
+      border-radius:4px; overflow:hidden; margin-top:18px;
+    }
+    .sum-cell { background:var(--s1); padding:14px 14px 12px; position:relative; }
+    .sum-cell.span2 { grid-column:1/-1; }
+    .sum-cell.hero  { border-left:3px solid var(--cyan); }
+    .sum-cell.heroG { border-left:3px solid var(--green); }
+    .sum-cell.heroR { border-left:3px solid var(--red); }
+    .sc-lbl { font-family:var(--mono); font-size:.55rem; letter-spacing:.12em;
+      color:var(--dim); text-transform:uppercase; margin-bottom:5px; }
+    .sc-val { font-family:var(--mono); font-size:1.1rem; color:#fff; line-height:1; }
+    .sc-val.pos { color:var(--green); }
+    .sc-val.neg { color:var(--red); }
+    .sc-val.cyn { color:var(--cyan); }
+    .sc-sub { font-family:var(--mono); font-size:.56rem; color:var(--dim); margin-top:4px; }
+
+    /* ── SECTION HEADER ── */
+    .sec-head {
+      font-family:var(--mono); font-size:.62rem; letter-spacing:.14em;
+      color:var(--dim); text-transform:uppercase;
+      display:flex; align-items:center; gap:8px; margin:22px 0 10px;
+    }
+    .sec-head::after { content:''; flex:1; height:1px; background:var(--bd); }
+
+    /* ── P&L HEATMAP CALENDAR ── */
+    .cal-section { margin-top:18px; }
+    .cal-month-nav {
+      display:flex; align-items:center; justify-content:space-between;
+      margin-bottom:10px;
+    }
+    .cal-month-label { font-family:var(--mono); font-size:.78rem;
+      letter-spacing:.1em; color:#fff; }
+    .cal-nav-btn { font-family:var(--mono); font-size:.85rem; color:var(--dim);
+      background:none; border:1px solid var(--bd); width:30px; height:30px;
+      border-radius:2px; cursor:pointer; transition:all .15s;
+      display:flex; align-items:center; justify-content:center; }
+    .cal-nav-btn:hover { color:var(--cyan); border-color:var(--cyan); }
+    .cal-outer { background:var(--s1); border:1px solid var(--bd); border-radius:4px; overflow:hidden; }
+    .cal-dow-row { display:grid; grid-template-columns:repeat(7,1fr);
+      border-bottom:1px solid var(--bd); }
+    .cal-dow { font-family:var(--mono); font-size:.52rem; letter-spacing:.08em;
+      color:var(--dim); text-align:center; padding:7px 2px; }
+    .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:1px; background:var(--bd); }
+    .cal-cell {
+      background:var(--s2); min-height:50px; padding:5px 5px 4px;
+      display:flex; flex-direction:column; cursor:default;
+      transition:filter .12s, outline .1s; position:relative;
+    }
+    .cal-cell.has-data { cursor:pointer; }
+    .cal-cell.has-data:hover { filter:brightness(1.25); z-index:2; }
+    .cal-cell.empty   { background:var(--bg); }
+    .cal-cell.future  { background:var(--s1); opacity:.4; }
+    .cal-cell.is-today { outline:1px solid rgba(0,229,255,.5); outline-offset:-1px; }
+    .cal-cell.selected { outline:2px solid var(--yellow) !important; outline-offset:-2px; }
+
+    /* heat colours */
+    .h-g3 { background:#004d32; }
+    .h-g2 { background:#003522; }
+    .h-g1 { background:#001f14; }
+    .h-r3 { background:#4d0018; }
+    .h-r2 { background:#35000f; }
+    .h-r1 { background:#1f0009; }
+    .h-0  { background:#131a24; }
+
+    .cel-day { font-family:var(--mono); font-size:.58rem; color:var(--dim); line-height:1; }
+    .cal-cell.is-today .cel-day { color:var(--cyan); }
+    .cel-pnl { font-family:var(--mono); font-size:.6rem; line-height:1.2; margin-top:auto; word-break:break-all; }
+    .cel-pnl.p { color:#00e09b; }
+    .cel-pnl.n { color:#ff6b85; }
+    .cel-t    { font-family:var(--mono); font-size:.5rem; color:var(--dim2); margin-top:1px; }
+
+    /* heatmap legend */
+    .hm-legend { display:flex; align-items:center; gap:5px; justify-content:center;
+      padding:8px 10px 6px; }
+    .hm-legend .hl-txt { font-family:var(--mono); font-size:.54rem; color:var(--dim); }
+    .hl-box { width:11px; height:11px; border-radius:1px; }
+
+    /* tooltip */
+    #tip {
+      position:fixed; z-index:1000; display:none;
+      background:#1a2232; border:1px solid var(--bd2);
+      border-radius:3px; padding:10px 13px;
+      font-family:var(--mono); font-size:.64rem;
+      pointer-events:none; min-width:148px;
+      box-shadow:0 6px 24px rgba(0,0,0,.6);
+    }
+    #tip .tip-date { font-size:.56rem; color:var(--dim); margin-bottom:6px; letter-spacing:.06em; }
+    #tip .tip-pnl  { font-size:.84rem; margin-bottom:4px; }
+    #tip .tip-pnl.p { color:var(--green); }
+    #tip .tip-pnl.n { color:var(--red); }
+    #tip .tip-row  { color:var(--dim); font-size:.6rem; padding:1px 0; }
+    #tip .tip-row b { color:var(--text); font-weight:400; }
+
+    /* ── EQUITY CURVE ── */
+    .chart-box { background:var(--s1); border:1px solid var(--bd);
+      border-radius:4px; padding:14px 14px 10px; }
+    .chart-box canvas { display:block; width:100%; }
+    .chart-empty { text-align:center; padding:32px;
+      font-family:var(--mono); font-size:.68rem; color:var(--dim); letter-spacing:.1em; }
+
+    /* ── WIN/LOSS BARS ── */
+    .wl-box { background:var(--s1); border:1px solid var(--bd); border-radius:4px;
+      padding:14px 14px 12px; }
+    .wl-row { display:flex; align-items:center; gap:10px; margin-bottom:9px; }
+    .wl-row:last-child { margin-bottom:0; }
+    .wl-lbl { font-family:var(--mono); font-size:.58rem; width:38px; flex-shrink:0; }
+    .wl-lbl.w { color:var(--green); }
+    .wl-lbl.l { color:var(--red); }
+    .wl-lbl.b { color:var(--dim); }
+    .wl-bg  { flex:1; height:7px; background:var(--bd); border-radius:4px; overflow:hidden; }
+    .wl-fill{ height:100%; border-radius:4px; transition:width .55s cubic-bezier(.4,0,.2,1); }
+    .wl-fill.w { background:var(--green); }
+    .wl-fill.l { background:var(--red); }
+    .wl-fill.b { background:var(--dim2); }
+    .wl-cnt { font-family:var(--mono); font-size:.66rem; color:var(--text); width:20px; text-align:right; flex-shrink:0; }
+
+    /* ── BY SYMBOL ── */
+    .sym-box { background:var(--s1); border:1px solid var(--bd); border-radius:4px; overflow:hidden; }
+    .sym-hdr { display:grid; grid-template-columns:1fr 44px 48px 80px;
+      background:var(--s2); padding:8px 13px; border-bottom:1px solid var(--bd); }
+    .sym-hdr span { font-family:var(--mono); font-size:.54rem; letter-spacing:.09em;
+      color:var(--dim); text-transform:uppercase; }
+    .sym-hdr span:not(:first-child) { text-align:right; }
+    .sym-row { display:grid; grid-template-columns:1fr 44px 48px 80px;
+      padding:9px 13px; border-bottom:1px solid rgba(28,34,48,.6);
+      transition:background .1s; }
+    .sym-row:last-child { border-bottom:none; }
+    .sym-row:hover { background:rgba(0,229,255,.025); }
+    .sym-name { font-family:var(--mono); font-size:.75rem; color:#fff; }
+    .sym-cell { font-family:var(--mono); font-size:.7rem; color:var(--text); text-align:right; }
+    .sym-cell.p { color:var(--green); }
+    .sym-cell.n { color:var(--red); }
+
+    /* ── SIDE CARDS ── */
+    .side-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .side-card { background:var(--s1); border:1px solid var(--bd);
+      border-radius:4px; padding:13px 14px; }
+    .side-card.buy  { border-top:2px solid var(--green); }
+    .side-card.sell { border-top:2px solid var(--red); }
+    .sd-lbl  { font-family:var(--mono); font-size:.56rem; letter-spacing:.1em; color:var(--dim); margin-bottom:6px; }
+    .sd-cnt  { font-family:var(--mono); font-size:.95rem; color:#fff; }
+    .sd-pnl  { font-family:var(--mono); font-size:.72rem; margin-top:3px; }
+    .sd-pnl.p { color:var(--green); }
+    .sd-pnl.n { color:var(--red); }
+    .sd-win  { font-family:var(--mono); font-size:.56rem; color:var(--dim); margin-top:3px; }
+
+    /* ── TRADES TABLE ── */
+    .tab-btns { display:flex; border:1px solid var(--bd); border-radius:4px; overflow:hidden; }
+    .tab-btn  { flex:1; font-family:var(--mono); font-size:.66rem; letter-spacing:.09em;
+      padding:10px 0; background:var(--s1); border:none; color:var(--dim);
+      cursor:pointer; transition:all .15s; border-right:1px solid var(--bd); }
+    .tab-btn:last-child { border-right:none; }
+    .tab-btn.on { color:var(--cyan); background:rgba(0,229,255,.07); }
+
+    .trades-box { background:var(--s1); border:1px solid var(--bd); border-radius:4px; overflow:hidden; }
+    .tr-hdr { display:grid; grid-template-columns:2fr 52px 64px 64px 72px;
+      background:var(--s2); padding:8px 12px; border-bottom:1px solid var(--bd); }
+    .tr-hdr span { font-family:var(--mono); font-size:.54rem; letter-spacing:.09em;
+      color:var(--dim); text-transform:uppercase; }
+    .tr-hdr span:not(:first-child) { text-align:right; }
+    .tr-row { display:grid; grid-template-columns:2fr 52px 64px 64px 72px;
+      padding:10px 12px; border-bottom:1px solid rgba(28,34,48,.6);
+      transition:background .1s; cursor:pointer; }
+    .tr-row:hover { background:rgba(0,229,255,.025); }
+    .tr-row:last-child { border-bottom:none; }
+    .tr-sym   { font-family:var(--mono); font-size:.76rem; color:#fff; }
+    .tr-meta  { font-family:var(--mono); font-size:.58rem; color:var(--dim); margin-top:2px; }
+    .tr-cell  { font-family:var(--mono); font-size:.72rem; color:var(--text); text-align:right; align-self:center; }
+    .tr-cell.p { color:var(--green); }
+    .tr-cell.n { color:var(--red); }
+
+    /* expanded trade detail */
+    .tr-detail {
+      display:none; background:var(--s2); border-top:1px solid var(--bd);
+      padding:10px 12px; grid-template-columns:repeat(4,1fr); gap:8px;
+    }
+    .tr-detail.open { display:grid; }
+    .td-item .td-lbl { font-size:.52rem; color:var(--dim); letter-spacing:.08em; text-transform:uppercase; }
+    .td-item .td-val { font-family:var(--mono); font-size:.7rem; color:var(--text); margin-top:2px; }
+    .td-item .td-val.p { color:var(--green); }
+    .td-item .td-val.n { color:var(--red); }
+
+    /* pills */
+    .pill { font-family:var(--mono); font-size:.52rem; letter-spacing:.08em;
+      padding:2px 7px; border-radius:2px; display:inline-block; }
+    .p-buy  { background:rgba(0,200,150,.13); color:var(--green); border:1px solid rgba(0,200,150,.3); }
+    .p-sell { background:rgba(255,77,109,.13); color:var(--red);   border:1px solid rgba(255,77,109,.3); }
+    .p-sl   { background:rgba(255,77,109,.1);  color:var(--red);   border:1px solid rgba(255,77,109,.25); }
+    .p-tp   { background:rgba(0,200,150,.1);   color:var(--green); border:1px solid rgba(0,200,150,.25); }
+    .p-man  { background:rgba(0,229,255,.08);  color:var(--cyan);  border:1px solid rgba(0,229,255,.2); }
+
+    /* orders */
+    .ord-row { display:flex; align-items:center; justify-content:space-between;
+      padding:10px 13px; border-bottom:1px solid rgba(28,34,48,.6); gap:8px; }
+    .ord-row:last-child { border-bottom:none; }
+    .ord-left { display:flex; align-items:center; gap:9px; flex:1; min-width:0; }
+    .ord-info { min-width:0; }
+    .ord-sym  { font-family:var(--mono); font-size:.75rem; color:#fff; }
+    .ord-sub  { font-family:var(--mono); font-size:.58rem; color:var(--dim); margin-top:2px; }
+    .ord-right { text-align:right; flex-shrink:0; }
+    .ord-price { font-family:var(--mono); font-size:.75rem; color:var(--text); }
+    .ord-st   { font-family:var(--mono); font-size:.52rem; letter-spacing:.07em; padding:2px 7px; border-radius:2px; margin-top:4px; display:inline-block; }
+    .st-ok    { background:rgba(0,200,150,.1); color:var(--green); border:1px solid rgba(0,200,150,.25); }
+    .st-den   { background:rgba(255,77,109,.1);color:var(--red);   border:1px solid rgba(255,77,109,.25); }
+    .st-pend  { background:rgba(255,209,102,.1);color:var(--yellow);border:1px solid rgba(255,209,102,.25); }
+    .st-open  { background:rgba(0,229,255,.08); color:var(--cyan); border:1px solid rgba(0,229,255,.2); }
+
+    /* empty */
+    .empty { text-align:center; padding:40px 20px;
+      font-family:var(--mono); font-size:.68rem; color:var(--dim); letter-spacing:.1em; }
+    .empty-ico { font-size:1.6rem; opacity:.2; margin-bottom:10px; }
+
+    /* charge note */
+    .charge-note { font-family:var(--mono); font-size:.56rem; color:var(--dim2);
+      padding:5px 2px 0; text-align:right; }
+
+    /* ── EXPORT BUTTONS ── */
+    .export-bar {
+      display:flex; align-items:center; gap:6px; flex-shrink:0;
+    }
+    .exp-btn {
+      font-family:var(--mono); font-size:.58rem; letter-spacing:.08em;
+      padding:6px 12px; border-radius:2px; cursor:pointer;
+      border:1px solid; transition:all .15s; display:flex; align-items:center; gap:5px;
+      white-space:nowrap; font-weight:600;
+    }
+    .exp-btn svg { width:11px; height:11px; flex-shrink:0; }
+    .exp-btn.xl  { border-color:#1e7e45; color:#1fa154; background:rgba(31,161,84,.08); }
+    .exp-btn.xl:hover  { background:rgba(31,161,84,.18); color:#2dce6a; }
+    .exp-btn.pdf { border-color:rgba(255,77,109,.4); color:var(--red); background:rgba(255,77,109,.07); }
+    .exp-btn.pdf:hover { background:rgba(255,77,109,.16); }
+    .exp-btn:active { transform:scale(.95); opacity:.8; }
+    .exp-btn:disabled { opacity:.35; cursor:not-allowed; transform:none; }
+  
+/* ══════════════════════════════════════
+   RESPONSIVE — tablet & desktop
+══════════════════════════════════════ */
+@media (min-width: 768px) {
+  header, .page-header {
+    max-width: 1200px;
+    margin-left: auto; margin-right: auto;
+    padding-left: 28px; padding-right: 28px;
+  }
+  .container, .content-wrap, .report-wrap,
+  .history-wrap, .main-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+  /* fallback: constrain body padding for pages without wrapper */
+  body > * { box-sizing: border-box; }
+  table { width: 100%; }
+  th, td { padding: 10px 14px; }
+}
+@media (min-width: 1024px) {
+  header, .page-header {
+    max-width: 1200px;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<div id="tip">
+  <div class="tip-date" id="tDate"></div>
+  <div class="tip-pnl" id="tPnl"></div>
+  <div class="tip-row">Trades: <b id="tTr"></b></div>
+  <div class="tip-row">W / L:  <b id="tWL"></b></div>
+  <div class="tip-row">Net:    <b id="tNet"></b></div>
+</div>
+
+<!-- ═══ HEADER ═══ -->
+<header>
+  <div class="logo"><div class="logo-dot"></div>TARS</div>
+  <div class="header-right">
+    <div class="export-bar">
+      <button class="exp-btn xl" id="btnXl" onclick="exportExcel()" title="Export to Excel">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM8.4 13l1.6 2.6L11.6 13H13l-2.2 3.4L13 20h-1.5l-1.5-2.6L8.5 20H7l2.2-3.6L7 13h1.4z"></path></svg>
+        EXCEL
+      </button>
+      <button class="exp-btn pdf" id="btnPdf" onclick="exportPDF()" title="Export to PDF">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-8.5 7.5c0 .83-.67 1.5-1.5 1.5H9v2H7.5V7H10c.83 0 1.5.67 1.5 1.5v1zm5 2c0 .83-.67 1.5-1.5 1.5h-2.5V7H15c.83 0 1.5.67 1.5 1.5v3zm4-3H19v1h1.5V11H19v2h-1.5V7h3v1.5zM9 9.5h1v-1H9v1zM4 6H2v14a2 2 0 0 0 2 2h14v-2H4V6zm10 5.5h1v-3h-1v3z"></path></svg>
+        PDF
+      </button>
+    </div>
+    <span class="page-label">P&amp;L REPORT</span>
+    <a href="file:///" class="back-link">← BACK</a>
+  </div>
+</header>
+
+<!-- ═══ FILTER BAR ═══ -->
+<div class="filter-bar">
+  <!-- quick presets -->
+  <div class="preset-row" id="presetRow">
+    <button class="preset" data-id="today" onclick="applyPreset(this,&#39;today&#39;)">Today</button>
+    <button class="preset" data-id="week" onclick="applyPreset(this,&#39;week&#39;)">This Week</button>
+    <button class="preset active" data-id="month" onclick="applyPreset(this,&#39;month&#39;)">This Month</button>
+    <button class="preset" data-id="lastm" onclick="applyPreset(this,&#39;lastm&#39;)">Last Month</button>
+    <button class="preset" data-id="q1" onclick="applyPreset(this,&#39;q1&#39;)">FY Q1</button>
+    <button class="preset" data-id="q2" onclick="applyPreset(this,&#39;q2&#39;)">FY Q2</button>
+    <button class="preset" data-id="q3" onclick="applyPreset(this,&#39;q3&#39;)">FY Q3</button>
+    <button class="preset" data-id="fy" onclick="applyPreset(this,&#39;fy&#39;)">This FY</button>
+    <button class="preset" data-id="custom" onclick="applyPreset(this,&#39;custom&#39;)">Custom</button>
+  </div>
+
+  <!-- date inputs (always visible) -->
+  <div class="range-row">
+    <span class="range-label">FROM</span>
+    <input class="range-input" type="date" id="dFrom" onchange="clearPreset()">
+    <span class="range-sep">→</span>
+    <span class="range-label">TO</span>
+    <input class="range-input" type="date" id="dTo" onchange="clearPreset()">
+    <button class="apply-btn" onclick="applyRange()">APPLY</button>
+  </div>
+
+  <div class="range-display" id="rangeDisplay">Showing: <span>1 Oct 2026</span> → <span>27 Oct 2026</span></div>
+</div>
+
+<!-- ═══ LOADING ═══ -->
+<div id="loader" style="display: block;"><div class="loader"><div class="empty"><div class="empty-ico">⚠</div>LOADING...</div></div></div>
+
+<!-- ═══ MAIN CONTENT ═══ -->
+<div id="content" style="display: none;">
+
+  <!-- ── 1. SUMMARY NUMBERS ── -->
+  <div class="wrap">
+    <div class="sec-head">OVERVIEW</div>
+    <div class="summary-strip">
+      <div class="sum-cell hero span2">
+        <div class="sc-lbl">Net P&amp;L (after charges)</div>
+        <div class="sc-val" id="sNetPnl">—</div>
+        <div class="sc-sub" id="sNetSub">—</div>
+      </div>
+      <div class="sum-cell">
+        <div class="sc-lbl">Gross P&amp;L</div>
+        <div class="sc-val" id="sGross">—</div>
+        <div class="sc-sub" id="sCharges">—</div>
+      </div>
+      <div class="sum-cell">
+        <div class="sc-lbl">Win Rate</div>
+        <div class="sc-val cyn" id="sWinRate">—</div>
+        <div class="sc-sub" id="sTrades">—</div>
+      </div>
+      <div class="sum-cell heroG">
+        <div class="sc-lbl">Avg Win</div>
+        <div class="sc-val pos" id="sAvgWin">—</div>
+        <div class="sc-sub" id="sMaxWin">—</div>
+      </div>
+      <div class="sum-cell heroR">
+        <div class="sc-lbl">Avg Loss</div>
+        <div class="sc-val neg" id="sAvgLoss">—</div>
+        <div class="sc-sub" id="sMaxLoss">—</div>
+      </div>
+      <div class="sum-cell">
+        <div class="sc-lbl">Profit Factor</div>
+        <div class="sc-val cyn" id="sPF">—</div>
+        <div class="sc-sub">net win ÷ net loss (after charges)</div>
+      </div>
+      <div class="sum-cell">
+        <div class="sc-lbl">Best Streak</div>
+        <div class="sc-val pos" id="sWinStr">—</div>
+        <div class="sc-sub">winning days</div>
+      </div>
+      <div class="sum-cell">
+        <div class="sc-lbl">Trade Days</div>
+        <div class="sc-val cyn" id="sTradeDays">—</div>
+        <div class="sc-sub" id="sDaysSub">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 2. HEATMAP CALENDAR ── -->
+  <div class="wrap">
+    <div class="sec-head">DAILY P&amp;L HEATMAP</div>
+
+    <!-- heat legend -->
+    <div class="hm-legend">
+      <span class="hl-txt">LOSS</span>
+      <div class="hl-box h-r3"></div>
+      <div class="hl-box h-r2"></div>
+      <div class="hl-box h-r1"></div>
+      <div class="hl-box h-0" style="border:1px solid var(--bd2)"></div>
+      <div class="hl-box h-g1"></div>
+      <div class="hl-box h-g2"></div>
+      <div class="hl-box h-g3"></div>
+      <span class="hl-txt">WIN</span>
+    </div>
+
+    <div id="calWrap"><!-- calendars injected here --></div>
+  </div>
+
+  <!-- ── 3. EQUITY CURVE ── -->
+  <div class="wrap">
+    <div class="sec-head">EQUITY CURVE</div>
+    <div class="chart-box">
+      <canvas id="eqCanvas" height="150"></canvas>
+      <div id="eqEmpty" class="chart-empty" style="display:none">NO CLOSED TRADES IN RANGE</div>
+    </div>
+  </div>
+
+  <!-- ── 4. BREAKDOWN ── -->
+  <div class="wrap">
+    <div class="sec-head">BREAKDOWN</div>
+
+    <!-- win/loss bars -->
+    <div class="wl-box" style="margin-bottom:10px">
+      <div class="wl-row">
+        <span class="wl-lbl w">WIN</span>
+        <div class="wl-bg"><div class="wl-fill w" id="bWin" style="width:0"></div></div>
+        <span class="wl-cnt" id="cWin">0</span>
+      </div>
+      <div class="wl-row">
+        <span class="wl-lbl l">LOSS</span>
+        <div class="wl-bg"><div class="wl-fill l" id="bLoss" style="width:0"></div></div>
+        <span class="wl-cnt" id="cLoss">0</span>
+      </div>
+      <div class="wl-row">
+        <span class="wl-lbl b">B/E</span>
+        <div class="wl-bg"><div class="wl-fill b" id="bBe" style="width:0"></div></div>
+        <span class="wl-cnt" id="cBe">0</span>
+      </div>
+    </div>
+
+    <!-- buy vs sell -->
+    <div class="side-grid">
+      <div class="side-card buy">
+        <div class="sd-lbl">BUY TRADES</div>
+        <div class="sd-cnt" id="sdBuyCnt">0</div>
+        <div class="sd-pnl" id="sdBuyPnl">₹0</div>
+        <div class="sd-win" id="sdBuyW">0 wins</div>
+      </div>
+      <div class="side-card sell">
+        <div class="sd-lbl">SELL TRADES</div>
+        <div class="sd-cnt" id="sdSellCnt">0</div>
+        <div class="sd-pnl" id="sdSellPnl">₹0</div>
+        <div class="sd-win" id="sdSellW">0 wins</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 6. ACTIVITY (Trades / Orders) ── -->
+  <div class="wrap">
+    <div class="sec-head">ACTIVITY</div>
+    <div class="tab-btns" style="margin-bottom:10px">
+      <button class="tab-btn on" onclick="showTab(&#39;trades&#39;,this)">CLOSED TRADES</button>
+      <button class="tab-btn" onclick="showTab(&#39;orders&#39;,this)">ALL ORDERS</button>
+    </div>
+
+    <!-- trades -->
+    <div id="panTrades">
+      <div class="trades-box">
+        <div class="tr-hdr">
+          <span>Instrument</span>
+          <span style="text-align:right">Qty</span>
+          <span style="text-align:right">Entry</span>
+          <span style="text-align:right">Exit</span>
+          <span style="text-align:right">P&amp;L</span>
+        </div>
+        <div id="trBody"></div>
+      </div>
+      <div class="charge-note" id="chargeNote"></div>
+    </div>
+
+    <!-- orders -->
+    <div id="panOrders" style="display:none">
+      <div class="trades-box" id="ordBody"></div>
+    </div>
+  </div>
+
+</div><!-- /content -->
+
+<script>
+/* ════════════════════════════════════════════
+   UTILITIES
+════════════════════════════════════════════ */
+const today = new Date().toISOString().slice(0,10);
+
+function iso(d){ return d.toISOString().slice(0,10); }
+function addDays(s,n){ const d=new Date(s+'T00:00:00'); d.setDate(d.getDate()+n); return iso(d); }
+function fmt(v){ return '₹'+Math.abs(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function sgn(v){ return v>=0?'+':'−'; }
+function pClass(v){ return v>0?'p':v<0?'n':''; }
+function durStr(s){
+  if(s==null)return '—';
+  const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sc=s%60;
+  if(h) return `${h}h ${m}m`;
+  return m?`${m}m ${sc}s`:`${sc}s`;
+}
+
+/* IST date helpers */
+function istToday(){
+  const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+  return iso(d);
+}
+
+/* Financial Year helpers (Apr–Mar) */
+function fyStart(){
+  const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+  const y=d.getMonth()>=3?d.getFullYear():d.getFullYear()-1;
+  return `${y}-04-01`;
+}
+function fyEnd(){
+  const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+  const y=d.getMonth()>=3?d.getFullYear()+1:d.getFullYear();
+  return `${y}-03-31`;
+}
+function fyQStart(q){ // q=1..4
+  const fy=fyStart().slice(0,4);
+  const starts=['04-01','07-01','10-01','01-01'];
+  const yr=[fy,fy,fy,String(+fy+1)];
+  return `${yr[q-1]}-${starts[q-1]}`;
+}
+function fyQEnd(q){
+  const fy=fyStart().slice(0,4);
+  const ends=['06-30','09-30','12-31','03-31'];
+  const yr=[fy,fy,fy,String(+fy+1)];
+  return `${yr[q-1]}-${ends[q-1]}`;
+}
+function monthStart(offset=0){
+  const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+  d.setDate(1); d.setMonth(d.getMonth()-offset); return iso(d);
+}
+function monthEnd(offset=0){
+  const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+  d.setDate(1); d.setMonth(d.getMonth()-offset+1); d.setDate(d.getDate()-1); return iso(d);
+}
+function weekStart(){
+  const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+  const day=d.getDay(); d.setDate(d.getDate()-day); return iso(d);
+}
+
+/* ════════════════════════════════════════════
+   PRESET LOGIC
+════════════════════════════════════════════ */
+let activeDateFrom = istToday();
+let activeDateTo   = istToday();
+
+function applyPreset(el, id){
+  document.querySelectorAll('.preset').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  const t=istToday();
+  let f=t, to=t;
+  if(id==='week')   { f=weekStart();      to=t; }
+  else if(id==='month')  { f=monthStart(); to=t; }
+  else if(id==='lastm')  { f=monthStart(1); to=monthEnd(1); }
+  else if(id==='q1')     { f=fyQStart(1); to=fyQEnd(1); }
+  else if(id==='q2')     { f=fyQStart(2); to=fyQEnd(2); }
+  else if(id==='q3')     { f=fyQStart(3); to=fyQEnd(3); }
+  else if(id==='fy')     { f=fyStart(); to=fyEnd(); }
+  else if(id==='custom') { /* just focus from input */
+    document.getElementById('dFrom').focus(); return;
+  }
+  document.getElementById('dFrom').value=f;
+  document.getElementById('dTo').value=to;
+  loadRange(f,to);
+}
+
+function clearPreset(){
+  document.querySelectorAll('.preset').forEach(p=>p.classList.remove('active'));
+}
+
+function applyRange(){
+  const f=document.getElementById('dFrom').value;
+  const to=document.getElementById('dTo').value;
+  if(!f||!to){ alert('Please select both dates.'); return; }
+  if(f>to){ alert('From date must be before To date.'); return; }
+  clearPreset();
+  loadRange(f,to);
+}
+
+/* ════════════════════════════════════════════
+   LOAD DATA
+════════════════════════════════════════════ */
+async function loadRange(f, to){
+  activeDateFrom=f; activeDateTo=to;
+
+  document.getElementById('loader').style.display='block';
+  document.getElementById('content').style.display='none';
+
+  // update range display label
+  const fmtDate=s=>{const d=new Date(s+'T00:00:00');return d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});};
+  document.getElementById('rangeDisplay').innerHTML=
+    `Showing: <span>${fmtDate(f)}</span> → <span>${fmtDate(to)}</span>`;
+
+  try{
+    const res=await fetch(`/api/reports/range?date_from=${f}&date_to=${to}`);
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const d=await res.json();
+    applyExactCharges(d);  // exact statutory charges (overrides backend flat ₹40/trade)
+    _exportData = d;  // save for export functions
+
+    renderSummary(d.summary);
+    renderBars(d.summary);
+    renderSides(d.by_side);
+    renderCalendars(f, to, d.days);
+    renderEquity(d.equity_curve);
+    renderTrades(d.trades);
+    renderOrders(d.orders);
+
+    document.getElementById('loader').style.display='none';
+    document.getElementById('content').style.display='block';
+  }catch(e){
+    document.getElementById('loader').innerHTML=
+      `<div class="loader"><div class="empty"><div class="empty-ico">⚠</div>FAILED — ${e.message}</div></div>`;
+  }
+}
+
+/* ════════════════════════════════════════════
+   SUMMARY
+════════════════════════════════════════════ */
+function renderSummary(s){
+  const ne=document.getElementById('sNetPnl');
+  ne.textContent=sgn(s.net_pnl)+fmt(s.net_pnl);
+  ne.className='sc-val '+(s.net_pnl>0?'pos':s.net_pnl<0?'neg':'');
+  document.getElementById('sNetSub').textContent=
+    `${sgn(s.gross_pnl)}₹${Math.abs(s.gross_pnl).toFixed(2)} gross − ₹${s.charges.toFixed(2)} charges`;
+
+  const ge=document.getElementById('sGross');
+  ge.textContent=sgn(s.gross_pnl)+fmt(s.gross_pnl);
+  ge.className='sc-val '+(s.gross_pnl>0?'pos':s.gross_pnl<0?'neg':'');
+  document.getElementById('sCharges').textContent=`₹${s.charges.toFixed(2)} charges · avg ₹${s.charge_per_trade.toFixed(2)}/trade`;
+
+  document.getElementById('sWinRate').textContent=s.win_rate+'%';
+  document.getElementById('sTrades').textContent=
+    `${s.total_trades} trade${s.total_trades!==1?'s':''} · ${s.winners}W ${s.losers}L`;
+
+  document.getElementById('sAvgWin').textContent=s.avg_win?'+'+fmt(s.avg_win):'—';
+  document.getElementById('sMaxWin').textContent=s.max_win?`best +${fmt(s.max_win)}`:'best —';
+  document.getElementById('sAvgLoss').textContent=s.avg_loss?'−'+fmt(Math.abs(s.avg_loss)):'—';
+  document.getElementById('sMaxLoss').textContent=s.max_loss?`worst −${fmt(Math.abs(s.max_loss))}`:'worst —';
+  document.getElementById('sPF').textContent=s.profit_factor!=null?s.profit_factor.toFixed(2):'—';
+  document.getElementById('sWinStr').textContent=s.best_win_streak+' days';
+  document.getElementById('sTradeDays').textContent=s.trade_days;
+  document.getElementById('sDaysSub').textContent='days with trades';
+}
+
+/* ════════════════════════════════════════════
+   WIN/LOSS BARS
+════════════════════════════════════════════ */
+function renderBars(s){
+  const n=s.total_trades||1;
+  setTimeout(()=>{
+    document.getElementById('bWin').style.width =(s.winners  /n*100)+'%';
+    document.getElementById('bLoss').style.width=(s.losers   /n*100)+'%';
+    document.getElementById('bBe').style.width  =(s.breakeven/n*100)+'%';
+  },100);
+  document.getElementById('cWin').textContent =s.winners;
+  document.getElementById('cLoss').textContent=s.losers;
+  document.getElementById('cBe').textContent  =s.breakeven;
+}
+
+/* ════════════════════════════════════════════
+   BUY / SELL
+════════════════════════════════════════════ */
+function renderSides(by){
+  const b=by.BUY||{count:0,pnl:0,wins:0}, s=by.SELL||{count:0,pnl:0,wins:0};
+  document.getElementById('sdBuyCnt').textContent=b.count+' trade'+(b.count!==1?'s':'');
+  document.getElementById('sdBuyPnl').textContent=sgn(b.pnl)+fmt(b.pnl);
+  document.getElementById('sdBuyPnl').className='sd-pnl '+(b.pnl>=0?'p':'n');
+  document.getElementById('sdBuyW').textContent=b.wins+' win'+(b.wins!==1?'s':'');
+  document.getElementById('sdSellCnt').textContent=s.count+' trade'+(s.count!==1?'s':'');
+  document.getElementById('sdSellPnl').textContent=sgn(s.pnl)+fmt(s.pnl);
+  document.getElementById('sdSellPnl').className='sd-pnl '+(s.pnl>=0?'p':'n');
+  document.getElementById('sdSellW').textContent=s.wins+' win'+(s.wins!==1?'s':'');
+}
+
+/* ════════════════════════════════════════════
+   HEATMAP CALENDAR  (one per month in range)
+════════════════════════════════════════════ */
+const MNAMES=['January','February','March','April','May','June',
+              'July','August','September','October','November','December'];
+const DNAMES=['S','M','T','W','T','F','S'];
+
+function renderCalendars(f, to, days){
+  const wrap=document.getElementById('calWrap');
+  wrap.innerHTML='';
+
+  // collect months in range
+  let cur=new Date(f+'T00:00:00');
+  const end=new Date(to+'T00:00:00');
+  const months=[];
+  while(cur<=end){
+    months.push({y:cur.getFullYear(),m:cur.getMonth()+1});
+    cur.setMonth(cur.getMonth()+1);
+  }
+  // deduplicate
+  const seen=new Set();
+  const uMonths=months.filter(({y,m})=>{const k=y+'-'+m;const n=!seen.has(k);seen.add(k);return n;});
+
+  // compute pnl magnitude for colour scale
+  const absVals=Object.values(days).map(d=>Math.abs(d.net_pnl)).filter(v=>v>0);
+  const maxAbs=absVals.length?Math.max(...absVals):1;
+
+  function heatCls(net){
+    if(!net||net===0) return 'h-0';
+    const r=Math.abs(net)/maxAbs;
+    if(net>0) return r>0.6?'h-g3':r>0.25?'h-g2':'h-g1';
+    return r>0.6?'h-r3':r>0.25?'h-r2':'h-r1';
+  }
+
+  uMonths.forEach(({y,m})=>{
+    const label=MNAMES[m-1]+' '+y;
+    const firstDow=new Date(y,m-1,1).getDay();
+    const totalDays=new Date(y,m,0).getDate();
+
+    const monthEl=document.createElement('div');
+    monthEl.className='cal-section';
+    monthEl.innerHTML=`<div style="font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;
+      color:var(--dim);margin-bottom:8px;">${label.toUpperCase()}</div>`;
+
+    const outer=document.createElement('div'); outer.className='cal-outer';
+
+    // DOW header
+    const dowRow=document.createElement('div'); dowRow.className='cal-dow-row';
+    DNAMES.forEach(n=>{ const s=document.createElement('div'); s.className='cal-dow'; s.textContent=n; dowRow.appendChild(s); });
+    outer.appendChild(dowRow);
+
+    // grid
+    const grid=document.createElement('div'); grid.className='cal-grid';
+
+    // empty leading cells
+    for(let i=0;i<firstDow;i++){
+      const e=document.createElement('div'); e.className='cal-cell empty'; grid.appendChild(e);
+    }
+
+    for(let d=1;d<=totalDays;d++){
+      const isoD=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const isFuture=isoD>today;
+      const isInRange=isoD>=f&&isoD<=to;
+      const data=days[isoD];
+      const isT=isoD===today;
+
+      const cell=document.createElement('div');
+      let cls='cal-cell';
+      if(isFuture)    cls+=' future';
+      else if(!isInRange) cls+=' future'; // greyed outside selected range
+      else if(data)   { cls+=' has-data '+heatCls(data.net_pnl); }
+      else            cls+=' h-0';
+      if(isT) cls+=' is-today';
+      cell.className=cls;
+
+      cell.innerHTML=`<div class="cel-day">${d}</div>`;
+
+      if(data&&isInRange&&!isFuture){
+        const abs=Math.abs(data.net_pnl);
+        const str=abs>=1000?(data.net_pnl>=0?'+':'-')+(abs/1000).toFixed(1)+'k'
+                           :(data.net_pnl>=0?'+':data.net_pnl<0?'-':'')+abs.toFixed(0);
+        const pc=data.net_pnl>0?'p':data.net_pnl<0?'n':'';
+        cell.innerHTML+=`<div class="cel-pnl ${pc}">${str}</div>
+                         <div class="cel-t">${data.trades}T</div>`;
+
+        // tooltip
+        cell.addEventListener('mousemove',e=>{
+          const tt=document.getElementById('tip');
+          document.getElementById('tDate').textContent=isoD;
+          document.getElementById('tPnl').textContent=(data.gross_pnl>=0?'+':'')+data.gross_pnl.toFixed(2)+' gross';
+          document.getElementById('tPnl').className='tip-pnl '+(data.gross_pnl>=0?'p':'n');
+          document.getElementById('tTr').textContent=data.trades;
+          document.getElementById('tWL').textContent=data.winners+'W / '+data.losers+'L';
+          document.getElementById('tNet').textContent=(data.net_pnl>=0?'+':'')+data.net_pnl.toFixed(2)+' net';
+          tt.style.display='block';
+          const x=Math.min(e.clientX+16,window.innerWidth-160);
+          const y=Math.min(e.clientY+12,window.innerHeight-130);
+          tt.style.left=x+'px'; tt.style.top=y+'px';
+        });
+        cell.addEventListener('mouseleave',()=>{ document.getElementById('tip').style.display='none'; });
+
+        // click → filter to that day
+        cell.addEventListener('click',()=>{
+          document.querySelectorAll('.cal-cell').forEach(c=>c.classList.remove('selected'));
+          cell.classList.add('selected');
+          document.getElementById('dFrom').value=isoD;
+          document.getElementById('dTo').value=isoD;
+          clearPreset();
+          loadRange(isoD,isoD);
+          setTimeout(()=>document.getElementById('content').scrollIntoView({behavior:'smooth'}),100);
+        });
+      }
+
+      grid.appendChild(cell);
+    }
+
+    // trailing empty
+    const trailing=(7-((firstDow+totalDays)%7))%7;
+    for(let i=0;i<trailing;i++){
+      const e=document.createElement('div'); e.className='cal-cell empty'; grid.appendChild(e);
+    }
+
+    outer.appendChild(grid);
+    monthEl.appendChild(outer);
+    wrap.appendChild(monthEl);
+    if(uMonths.indexOf({y,m})!==uMonths.length-1)
+      monthEl.style.marginBottom='18px';
+  });
+
+  // spacing between months
+  wrap.querySelectorAll('.cal-section').forEach((el,i,arr)=>{
+    if(i<arr.length-1) el.style.marginBottom='16px';
+  });
+}
+
+/* ════════════════════════════════════════════
+   EQUITY CURVE
+════════════════════════════════════════════ */
+function renderEquity(curve){
+  const canvas=document.getElementById('eqCanvas');
+  const empty=document.getElementById('eqEmpty');
+  if(!curve||curve.length<2){
+    canvas.style.display='none'; empty.style.display='block'; return;
+  }
+  canvas.style.display='block'; empty.style.display='none';
+
+  const dpr=window.devicePixelRatio||1;
+  const W=canvas.parentElement.clientWidth-28, H=150;
+  canvas.width=W*dpr; canvas.height=H*dpr;
+  canvas.style.width=W+'px'; canvas.style.height=H+'px';
+  const ctx=canvas.getContext('2d'); ctx.scale(dpr,dpr);
+
+  const vals=curve.map(p=>p.cum_pnl);
+  const minV=Math.min(0,...vals), maxV=Math.max(0,...vals);
+  const range=maxV-minV||1;
+  const pad={t:14,b:24,l:60,r:10};
+  const gW=W-pad.l-pad.r, gH=H-pad.t-pad.b;
+  const toX=i=>pad.l+(i/(vals.length-1||1))*gW;
+  const toY=v=>pad.t+(1-(v-minV)/range)*gH;
+
+  // grid lines
+  ctx.strokeStyle='rgba(255,255,255,0.05)'; ctx.lineWidth=1;
+  [0.25,0.5,0.75,1].forEach(f=>{
+    const y=pad.t+f*gH;
+    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(pad.l+gW,y);
+    ctx.stroke();
+  });
+
+  // zero line
+  const zY=toY(0);
+  ctx.beginPath(); ctx.moveTo(pad.l,zY); ctx.lineTo(pad.l+gW,zY);
+  ctx.strokeStyle='rgba(255,255,255,0.15)'; ctx.setLineDash([4,5]); ctx.stroke(); ctx.setLineDash([]);
+
+  const fv=vals[vals.length-1];
+  const col=fv>=0?'0,200,150':'255,77,109';
+
+  // fill
+  const gr=ctx.createLinearGradient(0,pad.t,0,pad.t+gH);
+  gr.addColorStop(0,`rgba(${col},0.2)`); gr.addColorStop(1,`rgba(${col},0.01)`);
+  ctx.beginPath(); ctx.moveTo(toX(0),toY(vals[0]));
+  for(let i=1;i<vals.length;i++) ctx.lineTo(toX(i),toY(vals[i]));
+  ctx.lineTo(toX(vals.length-1),pad.t+gH); ctx.lineTo(toX(0),pad.t+gH);
+  ctx.closePath(); ctx.fillStyle=gr; ctx.fill();
+
+  // line
+  ctx.beginPath(); ctx.moveTo(toX(0),toY(vals[0]));
+  for(let i=1;i<vals.length;i++) ctx.lineTo(toX(i),toY(vals[i]));
+  ctx.strokeStyle=fv>=0?'#00c896':'#ff4d6d';
+  ctx.lineWidth=2; ctx.lineJoin='round'; ctx.stroke();
+
+  // axis labels
+  ctx.font='9px "Share Tech Mono"'; ctx.fillStyle='rgba(107,114,128,0.9)';
+  ctx.textAlign='right';
+  const ticks=[minV, minV+(maxV-minV)*0.5, maxV].filter((v,i,a)=>a.indexOf(v)===i);
+  ticks.forEach(v=>{
+    ctx.fillText((v>=0?'+':'')+Math.round(v), pad.l-5, toY(v)+3);
+  });
+
+  // x: first and last date
+  ctx.fillStyle='rgba(107,114,128,0.7)';
+  const d0=(curve[0].date||curve[0].time||'').slice(0,10);
+  const d1=(curve[curve.length-1].date||curve[curve.length-1].time||'').slice(0,10);
+  ctx.textAlign='left';  ctx.fillText(d0.slice(5),pad.l,H-4);
+  ctx.textAlign='right'; ctx.fillText(d1.slice(5),pad.l+gW,H-4);
+}
+
+/* ════════════════════════════════════════════
+   TRADES
+════════════════════════════════════════════ */
+function renderTrades(trades){
+  const body=document.getElementById('trBody'); body.innerHTML='';
+  document.getElementById('chargeNote').textContent='';
+  if(!trades||!trades.length){
+    body.innerHTML='<div class="empty"><div class="empty-ico">◈</div>NO CLOSED TRADES IN THIS RANGE</div>'; return;
+  }
+  [...trades].reverse().forEach((t,idx)=>{
+    const pc=pClass(t.pnl);
+    const rm={SL:'p-sl',TP:'p-tp',MANUAL:'p-man'};
+    const row=document.createElement('div'); row.className='tr-row';
+    row.dataset.idx=idx;
+    row.innerHTML=`
+      <div>
+        <div class="tr-sym">${t.symbol}
+          <span class="pill ${t.side==='BUY'?'p-buy':'p-sell'}" style="margin-left:5px">${t.side}</span>
+          <span class="pill ${rm[t.exit_reason]||'p-man'}" style="margin-left:3px">${t.exit_reason||'MANUAL'}</span>
+        </div>
+        <div class="tr-meta">${(t.open_time||'').slice(0,10)} · ${(t.open_time||'').slice(11,16)}</div>
+      </div>
+      <div class="tr-cell">${t.qty}</div>
+      <div class="tr-cell">₹${(t.entry||0).toFixed(2)}</div>
+      <div class="tr-cell">₹${(t.exit||0).toFixed(2)}</div>
+      <div class="tr-cell ${pc}">${sgn(t.pnl)}₹${Math.abs(t.pnl).toFixed(2)}</div>`;
+    body.appendChild(row);
+
+    // expandable detail row
+    const det=document.createElement('div'); det.className='tr-detail'; det.id='td-'+idx;
+    const netPc=pClass(t.net_pnl);
+    det.innerHTML=`
+      <div class="td-item"><div class="td-lbl">Net P&L (after charges)</div><div class="td-val ${netPc}">${sgn(t.net_pnl)}₹${Math.abs(t.net_pnl).toFixed(2)}</div></div>
+      <div class="td-item"><div class="td-lbl">Charges</div><div class="td-val">₹${(t.charges||0).toFixed(2)}</div></div>
+      <div class="td-item"><div class="td-lbl">Deployed</div><div class="td-val">₹${(t.deployed||0).toLocaleString('en-IN',{maximumFractionDigits:0})}</div></div>
+      <div class="td-item"><div class="td-lbl">Duration</div><div class="td-val">${durStr(t.duration_s)}</div></div>
+      <div class="td-item"><div class="td-lbl">Exit Time</div><div class="td-val">${(t.exit_time||'—').slice(11,19)}</div></div>
+      <div class="td-item"><div class="td-lbl">SL</div><div class="td-val">${t.sl?'₹'+t.sl.toFixed(2):'—'}</div></div>
+      <div class="td-item"><div class="td-lbl">TP</div><div class="td-val">${t.tp?'₹'+t.tp.toFixed(2):'—'}</div></div>
+      <div class="td-item"><div class="td-lbl">Returned</div><div class="td-val">₹${(t.returned||0).toLocaleString('en-IN',{maximumFractionDigits:0})}</div></div>
+      <div class="td-item"><div class="td-lbl">Exit Reason</div><div class="td-val">${t.exit_reason||'MANUAL'}</div></div>`;
+    body.appendChild(det);
+
+    row.addEventListener('click',()=>{
+      const d=document.getElementById('td-'+idx);
+      d.classList.toggle('open');
+    });
+  });
+
+  const n=trades.length;
+  const b=(_exportData&&_exportData.charge_breakdown)||null;
+  document.getElementById('chargeNote').textContent = b
+    ? `* Charges on ${n} trade${n!==1?'s':''} = ₹${b.total.toFixed(2)} — Brokerage ₹${b.brokerage.toFixed(2)} · STT ₹${b.stt.toFixed(2)} · Exch ₹${b.exchTxn.toFixed(2)} · SEBI ₹${b.sebi.toFixed(2)} · Stamp ₹${b.stamp.toFixed(2)} · GST ₹${b.gst.toFixed(2)}`
+    : '';
+}
+
+/* ════════════════════════════════════════════
+   ORDERS
+════════════════════════════════════════════ */
+function renderOrders(orders){
+  const body=document.getElementById('ordBody'); body.innerHTML='';
+  if(!orders||!orders.length){
+    body.innerHTML='<div class="empty"><div class="empty-ico">◈</div>NO ORDERS IN THIS RANGE</div>'; return;
+  }
+  orders.forEach(o=>{
+    const sm={completed:'st-ok',denied:'st-den',pending:'st-pend',open:'st-open'};
+    const sc=sm[o.status]||'st-pend';
+    const remark=o.remark?`<div class="ord-sub" style="font-size:.54rem;margin-top:1px">${o.remark}</div>`:'';
+    const div=document.createElement('div'); div.className='ord-row';
+    div.innerHTML=`
+      <div class="ord-left">
+        <span class="pill ${o.side==='BUY'?'p-buy':'p-sell'}">${o.side}</span>
+        <div class="ord-info">
+          <div class="ord-sym">${o.symbol}
+            <span style="font-size:.58rem;color:var(--dim);margin-left:5px">${o.mode}</span>
+          </div>
+          <div class="ord-sub">×${o.qty} · ${(o.timestamp||'').slice(0,10)} ${(o.timestamp||'').slice(11,16)}</div>
+          ${remark}
+        </div>
+      </div>
+      <div class="ord-right">
+        <div class="ord-price">₹${(o.price||0).toFixed(2)}</div>
+        <span class="ord-st ${sc}">${o.status.toUpperCase()}</span>
+      </div>`;
+    body.appendChild(div);
+  });
+}
+
+/* ════════════════════════════════════════════
+   TAB SWITCH
+════════════════════════════════════════════ */
+function showTab(tab,el){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('panTrades').style.display=tab==='trades'?'block':'none';
+  document.getElementById('panOrders').style.display=tab==='orders'?'block':'none';
+}
+
+/* ════════════════════════════════════════════
+   EXPORT STATE  (populated by loadRange)
+════════════════════════════════════════════ */
+let _exportData = null;   // last loaded {summary, trades, orders, by_symbol, by_side}
+
+/* ════════════════════════════════════════════
+   SHARED HELPERS
+════════════════════════════════════════════ */
+// ── EXACT STATUTORY CHARGES — NSE index/stock OPTIONS (rates as of 27 Oct 2026) ──
+// Source: Zerodha charges page + Zerodha STT note (Budget 2026-27, effective 1 Apr 2026)
+//   Brokerage : flat ₹20 per executed order (buy leg + sell leg = ₹40 per round trip)
+//   STT       : 0.15% of premium on SELL side, rounded to nearest rupee (was 0.10% before 1 Apr 2026)
+//   Exch txn  : NSE options 0.03553% of premium turnover (buy + sell)
+//   SEBI      : ₹10 per crore of turnover
+//   Stamp duty: 0.003% of BUY value
+//   GST       : 18% on (brokerage + SEBI + exchange txn)   [NOT on STT / stamp]
+// Update CHARGE_RATES if the broker / exchange / government revises any rate.
+const CHARGE_RATES = {
+  asOf:        '2026-10-27',
+  brokeragePerOrder: 20,
+  sttSell:     0.0015,
+  exchTxn:     0.0003553,
+  sebiPerCr:   10,
+  stampBuy:    0.00003,
+  gst:         0.18,
+};
+
+function round2(v){ return Math.round((v + Number.EPSILON) * 100) / 100; }
+
+function calcCharges(buyAmt, sellAmt /*, lots (unused) */) {
+  const R          = CHARGE_RATES;
+  const turnover   = buyAmt + sellAmt;
+  const brokerage  = R.brokeragePerOrder * 2;                          // buy leg + sell leg
+  const stt        = Math.floor(sellAmt * R.sttSell + 0.5 + 1e-9);     // nearest ₹ (≥50 paise rounds up)
+  const exchTxn    = turnover * R.exchTxn;
+  const sebi       = turnover / 1e7 * R.sebiPerCr;
+  const stamp      = buyAmt * R.stampBuy;
+  const gst        = (brokerage + exchTxn + sebi) * R.gst;
+  const c = {
+    brokerage: round2(brokerage),
+    stt:       round2(stt),
+    exchTxn:   round2(exchTxn),
+    sebi:      round2(sebi),
+    stamp:     round2(stamp),
+    gst:       round2(gst),
+  };
+  c.total = round2(c.brokerage + c.stt + c.exchTxn + c.sebi + c.stamp + c.gst);
+  return c;
+}
+
+function tradeAmts(t){
+  const isBuy = t.side === 'BUY';
+  return {
+    buyAmt:  isBuy ? (t.deployed||0) : (t.returned||0),
+    sellAmt: isBuy ? (t.returned||0) : (t.deployed||0),
+  };
+}
+
+/* Recompute every charge-dependent figure from the exact per-trade charges so the
+   on-screen report, Excel and PDF all agree (overrides the backend's flat ₹40/trade). */
+function applyExactCharges(d){
+  const trades = d.trades || [];
+  const s = d.summary || (d.summary = {});
+  const dayNet = {}, dayChg = {};
+  const bd = {brokerage:0, stt:0, exchTxn:0, sebi:0, stamp:0, gst:0, total:0};
+  let gross = 0;
+
+  trades.forEach(t => {
+    const {buyAmt, sellAmt} = tradeAmts(t);
+    const c = calcCharges(buyAmt, sellAmt);
+    t.charges = c.total;
+    t.charge_detail = c;
+    t.net_pnl = round2((t.pnl||0) - c.total);
+    gross += (t.pnl||0);
+    Object.keys(bd).forEach(k => bd[k] = round2(bd[k] + c[k]));
+    const day = (t.exit_time || t.open_time || '').slice(0,10);
+    dayNet[day] = round2((dayNet[day]||0) + t.net_pnl);
+    dayChg[day] = round2((dayChg[day]||0) + c.total);
+  });
+
+  s.gross_pnl        = round2(gross);
+  s.charges          = bd.total;
+  s.net_pnl          = round2(gross - bd.total);
+  s.charge_per_trade = trades.length ? round2(bd.total / trades.length) : 0;
+  d.charge_breakdown = bd;
+
+  // per-day net (calendar heatmap + tooltip) and best winning-day streak
+  if (d.days){
+    Object.keys(d.days).forEach(k => {
+      if (dayNet[k] !== undefined){ d.days[k].net_pnl = dayNet[k]; d.days[k].charges = dayChg[k]; }
+    });
+    let cur = 0, best = 0;
+    Object.keys(d.days).sort().forEach(k => {
+      if ((d.days[k].net_pnl||0) > 0){ cur++; best = Math.max(best, cur); } else cur = 0;
+    });
+    s.best_win_streak = best;
+  }
+
+  /* ── headline stats on NET P&L (after exact charges) ── */
+  const nets   = trades.map(t => t.net_pnl);
+  const wins   = nets.filter(v => v > 0);
+  const losses = nets.filter(v => v < 0);
+  const sumW   = wins.reduce((a,b)=>a+b,0), sumL = losses.reduce((a,b)=>a+b,0);
+  s.winners   = wins.length;
+  s.losers    = losses.length;
+  s.breakeven = nets.length - wins.length - losses.length;
+  s.win_rate  = nets.length ? +(wins.length / nets.length * 100).toFixed(1) : 0;
+  s.avg_win   = wins.length   ? round2(sumW / wins.length)     : 0;
+  s.avg_loss  = losses.length ? round2(sumL / losses.length)   : 0;
+  s.max_win   = wins.length   ? round2(Math.max(...wins))      : 0;
+  s.max_loss  = losses.length ? round2(Math.min(...losses))    : 0;
+  s.profit_factor = losses.length ? round2(sumW / Math.abs(sumL)) : (wins.length ? null : 0);
+
+  // per-day winners / losers on net basis
+  if (d.days){
+    Object.keys(d.days).forEach(k => {
+      const dt = trades.filter(t => (t.exit_time || t.open_time || '').slice(0,10) === k);
+      if (dt.length){
+        d.days[k].winners = dt.filter(t => t.net_pnl > 0).length;
+        d.days[k].losers  = dt.filter(t => t.net_pnl < 0).length;
+      }
+    });
+  }
+
+  // BUY / SELL breakdown on net basis
+  d.by_side = d.by_side || {};
+  ['BUY','SELL'].forEach(side => {
+    const st = trades.filter(t => t.side === side);
+    d.by_side[side] = {
+      count: st.length,
+      pnl:   round2(st.reduce((a,t)=>a+t.net_pnl,0)),
+      wins:  st.filter(t => t.net_pnl > 0).length,
+    };
+  });
+
+  // symbol-wise winners / losers on net basis (pnl stays gross; net is derived at export)
+  if (d.by_symbol){
+    Object.keys(d.by_symbol).forEach(sym => {
+      const st = trades.filter(t => t.symbol === sym);
+      d.by_symbol[sym].wins   = st.filter(t => t.net_pnl > 0).length;
+      d.by_symbol[sym].losses = st.filter(t => t.net_pnl < 0).length;
+    });
+  }
+
+  // equity curve rebuilt from per-trade NET P&L
+  if (trades.length){
+    const ord = [...trades].sort((a,b) =>
+      String(a.exit_time||a.open_time).localeCompare(String(b.exit_time||b.open_time)));
+    let cum = 0;
+    const first = ord[0].open_time || ord[0].exit_time || '';
+    d.equity_curve = [{ time:first, date:first.slice(0,10), cum_pnl:0 }];
+    ord.forEach(t => {
+      cum = round2(cum + t.net_pnl);
+      const tm = t.exit_time || t.open_time || '';
+      d.equity_curve.push({ time:tm, date:tm.slice(0,10), cum_pnl:cum });
+    });
+  }
+  return d;
+}
+
+/* ════════════════════════════════════════════
+   EXCEL EXPORT  (Zerodha-style, SheetJS)
+   Sheet 1 — P&L Statement  (main tradebook)
+   Sheet 2 — Charges Breakup
+   Sheet 3 — Symbol Summary
+   Sheet 4 — Order Log
+════════════════════════════════════════════ */
+function exportExcel() {
+  if (!_exportData || !_exportData.trades) { alert('Load a report first.'); return; }
+  const btn = document.getElementById('btnXl');
+  btn.disabled = true; btn.textContent = 'BUILDING…';
+
+  try {
+    const s  = _exportData.summary;
+    const wb = XLSX.utils.book_new();
+
+    /* ══════════════════════════════════════
+       SHEET 1 — P&L STATEMENT
+    ══════════════════════════════════════ */
+    // Title block
+    const pnlRows = [];
+    pnlRows.push(['TARS TRADING SYSTEM']);
+    pnlRows.push(['P&L Statement']);
+    pnlRows.push([`Period: ${activeDateFrom}  to  ${activeDateTo}`]);
+    pnlRows.push([`Generated: ${new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})}`]);
+    pnlRows.push([]);
+
+    // Summary metrics block  (Zerodha style — key numbers up top)
+    pnlRows.push(['SUMMARY', '', '', '', '', '', '', '', '']);
+    pnlRows.push(['Total Trades', s.total_trades, '', 'Winners', s.winners,  '', 'Gross P&L (₹)', s.gross_pnl]);
+    pnlRows.push(['Trade Days',   s.trade_days||0, '', 'Losers',  s.losers,   '', 'Total Charges (₹)', s.charges]);
+    pnlRows.push(['Win Rate',     s.win_rate+'%',  '', 'Breakeven',s.breakeven,'', 'Net P&L after Charges (₹)', s.net_pnl]);
+    pnlRows.push(['Avg Win',      s.avg_win||0,    '', 'Avg Loss', s.avg_loss||0, '', 'Profit Factor', s.profit_factor??'—']);
+    pnlRows.push([]);
+
+    // Tradebook header — exactly like Zerodha
+    const trHead = [
+      '#',
+      'Date',
+      'Time (Entry)',
+      'Time (Exit)',
+      'Symbol',
+      'Side',
+      'Qty',
+      'Buy Avg (₹)',
+      'Buy Amt (₹)',
+      'Sell Avg (₹)',
+      'Sell Amt (₹)',
+      'Gross P&L (₹)',
+      'Charges (₹)',
+      'Net P&L after Charges (₹)',
+      'Exit Reason',
+      'Duration',
+    ];
+    pnlRows.push(trHead);
+    const trStartRow = pnlRows.length; // 1-based row index of first data row
+
+    let totalBuyAmt = 0, totalSellAmt = 0, totalGross = 0, totalCharges = 0, totalNet = 0;
+
+    _exportData.trades.forEach((t, i) => {
+      const isBuy   = t.side === 'BUY';
+      const buyAvg  = isBuy ? t.entry : t.exit;
+      const sellAvg = isBuy ? t.exit  : t.entry;
+      const buyAmt  = isBuy ? t.deployed : (t.returned || 0);
+      const sellAmt = isBuy ? (t.returned || 0) : t.deployed;
+      const charges = calcCharges(buyAmt, sellAmt, t.qty).total;
+      const netPnl  = +(t.pnl - charges).toFixed(2);
+
+      totalBuyAmt  += buyAmt;
+      totalSellAmt += sellAmt;
+      totalGross   += t.pnl;
+      totalCharges += charges;
+      totalNet     += netPnl;
+
+      pnlRows.push([
+        i + 1,
+        (t.open_time||'').slice(0,10),
+        (t.open_time||'').slice(11,19),
+        (t.exit_time||'').slice(11,19),
+        t.symbol,
+        t.side,
+        t.qty,
+        +buyAvg.toFixed(2),
+        +buyAmt.toFixed(2),
+        +sellAvg.toFixed(2),
+        +sellAmt.toFixed(2),
+        +t.pnl.toFixed(2),
+        +charges.toFixed(2),
+        +netPnl.toFixed(2),
+        t.exit_reason || 'MANUAL',
+        durStr(t.duration_s),
+      ]);
+    });
+
+    // Totals row
+    pnlRows.push([
+      '', 'TOTAL', '', '', '', '', '',
+      '', +totalBuyAmt.toFixed(2),
+      '', +totalSellAmt.toFixed(2),
+      +totalGross.toFixed(2),
+      +totalCharges.toFixed(2),
+      +totalNet.toFixed(2),
+      '', '',
+    ]);
+
+    const ws1 = XLSX.utils.aoa_to_sheet(pnlRows);
+
+    // Column widths
+    ws1['!cols'] = [
+      {wch:4},{wch:12},{wch:10},{wch:10},{wch:20},{wch:6},{wch:6},
+      {wch:12},{wch:14},{wch:12},{wch:14},
+      {wch:14},{wch:12},{wch:24},{wch:10},{wch:10},
+    ];
+
+    // Styles — header row bold + background
+    const headerRowIdx = trStartRow - 1; // 0-based
+    for (let c = 0; c < trHead.length; c++) {
+      const cell = XLSX.utils.encode_cell({r: headerRowIdx, c});
+      if (ws1[cell]) {
+        ws1[cell].s = {
+          font: {bold:true, color:{rgb:'FFFFFF'}},
+          fill: {fgColor:{rgb:'1B2A3B'}},
+          alignment: {horizontal:'center'},
+          border: {bottom:{style:'thin',color:{rgb:'00E5FF'}}},
+        };
+      }
+    }
+    // Colour P&L cells: green positive, red negative
+    for (let r = headerRowIdx + 1; r < pnlRows.length; r++) {
+      const pnlCell = XLSX.utils.encode_cell({r, c: 11}); // Gross P&L col index 11
+      const netCell = XLSX.utils.encode_cell({r, c: 13}); // Net P&L col index 13
+      [pnlCell, netCell].forEach(addr => {
+        if (ws1[addr] && typeof ws1[addr].v === 'number') {
+          const v = ws1[addr].v;
+          ws1[addr].s = {
+            font: {color: {rgb: v > 0 ? '00C896' : v < 0 ? 'FF4D6D' : '6B7280'}, bold: true},
+            alignment: {horizontal:'right'},
+          };
+        }
+      });
+    }
+    // Title style
+    if (ws1['A1']) ws1['A1'].s = {font:{bold:true, sz:14, color:{rgb:'00E5FF'}}};
+    if (ws1['A2']) ws1['A2'].s = {font:{bold:true, sz:11}};
+
+    XLSX.utils.book_append_sheet(wb, ws1, 'P&L Statement');
+
+    /* ══════════════════════════════════════
+       SHEET 2 — CHARGES BREAKUP
+    ══════════════════════════════════════ */
+    const chgRows = [
+      ['CHARGES BREAKUP'],
+      [`Period: ${activeDateFrom}  to  ${activeDateTo}`],
+      [],
+      ['#','Date','Symbol','Side','Buy Amt','Sell Amt','Brokerage','STT','Exch Txn','SEBI','Stamp Duty','GST','Total Charges'],
+    ];
+    let cTotals = {brokerage:0,stt:0,exchTxn:0,sebi:0,stamp:0,gst:0,total:0};
+    _exportData.trades.forEach((t, i) => {
+      const isBuy  = t.side === 'BUY';
+      const buyAmt = isBuy ? t.deployed : (t.returned||0);
+      const selAmt = isBuy ? (t.returned||0) : t.deployed;
+      const c      = calcCharges(buyAmt, selAmt, t.qty);
+      Object.keys(cTotals).forEach(k => cTotals[k] = +(cTotals[k] + c[k]).toFixed(2));
+      chgRows.push([
+        i+1, (t.open_time||'').slice(0,10), t.symbol, t.side,
+        +buyAmt.toFixed(2), +selAmt.toFixed(2),
+        c.brokerage, c.stt, c.exchTxn, c.sebi, c.stamp, c.gst, c.total,
+      ]);
+    });
+    chgRows.push(['','TOTAL','','','','',
+      cTotals.brokerage, cTotals.stt, cTotals.exchTxn,
+      cTotals.sebi, cTotals.stamp, cTotals.gst, cTotals.total]);
+    chgRows.push([]);
+    chgRows.push([`Rates as of ${CHARGE_RATES.asOf}: Brokerage ₹${CHARGE_RATES.brokeragePerOrder}/order · STT ${(CHARGE_RATES.sttSell*100).toFixed(2)}% on sell premium (rounded to ₹) · Exchange txn ${(CHARGE_RATES.exchTxn*100).toFixed(4)}% · SEBI ₹${CHARGE_RATES.sebiPerCr}/crore · Stamp ${(CHARGE_RATES.stampBuy*100).toFixed(3)}% on buy · GST ${CHARGE_RATES.gst*100}% on brokerage+SEBI+exchange`]);
+    const ws2 = XLSX.utils.aoa_to_sheet(chgRows);
+    ws2['!cols'] = [
+      {wch:4},{wch:12},{wch:20},{wch:6},{wch:12},{wch:12},
+      {wch:12},{wch:10},{wch:10},{wch:8},{wch:12},{wch:10},{wch:14},
+    ];
+    XLSX.utils.book_append_sheet(wb, ws2, 'Charges Breakup');
+
+    /* ══════════════════════════════════════
+       SHEET 3 — SYMBOL SUMMARY
+    ══════════════════════════════════════ */
+    const symRows = [
+      ['SYMBOL-WISE SUMMARY'],
+      [`Period: ${activeDateFrom}  to  ${activeDateTo}`],
+      [],
+      ['Symbol','Trades','Winners','Losers','Win Rate (%)','Buy Amt (₹)','Sell Amt (₹)','Gross P&L (₹)','Net P&L after Charges (₹)'],
+    ];
+    Object.entries(_exportData.by_symbol || {})
+      .sort((a,b) => Math.abs(b[1].pnl) - Math.abs(a[1].pnl))
+      .forEach(([sym, d]) => {
+        // approximate buy/sell from trades for this symbol
+        const symTrades = _exportData.trades.filter(t => t.symbol === sym);
+        let sBA=0, sSA=0, sCh=0;
+        symTrades.forEach(t => {
+          const isBuy = t.side==='BUY';
+          const ba = isBuy ? t.deployed : (t.returned||0);
+          const sa = isBuy ? (t.returned||0) : t.deployed;
+          sBA += ba; sSA += sa;
+          sCh += calcCharges(ba, sa, t.qty).total;
+        });
+        const netPnl = +(d.pnl - sCh).toFixed(2);
+        const wr = d.count ? (d.wins/d.count*100).toFixed(1) : '0';
+        symRows.push([
+          sym, d.count, d.wins, d.losses||0, wr,
+          +sBA.toFixed(2), +sSA.toFixed(2), d.pnl, netPnl,
+        ]);
+      });
+    const ws3 = XLSX.utils.aoa_to_sheet(symRows);
+    ws3['!cols'] = [
+      {wch:22},{wch:8},{wch:9},{wch:8},{wch:12},
+      {wch:14},{wch:14},{wch:14},{wch:14},
+    ];
+    XLSX.utils.book_append_sheet(wb, ws3, 'Symbol Summary');
+
+    /* ══════════════════════════════════════
+       SHEET 4 — ORDER LOG
+    ══════════════════════════════════════ */
+    const ordRows = [
+      ['ORDER LOG'],
+      [`Period: ${activeDateFrom}  to  ${activeDateTo}`],
+      [],
+      ['#','Date','Time','Symbol','Side','Mode','Lots','Price (₹)','SL (₹)','TP (₹)','Status','Remark'],
+    ];
+    (_exportData.orders || []).forEach((o, i) => {
+      ordRows.push([
+        i+1,
+        (o.timestamp||'').slice(0,10),
+        (o.timestamp||'').slice(11,19),
+        o.symbol, o.side, o.mode, o.qty, o.price,
+        o.stoploss||'', o.takeprofit||'',
+        o.status, o.remark||'',
+      ]);
+    });
+    const ws4 = XLSX.utils.aoa_to_sheet(ordRows);
+    ws4['!cols'] = [
+      {wch:4},{wch:12},{wch:10},{wch:20},{wch:6},{wch:6},{wch:5},
+      {wch:11},{wch:10},{wch:10},{wch:12},{wch:30},
+    ];
+    XLSX.utils.book_append_sheet(wb, ws4, 'Order Log');
+
+    XLSX.writeFile(wb, `TARS_PnL_${activeDateFrom}_${activeDateTo}.xlsx`);
+
+  } catch(e) {
+    alert('Export failed: ' + e.message); console.error(e);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" style="width:11px;height:11px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 1.5L18.5 9H13V3.5zM8.4 13l1.6 2.6L11.6 13H13l-2.2 3.4L13 20h-1.5l-1.5-2.6L8.5 20H7l2.2-3.6L7 13h1.4z"/></svg> EXCEL`;
+  }
+}
+
+/* ════════════════════════════════════════════
+   PDF EXPORT  — clean broker statement
+════════════════════════════════════════════ */
+function exportPDF() {
+  if (!_exportData || !_exportData.trades) {
+    alert('Load a report first.'); return;
+  }
+  const btn = document.getElementById('btnPdf');
+  btn.disabled = true; btn.textContent = 'BUILDING…';
+
+  try {
+    const { jsPDF } = window.jspdf;
+    // Landscape A4 — more columns fit cleanly
+    const doc = new jsPDF({ orientation:'landscape', unit:'mm', format:'a4' });
+    const s   = _exportData.summary;
+    const W   = doc.internal.pageSize.getWidth();   // 297
+    const H   = doc.internal.pageSize.getHeight();  // 210
+    const ML  = 10, MR = 10;
+
+    // ── palette (light, clean, broker-professional) ──
+    const BG_HEAD  = [22, 45, 75];      // deep navy header
+    const BG_SUBH  = [240, 245, 252];   // light blue-grey subheader
+    const BG_ALT   = [247, 249, 252];   // alternating row
+    const BG_TOT   = [230, 237, 248];   // totals row
+    const COL_HEAD = [255, 255, 255];
+    const COL_DIM  = [120, 130, 145];
+    const COL_BODY = [30, 40, 55];
+    const COL_GRN  = [0, 153, 102];
+    const COL_RED  = [204, 51, 68];
+    const COL_CYAN = [0, 122, 204];
+    const BORDER   = [200, 210, 225];
+
+    const inr = (v, sign=false) => {
+      const a = Math.abs(v);
+      const s2 = a.toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2});
+      if (!sign) return s2;
+      return (v >= 0 ? '+' : '-') + s2;
+    };
+
+    /* ── PAGE DRAW helper (header + footer on every page) ── */
+    function drawPageFrame(pageNum, totalPages) {
+      // header band
+      doc.setFillColor(...BG_HEAD);
+      doc.rect(0, 0, W, 14, 'F');
+
+      // logo block
+      doc.setFillColor(...COL_CYAN);
+      doc.rect(ML, 3, 20, 8, 'F');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9);
+      doc.setTextColor(255, 255, 255);
+      doc.text('TARS', ML + 10, 8.5, {align:'center'});
+
+      // title
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(11);
+      doc.setTextColor(255, 255, 255);
+      doc.text('P&L STATEMENT', ML + 24, 8.5);
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(7.5);
+      doc.setTextColor(180, 200, 230);
+      doc.text('TARS Trading System  |  Equity Derivatives', ML + 24, 12);
+
+      // period + generated (right side)
+      doc.setFontSize(8);
+      doc.setTextColor(200, 220, 255);
+      doc.text(`Period: ${activeDateFrom}  to  ${activeDateTo}`, W - MR, 7.5, {align:'right'});
+      doc.setFontSize(6.5);
+      doc.setTextColor(150, 175, 215);
+      const genStr = 'Generated: ' + new Date().toLocaleString('en-IN', {
+        timeZone:'Asia/Kolkata', day:'2-digit', month:'short',
+        year:'numeric', hour:'2-digit', minute:'2-digit'
+      });
+      doc.text(genStr, W - MR, 12, {align:'right'});
+
+      // footer
+      doc.setDrawColor(...BORDER);
+      doc.setLineWidth(0.3);
+      doc.line(ML, H - 7, W - MR, H - 7);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(6);
+      doc.setTextColor(...COL_DIM);
+      doc.text('TARS Trading System  ·  This is a system-generated report. For personal use only.', ML, H - 3.5);
+      doc.text(`Page ${pageNum} of ${totalPages}`, W - MR, H - 3.5, {align:'right'});
+    }
+
+    /* ── SUMMARY BAND ── */
+    const sumY = 16;
+    const kpis = [
+      { label:'Net P&L (after charges)', val: inr(s.net_pnl, true),           color: s.net_pnl  >= 0 ? COL_GRN : COL_RED  },
+      { label:'Gross P&L',    val: inr(s.gross_pnl, true),         color: s.gross_pnl>= 0 ? COL_GRN : COL_RED  },
+      { label:'Total Charges',val: '₹' + inr(s.charges),           color: COL_DIM  },
+      { label:'Win Rate',     val: s.win_rate + '%',                color: COL_CYAN },
+      { label:'Profit Factor',val: s.profit_factor!=null ? s.profit_factor.toFixed(2):'—', color: COL_BODY },
+      { label:'Trades',       val: `${s.total_trades}  (${s.winners}W / ${s.losers}L)`, color: COL_BODY },
+      { label:'Avg Win',      val: s.avg_win  ? '+₹'+inr(s.avg_win)  : '—',  color: COL_GRN },
+      { label:'Avg Loss',     val: s.avg_loss ? '-₹'+inr(Math.abs(s.avg_loss)):'—', color: COL_RED },
+    ];
+    const kW = (W - ML - MR) / kpis.length;
+    const kH = 12;
+
+    doc.setFillColor(...BG_SUBH);
+    doc.rect(ML, sumY, W - ML - MR, kH, 'F');
+    doc.setDrawColor(...BORDER);
+    doc.setLineWidth(0.2);
+    doc.rect(ML, sumY, W - ML - MR, kH);
+
+    kpis.forEach((k, i) => {
+      const kx = ML + i * kW;
+      // vertical divider
+      if (i > 0) {
+        doc.setDrawColor(...BORDER);
+        doc.setLineWidth(0.2);
+        doc.line(kx, sumY, kx, sumY + kH);
+      }
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(5.8);
+      doc.setTextColor(...COL_DIM);
+      doc.text(k.label.toUpperCase(), kx + kW/2, sumY + 4, {align:'center'});
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8);
+      doc.setTextColor(...k.color);
+      doc.text(k.val, kx + kW/2, sumY + 9.5, {align:'center'});
+    });
+
+    const tableStartY = sumY + kH + 4;
+
+    /* ── MAIN TRADE TABLE ── */
+    const tableHead = [[
+      '#', 'Date', 'Symbol', 'Side',
+      'Qty', 'Buy Avg', 'Buy Amt',
+      'Sell Avg', 'Sell Amt',
+      'Gross P&L', 'Charges', 'Net P&L (after charges)', 'Exit'
+    ]];
+
+    let totBuyAmt=0, totSellAmt=0, totGross=0, totCharges=0, totNet=0;
+
+    const tableBody = _exportData.trades.map((t, i) => {
+      const isBuy   = t.side === 'BUY';
+      const buyAvg  = isBuy ? t.entry   : (t.exit||0);
+      const sellAvg = isBuy ? (t.exit||0) : t.entry;
+      const buyAmt  = isBuy ? t.deployed : (t.returned||0);
+      const sellAmt = isBuy ? (t.returned||0) : t.deployed;
+      const charges = calcCharges(buyAmt, sellAmt, t.qty).total;
+      const netPnl  = +(t.pnl - charges).toFixed(2);
+      totBuyAmt  += buyAmt;  totSellAmt  += sellAmt;
+      totGross   += t.pnl;   totCharges  += charges;  totNet += netPnl;
+      return [
+        i + 1,
+        (t.open_time||'').slice(0,10),
+        t.symbol,
+        t.side,
+        t.qty,
+        '₹' + inr(buyAvg),
+        '₹' + inr(buyAmt),
+        '₹' + inr(sellAvg),
+        '₹' + inr(sellAmt),
+        inr(t.pnl, true),
+        '₹' + inr(charges),
+        inr(netPnl, true),
+        t.exit_reason || 'MANUAL',
+      ];
+    });
+
+    // totals row
+    tableBody.push([
+      'TOTAL', '', '', '', '',
+      '', '₹' + inr(totBuyAmt),
+      '', '₹' + inr(totSellAmt),
+      inr(totGross, true),
+      '₹' + inr(totCharges),
+      inr(totNet, true),
+      '',
+    ]);
+
+    doc.autoTable({
+      startY: tableStartY,
+      head: tableHead,
+      body: tableBody,
+      margin: { left: ML, right: MR, bottom: 12 },
+      tableWidth: W - ML - MR,
+      styles: {
+        font: 'helvetica',
+        fontSize: 7,
+        cellPadding: { top:2, bottom:2, left:2, right:2 },
+        textColor: COL_BODY,
+        lineColor: BORDER,
+        lineWidth: 0.15,
+      },
+      headStyles: {
+        fillColor: BG_HEAD,
+        textColor: COL_HEAD,
+        fontStyle: 'bold',
+        fontSize: 7,
+        halign: 'center',
+      },
+      alternateRowStyles: { fillColor: BG_ALT },
+      columnStyles: {
+        0:  { cellWidth:8,  halign:'center', fontStyle:'bold' },
+        1:  { cellWidth:22 },
+        2:  { cellWidth:30 },
+        3:  { cellWidth:12, halign:'center' },
+        4:  { cellWidth:10, halign:'right'  },
+        5:  { cellWidth:20, halign:'right'  },
+        6:  { cellWidth:22, halign:'right'  },
+        7:  { cellWidth:20, halign:'right'  },
+        8:  { cellWidth:22, halign:'right'  },
+        9:  { cellWidth:22, halign:'right'  },
+        10: { cellWidth:18, halign:'right'  },
+        11: { cellWidth:22, halign:'right'  },
+        12: { cellWidth:14, halign:'center' },
+      },
+      willDrawCell(data) {
+        const lastRow = data.table.body.length - 1;
+
+        // totals row styling
+        if (data.section === 'body' && data.row.index === lastRow) {
+          doc.setFillColor(...BG_TOT);
+          doc.setFont('helvetica', 'bold');
+        }
+
+        // Gross P&L col 9, Net P&L col 11
+        if (data.section === 'body' && (data.column.index === 9 || data.column.index === 11)) {
+          const raw = String(data.cell.raw);
+          const v   = parseFloat(raw.replace(/[₹,+]/g, '').trim());
+          if (!isNaN(v)) {
+            doc.setTextColor(...(v > 0 ? COL_GRN : v < 0 ? COL_RED : COL_DIM));
+            if (data.row.index === lastRow) doc.setFont('helvetica', 'bold');
+          }
+        }
+
+        // BUY / SELL colour
+        if (data.section === 'body' && data.column.index === 3) {
+          doc.setTextColor(...(data.cell.raw === 'BUY' ? COL_GRN : COL_RED));
+          doc.setFont('helvetica', 'bold');
+        }
+      },
+      // add header+footer on each new page
+      didDrawPage(pageData) {
+        // placeholder — we'll stamp after all pages done
+      },
+    });
+
+    // ── SYMBOL SUMMARY (below trade table or new page) ──
+    const symEntries = Object.entries(_exportData.by_symbol || {})
+      .sort((a,b) => Math.abs(b[1].pnl) - Math.abs(a[1].pnl));
+
+    if (symEntries.length) {
+      let sy = doc.lastAutoTable.finalY + 6;
+      if (sy > H - 40) { doc.addPage(); sy = 20; }
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(7.5);
+      doc.setTextColor(...COL_CYAN);
+      doc.text('SYMBOL-WISE SUMMARY', ML, sy);
+      sy += 3;
+
+      doc.autoTable({
+        startY: sy,
+        head: [['Symbol','Trades','Winners','Losers','Win Rate','Buy Amt (₹)','Sell Amt (₹)','Gross P&L (₹)','Charges (₹)','Net P&L after Charges (₹)']],
+        body: symEntries.map(([sym, d]) => {
+          const symTrades = _exportData.trades.filter(t => t.symbol === sym);
+          let sBA=0, sSA=0, sCh=0;
+          symTrades.forEach(t => {
+            const isBuy = t.side==='BUY';
+            const ba = isBuy ? t.deployed : (t.returned||0);
+            const sa = isBuy ? (t.returned||0) : t.deployed;
+            sBA += ba; sSA += sa;
+            sCh += calcCharges(ba, sa, t.qty).total;
+          });
+          const netPnl = +(d.pnl - sCh).toFixed(2);
+          return [
+            sym, d.count, d.wins, d.losses||0,
+            d.count ? (d.wins/d.count*100).toFixed(1)+'%' : '0%',
+            '₹' + inr(sBA), '₹' + inr(sSA),
+            inr(d.pnl, true),
+            '₹' + inr(sCh),
+            inr(netPnl, true),
+          ];
+        }),
+        margin: { left:ML, right:MR, bottom:12 },
+        styles: {
+          font:'helvetica', fontSize:7, cellPadding:2,
+          textColor:COL_BODY, lineColor:BORDER, lineWidth:0.15,
+        },
+        headStyles: { fillColor:BG_HEAD, textColor:COL_HEAD, fontStyle:'bold', halign:'center' },
+        alternateRowStyles: { fillColor:BG_ALT },
+        columnStyles: {
+          0: {cellWidth:32},
+          1: {cellWidth:14, halign:'center'},
+          2: {cellWidth:14, halign:'center'},
+          3: {cellWidth:14, halign:'center'},
+          4: {cellWidth:16, halign:'center'},
+          5: {cellWidth:28, halign:'right'},
+          6: {cellWidth:28, halign:'right'},
+          7: {cellWidth:26, halign:'right'},
+          8: {cellWidth:22, halign:'right'},
+          9: {cellWidth:26, halign:'right'},
+        },
+        willDrawCell(data) {
+          if (data.section==='body' && (data.column.index===7||data.column.index===9)) {
+            const v = parseFloat(String(data.cell.raw).replace(/[₹+,]/g,'').trim());
+            if (!isNaN(v)) doc.setTextColor(...(v>=0?COL_GRN:COL_RED));
+          }
+        },
+      });
+    }
+
+    // ── STAMP header + footer on ALL pages ──
+    const totalPages = doc.internal.getNumberOfPages();
+    for (let p = 1; p <= totalPages; p++) {
+      doc.setPage(p);
+      drawPageFrame(p, totalPages);
+    }
+
+    doc.save(`TARS_PnL_${activeDateFrom}_${activeDateTo}.pdf`);
+
+  } catch(e) {
+    alert('PDF export failed: ' + e.message);
+    console.error(e);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" style="width:11px;height:11px"><path d="M20 2H8a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-8.5 7.5c0 .83-.67 1.5-1.5 1.5H9v2H7.5V7H10c.83 0 1.5.67 1.5 1.5v1zm5 2c0 .83-.67 1.5-1.5 1.5h-2.5V7H15c.83 0 1.5.67 1.5 1.5v3zm4-3H19v1h1.5V11H19v2h-1.5V7h3v1.5zM9 9.5h1v-1H9v1zM4 6H2v14a2 2 0 0 0 2 2h14v-2H4V6zm10 5.5h1v-3h-1v3z"/></svg> PDF`;
+  }
+}
+
+/* ════════════════════════════════════════════
+   BOOT — default: This Month
+════════════════════════════════════════════ */
+(function(){
+  const f=monthStart(), to=istToday();
+  document.getElementById('dFrom').value=f;
+  document.getElementById('dTo').value=to;
+  document.querySelector('[data-id="month"]').classList.add('active');
+  document.querySelector('[data-id="today"]').classList.remove('active');
+  loadRange(f, to);
+})();
+</script>
+
+
+</body></html>

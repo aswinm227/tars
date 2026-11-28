@@ -1,0 +1,37 @@
+[I 261029 09:14:25 angelonewebsocket:251] 📡 Connecting to SmartAPI WebSocket …
+[I 261029 09:14:25 angelonewebsocket:328] 🚀 LTP Relay WebSocket running at ws://localhost:9000
+[I 261029 09:14:26 angelonewebsocket:302] 🔗 Client connected (1 total)
+[I 261029 09:14:26 angelonewebsocket:233] SmartAPI WebSocket opened ✅
+[I 261029 09:14:27 angelonewebsocket:302] 🔗 Client connected (2 total)
+[I 261029 10:14:28 angelonewebsocket:271] [VIX] refreshed → 15.83  (10:14:28)
+[I 261029 10:58:13 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261029 11:01:26 angelonewebsocket:318] ❌ Client disconnected
+[I 261029 11:10:03 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261029 11:14:29 angelonewebsocket:271] [VIX] refreshed → 15.69  (11:14:29)
+[I 261029 11:50:59 angelonewebsocket:318] ❌ Client disconnected
+[I 261029 11:53:36 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261029 11:54:08 angelonewebsocket:318] ❌ Client disconnected
+[I 261029 11:54:42 angelonewebsocket:318] ❌ Client disconnected
+[I 261029 11:54:51 angelonewebsocket:302] 🔗 Client connected (2 total)
+[I 261029 11:55:32 angelonewebsocket:318] ❌ Client disconnected
+[I 261029 11:56:18 angelonewebsocket:251] 📡 Connecting to SmartAPI WebSocket …
+[I 261029 11:56:19 angelonewebsocket:328] 🚀 LTP Relay WebSocket running at ws://localhost:9000
+[I 261029 11:56:19 angelonewebsocket:233] SmartAPI WebSocket opened ✅
+[I 261029 11:56:20 angelonewebsocket:302] 🔗 Client connected (1 total)
+[I 261029 11:56:21 angelonewebsocket:302] 🔗 Client connected (2 total)
+[I 261029 11:56:22 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261029 12:25:12 angelonewebsocket:318] ❌ Client disconnected
+[I 261029 12:27:00 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261029 12:34:04 angelonewebsocket:318] ❌ Client disconnected
+[I 261029 12:37:32 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261029 12:38:12 angelonewebsocket:302] 🔗 Client connected (4 total)
+[I 261029 12:38:22 angelonewebsocket:318] ❌ Client disconnected
+[I 261029 12:56:20 angelonewebsocket:271] [VIX] refreshed → 15.59  (12:56:20)
+[I 261029 13:25:31 angelonewebsocket:318] ❌ Client disconnected
+[I 261029 13:53:21 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261029 13:53:58 angelonewebsocket:318] ❌ Client disconnected
+[I 261029 13:56:21 angelonewebsocket:271] [VIX] refreshed → 15.39  (13:56:21)
+[I 261029 14:56:22 angelonewebsocket:271] [VIX] refreshed → 15.23  (14:56:22)
+[I 261029 15:23:38 angelonewebsocket:302] 🔗 Client connected (3 total)
+[I 261029 15:24:36 angelonewebsocket:318] ❌ Client disconnected
+[I 261029 15:31:03 angelonewebsocket:318] ❌ Client disconnected
