@@ -16,7 +16,7 @@ ENV/
 
 # ── Runtime / auto-generated ─────────
 ltp_watcher          # compiled binary
-#logs/
+logs/
 .pids/
 *.log
 
@@ -27,7 +27,7 @@ credentials.py
 # angelonewebsocket.py
 
 # ── Database (contains trade data) ───
-#TARSDatabase.db
+TARSDatabase.db
 TARSDatabase.db-wal
 TARSDatabase.db-shm
 
@@ -48,4 +48,5 @@ Thumbs.db
 # ── Others ───────────────────────────────
 adapter.html
 adapter.py
+
 

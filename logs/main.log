@@ -143465,3 +143465,8 @@ INFO:     65.49.1.38:0 - "GET /wsfed/passive?wctx HTTP/1.1" 404 Not Found
 INFO:     43.133.66.51:0 - "GET / HTTP/1.1" 302 Found
 INFO:     43.133.66.51:0 - "GET /login HTTP/1.1" 200 OK
 INFO:     65.49.1.38:0 - "GET /geoserver/web/ HTTP/1.1" 404 Not Found
+INFO:     40.119.40.27:0 - "GET /owa/auth/logon.aspx HTTP/1.1" 404 Not Found
+INFO:     172.70.240.102:0 - "GET /wp-admin/install.php?step=1 HTTP/1.1" 404 Not Found
+INFO:     46.202.175.62:0 - "POST / HTTP/1.1" 405 Method Not Allowed
+INFO:     45.79.149.50:0 - "GET / HTTP/1.1" 302 Found
+INFO:     45.79.149.50:0 - "GET /login HTTP/1.1" 200 OK
