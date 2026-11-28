@@ -1,19 +1,14 @@
 # TARS
 ### Trading Autonomous Response System
 
-<p align="center">
-  **A real-time options trading terminal engineered around execution, risk control, and operational discipline.**
+<p>
+  A real-time options paper trading terminal engineered around execution, risk control, and operational discipline.
 </p>
-
-<p align="center">
-  `NIFTY OPTIONS` · `ANGEL ONE SMARTAPI` · `FASTAPI` · `PYTHON` · `C` · `SQLITE`
-</p>
-
 ---
 
 ## The trading terminal
 
-TARS is a self-contained trading infrastructure system for NIFTY options on the NSE, integrated with Angel One SmartAPI.
+TARS is a real time self-contained paper trading system for NIFTY and SENSEX options live, and is capable of running on FREE AWS/GCLOUD or any other EC2 instances at lighting fast speed.
 
 It connects live market data, order management, automated execution monitoring, position tracking, capital management, and performance reporting into a single browser-based terminal.
 
@@ -27,11 +22,10 @@ Rather than relying on a single monolithic application, TARS uses independent se
 
 | Component | Technology |
 |---|---|
-| Trading instrument | NIFTY Options |
-| Broker integration | Angel One SmartAPI |
+| Trading instrument | NIFTY/SENSEX Options |
+| Live Market Data | Angel One SmartAPI |
 | Backend | Python / FastAPI |
-| Market data | WebSocket |
-| Real-time monitoring | C |
+| Live Data Handling | WebSocket |
 | Execution management | Python |
 | Database | SQLite (WAL mode) |
 | Frontend | HTML / CSS / JavaScript |
@@ -65,7 +59,7 @@ flowchart TB
     end
 
     subgraph MONITOR["REAL-TIME MONITORING"]
-        C["ltp_watcher · C"]
+        C["ltp_watcher · py"]
         D["OrderWatcher.py"]
         B -->|"LTP · WebSocket :9000"| C
         C -->|"FILL / SL / TP signals"| D
@@ -210,13 +204,13 @@ Edit `config.json`:
 ```bash
 ./run.sh
 ```
-
+Make sure to register TARS as a service on deployment to a server.
 Open your browser:
 
 ```text
 http://localhost:8000
 ```
-
+Forward the port through apache on server.
 ---
 
 ## Command reference
@@ -226,11 +220,10 @@ TARS uses a single launcher to manage its services.
 | Command | Function |
 |---|---|
 | `./run.sh` | Start TARS with market-hours scheduling |
-| `./run.sh --setup` | Initialize environment and compile C binary |
+| `./run.sh --setup` | Initialize environment |
 | `./run.sh --force` | Force-start all services regardless of time |
 | `./run.sh --stop` | Gracefully stop all managed services |
 | `./run.sh --status` | Display service running status |
-| `./run.sh --build` | Recompile `ltp_watcher.c` |
 
 ---
 
@@ -260,8 +253,6 @@ A historical view of order activity and execution status.
 ### Performance reports
 
 A reporting interface with date-based P&L analysis and monthly performance summaries.
-
-> Screenshots can be added here as the interface evolves. Recommended assets: `docs/screenshots/dashboard.png`, `docs/screenshots/order-terminal.png`, and `docs/screenshots/reports.png`.
 
 ---
 
@@ -307,7 +298,7 @@ flowchart TD
 
 ### Position monitoring
 
-The C monitoring process continuously evaluates configured stop-loss and take-profit conditions.
+The monitoring process continuously evaluates configured stop-loss and take-profit conditions.
 
 When a trigger is detected, the order watcher initiates the corresponding square-off workflow.
 
@@ -505,6 +496,7 @@ Options trading involves substantial financial risk. Automated monitoring and ap
 
 Users are responsible for validating broker integration, exchange specifications, order execution, and regulatory compliance before using the system with real capital.
 
+The software uses free API facility provided by Angel One Limited for its customers and commercialisation of this application may result in legal issues. TARS is a tool to use the API for customised papertrading/live integration purposes.
 ---
 
 <p align="center">
