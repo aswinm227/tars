@@ -1,215 +1,454 @@
-# TARS — Trading Autonomous Response System
+# TARS
+### Trading Autonomous Response System
 
-> A self-contained algorithmic trading terminal for NIFTY options on AngelOne (NSE/NFO).  
-> Dark-themed web UI · Real-time LTP · SL/TP/LMT auto-execution · P&L reporting
+<p align="center">
+  **A real-time options trading terminal engineered around execution, risk control, and operational discipline.**
+</p>
 
----
-
-## Architecture
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                        TARS System                          │
-│                                                             │
-│  ┌──────────────────┐     WebSocket      ┌──────────────┐  │
-│  │ angelonewebsocket│ ──── LTP feed ────▶│ ltp_watcher  │  │
-│  │   AngelOne API   │     ws://:9000      │   (C binary) │  │
-│  └──────────────────┘                    └──────┬───────┘  │
-│                                                 │ FILL/SL/TP│
-│  ┌──────────────────┐    SQLite WAL      ┌──────▼───────┐  │
-│  │  main.py         │◀──── orders ──────▶│ OrderWatcher │  │
-│  │  FastAPI :8000   │     positions       │    (Python)  │  │
-│  └──────┬───────────┘                    └──────────────┘  │
-│         │ HTTP/WS                                           │
-│  ┌──────▼───────────┐                    ┌──────────────┐  │
-│  │  Browser UI      │    config.json     │ Execution    │  │
-│  │  index / order   │◀─── capital ──────▶│ Engine       │  │
-│  │  history/reports │     lot_size        │  (Python)    │  │
-│  └──────────────────┘                    └──────────────┘  │
-│                                                             │
-└─────────────────────────────────────────────────────────────┘
-
-  Market hours (IST): 09:00 – 15:35   Weekdays only
-  Always-on:          main.py (FastAPI UI + API)
-  Market-only:        angelonewebsocket · ExecutionEngine · OrderWatcher
-```
+<p align="center">
+  `NIFTY OPTIONS` · `ANGEL ONE SMARTAPI` · `FASTAPI` · `PYTHON` · `C` · `SQLITE`
+</p>
 
 ---
 
-## Services
+## The trading terminal
 
-| Service | File | Role | When |
+TARS is a self-contained trading infrastructure system for NIFTY options on the NSE, integrated with Angel One SmartAPI.
+
+It connects live market data, order management, automated execution monitoring, position tracking, capital management, and performance reporting into a single browser-based terminal.
+
+Rather than relying on a single monolithic application, TARS uses independent services to handle market feeds, order validation, execution monitoring, and the user interface.
+
+**Its central philosophy: separate market observation, order execution, and risk enforcement into independently managed components.**
+
+---
+
+## At a glance
+
+| Component | Technology |
+|---|---|
+| Trading instrument | NIFTY Options |
+| Broker integration | Angel One SmartAPI |
+| Backend | Python / FastAPI |
+| Market data | WebSocket |
+| Real-time monitoring | C |
+| Execution management | Python |
+| Database | SQLite (WAL mode) |
+| Frontend | HTML / CSS / JavaScript |
+| Operating environment | Linux / macOS |
+| Timezone | Asia/Kolkata (IST) |
+
+### Core capabilities
+
+- Live LTP streaming through Angel One WebSocket integration.
+- Market and limit order workflows.
+- Automated stop-loss and take-profit monitoring.
+- Independent order and position monitoring services.
+- Capital allocation and daily loss-limit controls.
+- Position square-off and order-history management.
+- Performance analytics and monthly P&L reports.
+- Browser-based trading dashboard.
+- Market-hours-aware service scheduling.
+
+---
+
+## System architecture
+
+TARS follows a modular, multi-process architecture.
+
+```mermaid
+flowchart TB
+    subgraph MARKET["MARKET DATA LAYER"]
+        A["Angel One SmartAPI"]
+        B["angelonewebsocket.py"]
+        A --> B
+    end
+
+    subgraph MONITOR["REAL-TIME MONITORING"]
+        C["ltp_watcher · C"]
+        D["OrderWatcher.py"]
+        B -->|"LTP · WebSocket :9000"| C
+        C -->|"FILL / SL / TP signals"| D
+    end
+
+    subgraph CORE["TRADING CORE"]
+        E["main.py · FastAPI :8000"]
+        F["ExecutionEngine.py"]
+        G[("SQLite · WAL")]
+        H["config.json"]
+        E <-->|"Orders / Positions"| G
+        F <-->|"Order validation"| G
+        F <-->|"Capital / Risk"| H
+        D <-->|"Order status / Square-off"| G
+        D <-->|"Capital updates"| H
+    end
+
+    subgraph FRONTEND["PRESENTATION LAYER"]
+        I["Trading Dashboard"]
+        J["Order Management"]
+        K["History & Reports"]
+        I <-->|"HTTP / WebSocket"| E
+        J <-->|"HTTP"| E
+        K <-->|"HTTP"| E
+    end
+```
+
+### Architectural design
+
+**1. Market data layer**
+
+`angelonewebsocket.py` authenticates with Angel One and streams live price updates to the local monitoring service.
+
+**2. Monitoring layer**
+
+`ltp_watcher`, a compiled C program, continuously monitors configured price conditions. It communicates execution events to the Python order watcher.
+
+**3. Execution layer**
+
+`ExecutionEngine.py` validates new orders against configured capital and daily loss constraints before creating positions.
+
+**4. Application layer**
+
+`main.py` exposes the FastAPI backend, REST endpoints, browser interface, and square-off functionality.
+
+**5. Persistence layer**
+
+SQLite in WAL mode stores order and position information, allowing the independent services to share application state.
+
+**6. Presentation layer**
+
+The browser dashboard provides access to live positions, capital information, order placement, history, and performance reports.
+
+---
+
+## Service architecture
+
+| Service | Implementation | Responsibility | Runtime |
 |---|---|---|---|
-| **FastAPI** | `main.py` | Web UI + REST API + squareoff | Always |
-| **LTP Feed** | `angelonewebsocket.py` | Streams live LTP from AngelOne to `ws://localhost:9000` | Market hours |
-| **Execution Engine** | `ExecutionEngine.py` | Validates and accepts/denies new orders, manages capital | Market hours |
-| **Order Watcher** | `OrderWatcher.py` + `ltp_watcher` | Monitors SL/TP/LMT triggers via C binary, fires squareoff | Market hours |
+| Application server | `main.py` | Web interface, REST API, square-off | Always on |
+| Market data feed | `angelonewebsocket.py` | Live Angel One LTP stream | Market hours |
+| Execution engine | `ExecutionEngine.py` | Order validation and capital management | Market hours |
+| Order watcher | `OrderWatcher.py` | Trigger dispatch and square-off | Market hours |
+| Price watcher | `ltp_watcher` | Low-overhead SL/TP/LMT monitoring | Market hours |
+
+Services are managed centrally through `run.sh`.
 
 ---
 
-## Quickstart
+## Getting started
 
-### 1. First-time setup
+### Prerequisites
+
+- Python 3.9 or later.
+- Linux or macOS (Windows through WSL).
+- Angel One trading account.
+- SmartAPI access and TOTP authentication.
+- Git and a C compiler.
+- Internet connectivity for broker API access.
+
+### 1. Clone the repository
 
 ```bash
-git clone <your-repo>
+git clone <your-repository-url>
 cd TARS
+```
+
+### 2. Initialize the environment
+
+```bash
 chmod +x run.sh
 ./run.sh --setup
 ```
 
-This creates a virtualenv, installs all dependencies, and compiles the C binary.
+The setup process creates the Python virtual environment, installs dependencies, and compiles the C monitoring binary.
 
-### 2. Login Password setup
-Run once to set your login password:
-```python
-python3 -c "
-import json, hashlib
-pw = input('Set TARS password: ')
-h  = hashlib.sha256(pw.encode()).hexdigest()
-cfg = json.load(open('config.json'))
-cfg['password_hash'] = h
-json.dump(cfg, open('config.json','w'), indent=2)
-print('Password set.')
-"
-```
-### 3. Configure credentials
+### 3. Configure login credentials
 
-Create `credentials.py` — set your AngelOne details:
+Create `credentials.py` using the expected configuration format:
 
 ```python
-API_KEY     = 'YOUR_API_KEY'
-CLIENT_CODE = 'YOUR_CLIENT_CODE'
-PASSWORD    = 'YOUR_PASSWORD'
-# TOTP secret from your authenticator app registration:
-otp = pyotp.TOTP('YOUR_TOTP_SECRET').now()
+API_KEY = "YOUR_API_KEY"
+CLIENT_CODE = "YOUR_CLIENT_CODE"
+PASSWORD = "YOUR_PASSWORD"
+
+# TOTP secret
+otp = pyotp.TOTP("YOUR_TOTP_SECRET").now()
 ```
 
-### 4. Set capital and risk parameters
+Keep this file private. Never commit broker credentials or TOTP secrets to version control.
+
+### 4. Configure capital and risk parameters
 
 Edit `config.json`:
 
 ```json
 {
-  "default_capital":  50000,
-  "CAPITAL":          50000,
-  "lot_size":         75,
-  "sl_gap":           10,
+  "default_capital": 50000,
+  "CAPITAL": 50000,
+  "lot_size": 75,
+  "sl_gap": 10,
   "daily_loss_limit": 1000,
-  "todays_loss":      0,
-  "last_reset_date":  "2026-01-01"
+  "todays_loss": 0,
+  "last_reset_date": "2026-01-01"
 }
 ```
 
-| Key | Description |
+| Parameter | Description |
 |---|---|
-| `default_capital` | Capital restored at midnight reset |
-| `CAPITAL` | Live available capital (auto-managed) |
-| `lot_size` | NIFTY lot size (update each expiry) |
-| `sl_gap` | Default SL buffer in points |
-| `daily_loss_limit` | Max loss before all new orders are denied |
-| `todays_loss` | Running loss today (auto-managed) |
+| `default_capital` | Capital baseline restored during the daily reset |
+| `CAPITAL` | Current available capital tracked by the application |
+| `lot_size` | NIFTY contract lot-size configuration |
+| `sl_gap` | Default stop-loss buffer in points |
+| `daily_loss_limit` | Maximum configured daily loss threshold |
+| `todays_loss` | Accumulated loss for the current trading day |
+| `last_reset_date` | Date used by the daily reset mechanism |
 
-### 5. Run
+**Important:** Verify the current exchange contract specifications and update `lot_size` whenever the applicable contract changes. Do not assume a historical lot size remains valid.
+
+### 5. Launch TARS
 
 ```bash
-./run.sh           # starts everything, auto-manages market hours
+./run.sh
 ```
 
-Open browser → **http://localhost:8000**
+Open your browser:
 
----
-
-## All Commands
-
-```bash
-./run.sh            # start TARS (smart: market services only during hours)
-./run.sh --force    # start all services regardless of time
-./run.sh --stop     # gracefully stop everything
-./run.sh --status   # show running status of all services
-./run.sh --build    # recompile ltp_watcher.c binary
-./run.sh --setup    # first-time: create venv + install deps + compile
+```text
+http://localhost:8000
 ```
 
 ---
 
-## Pages
+## Command reference
 
-| URL | Description |
+TARS uses a single launcher to manage its services.
+
+| Command | Function |
 |---|---|
-| `http://localhost:8000/` | Dashboard — live positions, capital, VIX |
-| `http://localhost:8000/order` | Place MKT/LMT orders |
-| `http://localhost:8000/history` | Order history with status |
-| `http://localhost:8000/reports` | P&L reports with heatmap calendar |
+| `./run.sh` | Start TARS with market-hours scheduling |
+| `./run.sh --setup` | Initialize environment and compile C binary |
+| `./run.sh --force` | Force-start all services regardless of time |
+| `./run.sh --stop` | Gracefully stop all managed services |
+| `./run.sh --status` | Display service running status |
+| `./run.sh --build` | Recompile `ltp_watcher.c` |
 
 ---
 
-## API Endpoints
+## Application interface
+
+TARS provides four primary browser interfaces.
+
+| Page | URL | Purpose |
+|---|---|---|
+| Dashboard | `/` | Live positions, capital, VIX |
+| Order terminal | `/order` | MKT/LMT order placement |
+| Order history | `/history` | Historical orders and statuses |
+| Performance reports | `/reports` | P&L reports and calendar heatmap |
+
+### Dashboard
+
+The central monitoring interface for active positions and capital state.
+
+### Order terminal
+
+A browser-based interface for submitting market and limit orders.
+
+### Order history
+
+A historical view of order activity and execution status.
+
+### Performance reports
+
+A reporting interface with date-based P&L analysis and monthly performance summaries.
+
+> Screenshots can be added here as the interface evolves. Recommended assets: `docs/screenshots/dashboard.png`, `docs/screenshots/order-terminal.png`, and `docs/screenshots/reports.png`.
+
+---
+
+## Order lifecycle
+
+The order-management system supports two order workflows: market orders and limit orders.
+
+```mermaid
+flowchart TD
+    A["User submits order"] --> B["main.py"]
+    B --> C{"Order type"}
+    C -->|"Market"| D["ExecutionEngine"]
+    C -->|"Limit"| E["OrderWatcher / C watcher"]
+    D --> F["Capital and risk validation"]
+    F --> G["Position creation"]
+    E --> H{"Limit price reached?"}
+    H -->|"No"| E
+    H -->|"Yes"| I["Fill notification"]
+    I --> J["Order marked completed"]
+    J --> F
+    G --> K["Monitor open position"]
+    K --> L{"SL or TP triggered?"}
+    L -->|"No"| K
+    L -->|"Yes"| M["Square-off workflow"]
+    M --> N["Update position and capital"]
+```
+
+### Market orders
+
+1. The order is submitted through the browser interface.
+2. The backend records the order.
+3. The execution engine processes it.
+4. Capital and risk conditions are checked.
+5. The position is created in the database.
+
+### Limit orders
+
+1. The limit order is submitted.
+2. The order watcher monitors the configured limit price.
+3. A matching price condition generates a fill notification.
+4. The order status is updated.
+5. The execution engine processes the position.
+
+### Position monitoring
+
+The C monitoring process continuously evaluates configured stop-loss and take-profit conditions.
+
+When a trigger is detected, the order watcher initiates the corresponding square-off workflow.
+
+---
+
+## Capital and risk management
+
+Risk management is a core part of TARS.
+
+The system maintains capital information and a configurable daily loss threshold.
+
+### Capital accounting
+
+The configured accounting workflow is:
+
+**Market order**
+
+```text
+CAPITAL -= quantity × lot_size × entry_price
+```
+
+**Limit order**
+
+```text
+CAPITAL -= quantity × lot_size × fill_price
+```
+
+**Position closure**
+
+```text
+CAPITAL += quantity × lot_size × exit_price
+```
+
+**Daily reset**
+
+```text
+CAPITAL = default_capital
+todays_loss = 0
+```
+
+### Daily loss protection
+
+TARS uses `daily_loss_limit` to restrict new order acceptance after the configured loss threshold is reached.
+
+```text
+IF todays_loss >= daily_loss_limit:
+    DENY_NEW_ORDERS
+```
+
+This is an application-level risk control, not a guarantee against losses.
+
+Actual broker execution, partial fills, rejected orders, network failures, slippage, and discrepancies between local and broker state must be accounted for independently.
+
+---
+
+## REST API
+
+TARS exposes the following application endpoints.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| `GET` | `/positions` | Open positions with lot_size |
-| `POST` | `/place_order` | Place a new order |
-| `POST` | `/squareoff` | Manually close a position |
-| `GET` | `/order_history` | Order history (filter by date/status) |
-| `GET` | `/config` | Live config/capital state |
-| `GET` | `/vix` | Current India VIX |
-| `GET` | `/api/reports/range` | P&L for a date range |
-| `GET` | `/api/reports/monthly` | Monthly P&L summary |
+| `GET` | `/positions` | Retrieve open positions |
+| `POST` | `/place_order` | Submit a new order |
+| `POST` | `/squareoff` | Request position square-off |
+| `GET` | `/order_history` | Retrieve historical orders |
+| `GET` | `/config` | Retrieve current configuration and capital state |
+| `GET` | `/vix` | Retrieve current India VIX data |
+| `GET` | `/api/reports/range` | Retrieve date-range P&L |
+| `GET` | `/api/reports/monthly` | Retrieve monthly P&L summary |
+
+The backend is built with FastAPI, making the application extensible for additional reporting, monitoring, and integrations.
 
 ---
 
-## Order Flow
+## Data persistence
 
+TARS uses SQLite with Write-Ahead Logging (WAL) enabled.
+
+Primary application data is maintained in:
+
+```text
+TARSDatabase.db
 ```
-User places order (UI)
-       │
-       ▼
-  main.py inserts into orders table
-  status = 'completed' (MKT) or 'pending' (LMT)
-       │
-       ├── MKT ──▶ ExecutionEngine picks up on next poll (2s)
-       │           validates capital + loss limit
-       │           inserts into positions table
-       │
-       └── LMT ──▶ OrderWatcher/ltp_watcher watches LTP
-                   when LTP crosses limit price → FILL signal
-                   OrderWatcher marks order 'completed'
-                   capital pre-deducted immediately
-                   ExecutionEngine opens position on next poll
-                         │
-                         ▼
-                   ltp_watcher continuously monitors
-                   open position SL and TP levels
-                   SL/TP signal → OrderWatcher.squareoff()
-                   capital returned to config.json
+
+The database is shared by the independent Python services.
+
+### Supporting configuration and data files
+
+| File | Purpose |
+|---|---|
+| `config.json` | Capital and risk configuration |
+| `tokendata.json` | Symbol-to-token mapping |
+| `watches.json` | Active SL/TP/LMT watch configuration |
+| `vixdata.json` | Latest VIX information |
+| `credentials.py` | Broker authentication details |
+
+### Logging
+
+Each service maintains its own log file under `logs/`.
+
+```text
+logs/
+├── main.log
+├── angelonewebsocket.log
+├── ExecutionEngine.log
+├── OrderWatcher.log
+└── scheduler.log
 ```
 
 ---
 
-## File Structure
+## Project structure
 
-```
+```text
 TARS/
-├── run.sh                  ← Single-tap launcher
-├── main.py                 ← FastAPI server
-├── ExecutionEngine.py      ← Order validator + capital manager
-├── OrderWatcher.py         ← LTP condition dispatcher
-├── angelonewebsocket.py    ← AngelOne market data feed
-├── credentials.py          ← AngelOne credentials
-├── ltp_watcher.c           ← C binary: ultra-low CPU LTP watcher
-├── ltp_watcher             ← Compiled binary (after --setup)
-├── config.json             ← Capital + risk settings
-├── TARSDatabase.db         ← SQLite (WAL mode): orders + positions
-├── tokendata.json          ← Symbol→token map (auto-updated)
-├── watches.json            ← Live SL/TP/LMT watch list (auto-managed)
-├── vixdata.json            ← Latest VIX (auto-updated)
-├── requirements.txt        ← Python dependencies
-├── index.html              ← Dashboard UI
-├── order.html              ← Order placement UI
-├── order_history.html      ← Order history UI
-├── report.html             ← P&L reports UI
-└── logs/                   ← Per-service log files (auto-created)
+│
+├── run.sh
+│
+├── main.py
+├── ExecutionEngine.py
+├── OrderWatcher.py
+├── angelonewebsocket.py
+│
+├── ltp_watcher.c
+├── ltp_watcher
+│
+├── credentials.py
+├── config.json
+├── requirements.txt
+│
+├── TARSDatabase.db
+├── tokendata.json
+├── watches.json
+├── vixdata.json
+│
+├── index.html
+├── order.html
+├── order_history.html
+├── report.html
+│
+└── logs/
     ├── main.log
     ├── angelonewebsocket.log
     ├── ExecutionEngine.log
@@ -219,35 +458,59 @@ TARS/
 
 ---
 
-## Capital Management
+## Security and operational considerations
 
-Capital is tracked in `config.json` in real time:
+TARS interacts with broker credentials, trading activity, and capital information. Deployment security is essential.
 
-- **Order placed (MKT):** `CAPITAL -= qty × lot_size × price` (by ExecutionEngine)
-- **Order placed (LMT):** `CAPITAL -= qty × lot_size × fill_price` (by OrderWatcher at fill, not at placement)
-- **Position closed:** `CAPITAL += exit_price × qty` (full exit value returned)
-- **Midnight reset:** `CAPITAL` restored to `default_capital`, `todays_loss` reset to 0
+Before exposing the application beyond localhost:
 
-Daily loss limit stops all new orders once `todays_loss >= daily_loss_limit`.
+- Keep `credentials.py`, `config.json`, database files, and sensitive logs out of public repositories.
+- Use environment-based secrets or an appropriate secret manager for broker credentials.
+- Use strong password hashing such as Argon2id or PBKDF2 rather than an unsalted SHA-256 password hash.
+- Enforce authentication and authorization on every sensitive API endpoint.
+- Use HTTPS and secure session handling.
+- Restrict network access to the application and its internal WebSocket services.
+- Validate order quantities, prices, and risk limits on the server.
+- Implement safeguards against duplicate order submission.
+- Reconcile local positions and capital against broker state.
+- Test restart recovery and failure handling before live deployment.
 
----
-
-## Requirements
-
-- Python 3.9+
-- Linux / macOS (WSL on Windows)
-- AngelOne account with SmartAPI access + TOTP authenticator
-
----
-
-## Notes
-
-- `lot_size` **must be updated** at every NIFTY lot change (currently 75 lots from Feb 2025)
-- All timestamps are stored and displayed in IST
-- SQLite uses WAL mode — safe for concurrent access by all 4 services
+The presence of a login page or password configuration alone does not establish that every API endpoint is protected.
 
 ---
 
-## License
+## Development roadmap
 
-Private use only. Not financial advice.
+Potential future development areas:
+
+- [ ] Broker-state reconciliation and recovery after service restarts.
+- [ ] Stronger authentication and user management.
+- [ ] Persistent audit logs and execution-event tracing.
+- [ ] Improved duplicate-order and partial-fill handling.
+- [ ] Configurable risk profiles and position limits.
+- [ ] Historical trade replay and behavioral analytics.
+- [ ] Multi-user architecture and isolated user accounts.
+- [ ] Performance dashboards and advanced reporting.
+- [ ] Deployment monitoring and automated health checks.
+
+---
+
+## Disclaimer
+
+TARS is an independently developed trading software project intended for research, simulation, monitoring, and execution workflows.
+
+It is not investment advice, a recommendation to trade, or a guarantee of profitability.
+
+Options trading involves substantial financial risk. Automated monitoring and application-level risk controls cannot eliminate execution failures, market gaps, broker outages, or losses.
+
+Users are responsible for validating broker integration, exchange specifications, order execution, and regulatory compliance before using the system with real capital.
+
+---
+
+<p align="center">
+
+**TARS**
+
+*Observe the market. Control execution. Measure decisions.*
+
+</p>
