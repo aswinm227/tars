@@ -1,4 +1,4 @@
-# ── Python ──────────────────────────
+# Python
 __pycache__/
 *.py[cod]
 *.pyo
@@ -9,44 +9,48 @@ dist/
 build/
 .eggs/
 
-# ── Virtualenv ───────────────────────
-#.venv/
-#venv/
+# Virtual environments
+.venv/
+venv/
 ENV/
 
-# ── Runtime / auto-generated ─────────
-ltp_watcher          # compiled binary
+# Runtime files
+ltp_watcher
 logs/
 .pids/
 *.log
+*.pid
 
-# ── Sensitive data ───────────────────
-
+# Credentials and secrets
 credentials.py
-# Either add it here or scrub credentials before committing
-# angelonewebsocket.py
+.env
+.env.*
+*.pem
+*.key
 
-# ── Database (contains trade data) ───
-TARSDatabase.db
-TARSDatabase.db-wal
-TARSDatabase.db-shm
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
 
-# ── Live data files (auto-updated) ───
-#tokendata.json
-#watches.json
-#vixdata.json
+# Live market data
+tokendata.json
+watches.json
+vixdata.json
+last_tick_cache.json
 
-# ── Config has live capital state ────
-# Commit a config.example.json instead and add config.json here if desired
-# config.json
+# Live configuration and sessions
+config.json
+sessions.json
 
-# ── OS ───────────────────────────────
+# OS and editor files
 .DS_Store
 Thumbs.db
 *.swp
 *.swo
-# ── Others ───────────────────────────────
+
+# Excluded frontend files
 adapter.html
 adapter.py
-
-
