@@ -136,7 +136,7 @@ Services are managed centrally through `run.sh`.
 - Linux or macOS (Windows through WSL).
 - Angel One trading account.
 - SmartAPI access and TOTP authentication.
-- Git and a C compiler.
+- Git.
 - Internet connectivity for broker API access.
 
 ### 1. Clone the repository
@@ -421,8 +421,7 @@ TARS/
 ├── OrderWatcher.py
 ├── angelonewebsocket.py
 │
-├── ltp_watcher.c
-├── ltp_watcher
+├── ltp_watcher.py
 │
 ├── credentials.py
 ├── config.json
