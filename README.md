@@ -59,7 +59,8 @@ chmod +x run.sh
 ```
 
 This creates a virtualenv, installs all dependencies, and compiles the C binary.
-###Login Password setup
+
+### 2. Login Password setup
 Run once to set your login password:
 ```python
 python3 -c "
@@ -72,7 +73,7 @@ json.dump(cfg, open('config.json','w'), indent=2)
 print('Password set.')
 "
 ```
-### 2. Configure credentials
+### 3. Configure credentials
 
 Create `credentials.py` — set your AngelOne details:
 
@@ -84,7 +85,7 @@ PASSWORD    = 'YOUR_PASSWORD'
 otp = pyotp.TOTP('YOUR_TOTP_SECRET').now()
 ```
 
-### 3. Set capital and risk parameters
+### 4. Set capital and risk parameters
 
 Edit `config.json`:
 
@@ -109,7 +110,7 @@ Edit `config.json`:
 | `daily_loss_limit` | Max loss before all new orders are denied |
 | `todays_loss` | Running loss today (auto-managed) |
 
-### 4. Run
+### 5. Run
 
 ```bash
 ./run.sh           # starts everything, auto-manages market hours
@@ -234,7 +235,6 @@ Daily loss limit stops all new orders once `todays_loss >= daily_loss_limit`.
 ## Requirements
 
 - Python 3.9+
-- GCC (for ltp_watcher.c)
 - Linux / macOS (WSL on Windows)
 - AngelOne account with SmartAPI access + TOTP authenticator
 
@@ -242,11 +242,9 @@ Daily loss limit stops all new orders once `todays_loss >= daily_loss_limit`.
 
 ## Notes
 
-- `lot_size` **must be updated** at every NIFTY expiry (currently 75 lots from Feb 2025)
-- The C binary connects to `ws://localhost:9000` — angelonewebsocket.py must be running first
+- `lot_size` **must be updated** at every NIFTY lot change (currently 75 lots from Feb 2025)
 - All timestamps are stored and displayed in IST
 - SQLite uses WAL mode — safe for concurrent access by all 4 services
-- Credentials in `angelonewebsocket.py` — never commit this file to a public repo
 
 ---
 
