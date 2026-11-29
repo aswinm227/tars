@@ -1990,15 +1990,3 @@ async def get_range_report(date_from: Optional[str] = None, date_to: Optional[st
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
-
-# ── Password setup utility ────────────────────────────────────────────────────
-# Run once to set your login password:
-#   python3 -c "
-#   import json, hashlib
-#   pw = input('Set TARS password: ')
-#   h  = hashlib.sha256(pw.encode()).hexdigest()
-#   cfg = json.load(open('config.json'))
-#   cfg['password_hash'] = h
-#   json.dump(cfg, open('config.json','w'), indent=2)
-#   print('Password set.')
-#   "
