@@ -168,6 +168,81 @@ check_deps() {
     fi
 }
 
+# ── First-run password setup ────────────────────────────────────────────────
+ensure_password() {
+    local config_file="$DIR/config.json"
+
+    if [[ ! -f "$config_file" ]]; then
+        err "config.json missing — cannot set TARS password!"
+        return 1
+    fi
+
+    # Do not prompt again if a password hash is already configured.
+    if "$PYTHON" - "$config_file" <<'PY' 2>/dev/null
+import json, sys
+try:
+    cfg = json.load(open(sys.argv[1]))
+    raise SystemExit(0 if cfg.get("password_hash") else 1)
+except (OSError, ValueError):
+    raise SystemExit(1)
+PY
+    then
+        return 0
+    fi
+
+    log "First-time setup: create your TARS login password."
+    "$PYTHON" - "$config_file" <<'PY'
+import getpass
+import hashlib
+import json
+import os
+import sys
+import tempfile
+
+config_path = sys.argv[1]
+
+try:
+    with open(config_path, "r", encoding="utf-8") as f:
+        cfg = json.load(f)
+except (OSError, json.JSONDecodeError) as exc:
+    print(f"Could not read config.json: {exc}", file=sys.stderr)
+    raise SystemExit(1)
+
+while True:
+    password = getpass.getpass("Set TARS password (minimum 8 characters): ")
+    if len(password) < 8:
+        print("Password must be at least 8 characters. Try again.")
+        continue
+
+    confirm = getpass.getpass("Confirm TARS password: ")
+    if password != confirm:
+        print("Passwords do not match. Try again.")
+        continue
+    break
+
+cfg["password_hash"] = hashlib.sha256(password.encode("utf-8")).hexdigest()
+
+# Write atomically so an interrupted setup cannot corrupt config.json.
+directory = os.path.dirname(os.path.abspath(config_path))
+fd, temp_path = tempfile.mkstemp(prefix=".config.", dir=directory, text=True)
+try:
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        json.dump(cfg, f, indent=2)
+        f.write("\\n")
+    os.chmod(temp_path, 0o600)
+    os.replace(temp_path, config_path)
+except Exception:
+    try:
+        os.unlink(temp_path)
+    except OSError:
+        pass
+    raise
+
+print("TARS password set successfully.")
+PY
+    ok "TARS login password configured"
+}
+
 # ── --status ───────────────────────────────────────────────────────────────
 show_status() {
     sep
@@ -296,6 +371,11 @@ case "$ACTION" in
 
     setup)
         setup_venv
+        if [[ -f "$DIR/config.json" ]]; then
+            ensure_password
+        else
+            warn "config.json not found — password setup will run on first start."
+        fi
         ok "Setup complete. Run ./run.sh to start TARS."
         ;;
 
@@ -317,6 +397,10 @@ case "$ACTION" in
             err "config.json missing — cannot start!"
             exit 1
         fi
+
+        # Configure a login password once; later launches skip this prompt.
+        ensure_password
+
         if [[ ! -f "$DIR/TARSDatabase.db" ]]; then
             warn "TARSDatabase.db not found — will be created on first run"
         fi
